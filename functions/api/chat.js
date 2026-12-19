@@ -9,8 +9,12 @@ export async function onRequestPost({ request, env }) {
     }
 
     const origin = request.headers.get("Origin");
+
     if (origin && origin !== new URL(request.url).origin) {
-      return Response.json({ error: "Forbidden" }, { status: 403 });
+      return Response.json(
+        { error: "Forbidden" },
+        { status: 403 }
+      );
     }
 
     const token = request.headers.get("Authorization")
@@ -40,7 +44,10 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    const length = Number(request.headers.get("Content-Length") || 0);
+    const length = Number(
+      request.headers.get("Content-Length") || 0
+    );
+
     if (length > 24000) {
       return Response.json(
         { error: "Request too large." },
@@ -84,7 +91,8 @@ export async function onRequestPost({ request, env }) {
         messages: [
           {
             role: "system",
-            content: "You are X-DROP AI. Help with learning, coding, writing and everyday questions. Be accurate, clear and respectful."
+            content:
+              "You are X-DROP AI. Help with learning, coding, writing and everyday questions. Be accurate, clear and respectful."
           },
           ...messages
         ],
@@ -94,17 +102,31 @@ export async function onRequestPost({ request, env }) {
 
     return Response.json(
       {
-        reply: result.response ||
+        reply:
+          result.response ||
           "I couldn't generate a response. Please try again."
       },
       {
-        headers: { "Cache-Control": "no-store" }
+        headers: {
+          "Cache-Control": "no-store"
+        }
       }
     );
+
   } catch (error) {
+    console.error(
+      "X-DROP AI ERROR:",
+      error?.message || error
+    );
+
     return Response.json(
-      { error: "X-DROP AI couldn't process that request." },
-      { status: 500 }
+      {
+        error: "X-DROP AI couldn't process that request."
+      },
+      {
+        status: 500
+      }
     );
   }
 }
+
