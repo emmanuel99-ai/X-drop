@@ -693,7 +693,7 @@ async function uploadProfilePhoto(file){
   const uploadFile=await compressProfilePhoto(file);
   const ext=uploadFile.type==="image/png"?"png":uploadFile.type==="image/webp"?"webp":"jpg";
   const path=user.id+"/avatar-"+Date.now()+"."+ext;
-  const {error:upErr}=await db.storage.from("avatars").upload(path,uploadFile,{upsert:true,contentType:uploadFile.type,cacheControl:"3600"});if(upErr)throw upErr;
+  const {error:upErr}=await db.storage.from("avatars").upload(path,uploadFile,{upsert:false,contentType:uploadFile.type,cacheControl:"3600"});if(upErr)throw upErr;
   const {data}=db.storage.from("avatars").getPublicUrl(path);const url=data.publicUrl;
   const {error:dbErr}=await db.from("profiles").update({avatar_url:url}).eq("id",user.id);if(dbErr)throw dbErr;
   profileAvatarUrl=url;paintAllMyAvatars(url);note("photoUploadNotice",uploadFile.size<file.size?"Photo compressed and updated successfully.":"Profile picture updated successfully.",true);
