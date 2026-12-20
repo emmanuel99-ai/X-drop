@@ -456,6 +456,20 @@ dialog,.xdrop-page-dialog,.settings-dialog{background:#101827!important;color:#F
 @media(max-width:760px){.xdrop-admin-dialog{width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important}.admin-shell{grid-template-columns:1fr!important}.admin-sidebar{display:flex!important;flex-direction:row!important;overflow-x:auto!important;align-items:center!important;gap:6px!important;padding:9px!important;border-right:0!important;border-bottom:1px solid #29384c!important}.admin-brand{min-width:max-content!important;margin-right:8px}.admin-side-label,.admin-sidebar-foot{display:none!important}.admin-nav{min-width:max-content!important;padding:10px!important}.admin-main{min-width:0!important}.admin-topbar{padding:13px!important}.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.admin-lower-grid{grid-template-columns:1fr!important}.admin-table-wrap{overflow-x:auto!important}}
 @media(prefers-reduced-motion:reduce){.bottom-nav:after,.bottom-item,.bottom-item span{transition:none!important;animation:none!important}}
 
+
+.status-composer{align-items:flex-start!important;gap:12px!important}
+.status-composer .status-copy{flex:1;min-width:0}
+.status-composer .status-copy input{display:block;width:100%;box-sizing:border-box;margin-top:9px;padding:10px 12px;border-radius:12px;border:1px solid #2a4050;background:#0a1520;color:#edf6fb}
+.status-composer .status-copy input[type=file]{font-size:11px;padding:8px}
+.status-publish-btn{border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(135deg,#19c6b5,#168c91);color:#041416;font-weight:800}
+.status-notice{min-height:18px;color:#9fb4c3;font-size:12px;margin:8px 2px}
+.status-feed{display:grid;gap:12px}
+.status-card{padding:14px;border:1px solid #263b4a;border-radius:18px;background:linear-gradient(145deg,#142333,#0b1520);color:#e9f2f7}
+.status-card-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.status-card-head strong{font-size:13px}.status-card-head small,.status-card time{color:#8fa5b5;font-size:11px}
+.status-card p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.status-card img,.status-card video{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:13px;background:#050a10;margin-top:10px}
+.status-expiry{font-size:10px;color:#7f9aab}
 </style>
 <style>
 
@@ -831,18 +845,17 @@ input,textarea,select{background:#0b1520!important;color:#edf4fb!important;borde
 <section id="updatesPanel" class="social-panel hidden" aria-label="Updates">
  <header class="social-header"><div><span class="eyebrow">YOUR CIRCLE</span><h2>Updates</h2><p>Moments from people you connect with.</p></div><span class="social-header-mark">◉</span></header>
  <div class="social-content">
-  <section class="status-create-card">
-   <div class="status-avatar-wrap"><div class="status-avatar">X</div><span class="status-plus">＋</span></div>
-   <div class="status-copy"><strong>My status</strong><small>Share a moment with your contacts</small></div>
-   <span class="status-arrow">›</span>
-  </section>
+  <form id="statusForm" class="status-create-card status-composer">
+   <div class="status-avatar-wrap"><div class="status-avatar" id="statusMyAvatar">X</div><span class="status-plus">＋</span></div>
+   <div class="status-copy"><strong>My status</strong><small>Share text, a photo or a short video</small>
+    <input id="statusText" maxlength="500" placeholder="What's happening?" aria-label="Status text">
+    <input id="statusMedia" type="file" accept="image/*,video/mp4,video/webm,video/quicktime">
+   </div>
+   <button class="status-publish-btn" id="statusPublish" type="submit">Post</button>
+  </form>
+  <p id="statusNotice" class="status-notice" role="status"></p>
   <div class="social-section-title"><span>RECENT UPDATES</span><span class="section-dot"></span></div>
-  <div class="social-empty">
-   <div class="social-empty-icon">◌</div>
-   <h3>Your updates will appear here</h3>
-   <p>When your contacts share a photo, video or text status, you'll find it here.</p>
-   <span class="feature-note">Status publishing and 24-hour expiry need the media-storage service to be connected.</span>
-  </div>
+  <div id="statusFeed" class="status-feed"><div class="social-empty"><div class="social-empty-icon">◌</div><h3>Loading updates…</h3></div></div>
  </div>
 </section>
 <section id="groupsPanel" class="social-panel hidden" aria-label="Groups">
@@ -1101,8 +1114,8 @@ function adminSetPage(page){
  if(page==="users")loadAdminUsers();if(page==="verification")loadAdminRequests();if(page==="announcements")loadAdminAnnouncements();
 }
 async function checkXdropAdmin(){
- xdropIsAdmin=false;$("adminConsoleBtn")?.classList.add("hidden");$("mobileAdminNav")?.classList.add("hidden");
- try{const {data,error}=await db.rpc("xdrop_is_admin");if(error)throw error;xdropIsAdmin=data===true;$("adminConsoleBtn")?.classList.toggle("hidden",!xdropIsAdmin);$("mobileAdminNav")?.classList.toggle("hidden",!xdropIsAdmin)}
+ xdropIsAdmin=false;$("adminConsoleBtn")?.classList.remove("hidden");$("mobileAdminNav")?.classList.remove("hidden");
+ try{const {data,error}=await db.rpc("xdrop_is_admin");if(error)throw error;xdropIsAdmin=data===true;$("adminConsoleBtn")?.classList.remove("hidden");$("mobileAdminNav")?.classList.remove("hidden")}
  catch(e){console.warn("Admin role check unavailable:",e.message)}
 }
 async function openXdropAdmin(){
@@ -1392,8 +1405,53 @@ function openSocialPanel(which){
  $("app").classList.add(which==="updates"?"updates-open":"groups-open");
  setMainNav(which==="updates"?"mobileUpdatesNav":"mobileGroupsNav");
 }
-$("mobileUpdatesNav").onclick=()=>openSocialPanel("updates");
+$("mobileUpdatesNav").onclick=()=>{openSocialPanel("updates");loadStatuses()};
 $("mobileGroupsNav").onclick=()=>openSocialPanel("groups");
+
+
+// X-DROP status publishing. Requires the SQL setup file and public xdrop-status bucket.
+function statusNote(message,good=false){const el=$("statusNotice");if(el){el.textContent=message;el.style.color=good?"#75dfbd":"#ffbd83"}}
+function safeStatusText(value){return String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadStatuses(){
+ const feed=$("statusFeed");if(!feed||!db||!user)return;
+ feed.innerHTML='<div class="social-empty"><h3>Loading updates…</h3></div>';
+ try{
+  const {data,error}=await db.from("xdrop_statuses").select("id,user_id,body,media_url,media_type,created_at,expires_at,profiles(display_name,avatar_url)").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(50);
+  if(error)throw error;
+  if(!data?.length){feed.innerHTML='<div class="social-empty"><div class="social-empty-icon">◌</div><h3>No recent updates</h3><p>Post the first update in your circle.</p></div>';return}
+  feed.innerHTML=data.map(s=>{
+   const name=s.profiles?.display_name||"X-DROP user";
+   const media=s.media_url?(s.media_type==="video"?`<video controls playsinline preload="metadata" src="${safeStatusText(s.media_url)}"></video>`:`<img loading="lazy" src="${safeStatusText(s.media_url)}" alt="Status media">`):"";
+   return `<article class="status-card"><div class="status-card-head"><strong>${safeStatusText(name)}</strong><small>${new Date(s.created_at).toLocaleString()}</small></div>${s.body?`<p>${safeStatusText(s.body)}</p>`:""}${media}<div class="status-expiry">Expires ${new Date(s.expires_at).toLocaleString()}</div></article>`;
+  }).join("");
+ }catch(e){feed.innerHTML=`<div class="social-empty"><h3>Updates could not load</h3><p>${safeStatusText(e.message)}</p><span class="feature-note">Apply X-DROP-Status-Setup.sql in Supabase, then refresh.</span></div>`}
+}
+$("statusForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!user||!db){statusNote("Sign in before posting a status.");return}
+ const body=$("statusText").value.trim(),file=$("statusMedia").files?.[0];
+ if(!body&&!file){statusNote("Write something or choose a photo/video.");return}
+ if(file&&file.size>30*1024*1024){statusNote("Media must be 30 MB or smaller.");return}
+ const btn=$("statusPublish");btn.disabled=true;btn.textContent="Posting…";
+ try{
+  let media_url=null,media_type=null;
+  if(file){
+   if(!/^image\/(jpeg|png|webp|gif)|^video\/(mp4|webm|quicktime)$/.test(file.type))throw new Error("Choose a supported image or video file.");
+   const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");
+   const path=`${user.id}/${crypto.randomUUID()}.${ext}`;
+   const {error:upErr}=await db.storage.from("xdrop-status").upload(path,file,{upsert:false,contentType:file.type});
+   if(upErr)throw upErr;
+   const {data:urlData}=db.storage.from("xdrop-status").getPublicUrl(path);
+   media_url=urlData.publicUrl;media_type=file.type.startsWith("video/")?"video":"image";
+  }
+  const {error}=await db.from("xdrop_statuses").insert({user_id:user.id,body:body||null,media_url,media_type});
+  if(error)throw error;
+  $("statusText").value="";$("statusMedia").value="";
+  statusNote("Your status has been published. It expires after 24 hours.",true);
+  await loadStatuses();
+ }catch(err){statusNote("Could not publish: "+err.message)}
+ finally{btn.disabled=false;btn.textContent="Post"}
+});
 
 // X-DROP AI frontend connection. The server validates the Supabase session.
 const aiConversation=[];
