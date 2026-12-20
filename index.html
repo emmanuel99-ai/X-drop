@@ -535,6 +535,264 @@ body{background:#edf3f7!important;color:#172b3a!important}
 @media(prefers-reduced-motion:reduce){.bottom-nav,.bottom-item{animation:none!important;transition:none!important}}
 
 </style>
+
+<style id="xdrop-admin-tab-chat-fix">
+.bottom-item.admin-tab{background:linear-gradient(145deg,#172235,#080d17)!important;color:#d8e4f2!important;border:1px solid #26364b!important;box-shadow:inset 0 1px 0 #ffffff12,0 5px 18px #07101d35!important}
+.bottom-item.admin-tab span{color:#19c6b5!important}
+.bottom-item.admin-tab.active{background:linear-gradient(145deg,#101b2b,#050a12)!important;color:#fff!important;border-color:#19c6b5!important;box-shadow:0 0 0 1px #19c6b533,0 8px 25px #06121f55!important}
+.bottom-item.admin-tab.active:before{background:#19c6b5!important}
+.chat-send-status{min-height:16px;margin:0;padding:0 18px 5px;text-align:center;font-size:11px;color:#557487}
+.chat-send-status.error{color:#b54747}.chat-send-status.good{color:#168579}
+html[data-xdrop-theme="light"] .chat-send-status{color:#60798b}
+@media(max-width:700px){.bottom-nav{gap:4px!important;padding-left:6px!important;padding-right:6px!important}.bottom-item.admin-tab{min-width:44px!important}.bottom-item.admin-tab small{font-size:9px!important}}
+</style>
+
+
+<style id="xdrop-classic-settings-refresh">
+/* X-DROP classic settings: clean messenger-style layout */
+#settingsDialog.xdrop-page-dialog,
+#settingsDetailDialog.xdrop-page-dialog{
+  background:#f5f8fa!important;color:#183247!important;
+  border:1px solid #dce6ec!important;
+  box-shadow:0 24px 80px #102b3c35!important;
+}
+#settingsDialog .page-topbar,
+#settingsDetailDialog .page-topbar{
+  background:#ffffff!important;color:#183247!important;
+  border-bottom:1px solid #e2eaf0!important;
+  box-shadow:0 3px 14px #17364b0a!important;
+}
+#settingsDialog .page-topbar span,
+#settingsDetailDialog .page-topbar span{
+  color:#183247!important;font:600 20px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  font-style:normal!important;letter-spacing:.1px!important;
+}
+#settingsDialog .page-topbar .icon,
+#settingsDetailDialog .page-topbar .icon{
+  color:#24465b!important;background:#edf3f6!important;
+  border:1px solid #e1e9ee!important;border-radius:13px!important;
+  transition:transform .22s ease,background .22s ease,box-shadow .22s ease!important;
+}
+#settingsDialog .page-topbar .icon:active,
+#settingsDetailDialog .page-topbar .icon:active{transform:scale(.92)}
+#settingsAccountCard.settings-account{
+  margin:12px 12px 8px;width:calc(100% - 24px);
+  padding:16px!important;border:1px solid #e2eaf0!important;
+  border-radius:17px!important;background:linear-gradient(135deg,#fff,#f0f7f8)!important;
+  color:#183247!important;box-shadow:0 5px 18px #17364b08!important;
+  transition:transform .25s ease,box-shadow .25s ease!important;
+}
+#settingsAccountCard:active{transform:scale(.985)}
+#settingsAccountCard .small-avatar{
+  border:2px solid #fff!important;background:linear-gradient(145deg,#bdeee7,#dceefa)!important;
+  color:#167f7b!important;box-shadow:0 3px 12px #187f7b20!important;
+}
+#settingsAccountCard strong{font:650 16px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif!important;color:#183247!important}
+#settingsAccountCard small{font:400 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif!important;color:#708594!important}
+#settingsAccountCard>span{color:#8298a6!important}
+#settingsDialog .settings-list{
+  margin:0 12px 14px;padding:5px 0!important;
+  background:#fff!important;border:1px solid #e3ebf0!important;
+  border-radius:17px!important;overflow:hidden!important;
+}
+#settingsDialog .settings-row{
+  position:relative;min-height:68px;width:100%;
+  display:flex;align-items:center;gap:15px;
+  padding:12px 17px!important;background:#fff!important;color:#203b4e!important;
+  border:0!important;border-bottom:1px solid #edf1f4!important;
+  text-align:left!important;transition:background .2s ease,transform .2s ease!important;
+  animation:xdropSettingsRowIn .42s both;
+}
+#settingsDialog .settings-row:last-child{border-bottom:0!important}
+#settingsDialog .settings-row:active{background:#eef7f6!important;transform:scale(.992)}
+#settingsDialog .settings-row>span{
+  width:30px;height:30px;flex:none;display:grid;place-items:center;
+  border-radius:10px;background:#eaf5f4!important;color:#168f89!important;
+  font:500 17px/1 system-ui,sans-serif!important;
+}
+#settingsDialog .settings-row div{flex:1;min-width:0}
+#settingsDialog .settings-row strong{
+  display:block;color:#1d394d!important;
+  font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  font-style:normal!important;letter-spacing:0!important;
+}
+#settingsDialog .settings-row small{
+  display:block;margin-top:3px;color:#7a8e9b!important;
+  font:400 11px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  font-style:normal!important;
+}
+#settingsDialog .settings-row b{color:#9aabb5!important;font:400 22px/1 system-ui,sans-serif!important}
+#settingsDialog .settings-notice{
+  padding:2px 20px 20px!important;color:#82939e!important;
+  font:400 11px/1.5 system-ui,sans-serif!important;text-align:center;
+}
+#settingsDetailDialog .profile-page-content{padding:14px!important;gap:12px!important}
+#settingsDetailDialog .profile-info-card{
+  background:#fff!important;color:#203b4e!important;
+  border:1px solid #e2eaf0!important;border-radius:16px!important;
+  box-shadow:0 5px 18px #17364b08!important;
+  animation:xdropSettingsCardIn .35s both;
+}
+#settingsDetailDialog .profile-section-title{
+  color:#168f89!important;font:700 10px/1.4 system-ui,sans-serif!important;
+  letter-spacing:1.2px!important;
+}
+#settingsDetailDialog .profile-info-card p,
+#settingsDetailDialog .profile-info-card label{color:#526b7b!important}
+#settingsDetailDialog .profile-info-card input:not([type=color]),
+#settingsDetailDialog .profile-info-card textarea,
+#settingsDetailDialog .profile-info-card select{
+  background:#f5f8fa!important;color:#203b4e!important;
+  border:1px solid #dce6ec!important;border-radius:11px!important;
+}
+#settingsDetailDialog .profile-action{
+  background:#eaf5f4!important;color:#137d78!important;
+  border:1px solid #cfe8e4!important;border-radius:11px!important;
+  font:600 12px system-ui,sans-serif!important;
+  transition:transform .2s ease,background .2s ease!important;
+}
+#settingsDetailDialog .profile-action:active{transform:scale(.98)}
+@keyframes xdropSettingsRowIn{
+ from{opacity:0;transform:translateY(9px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes xdropSettingsCardIn{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+#settingsDialog .settings-row:nth-child(1){animation-delay:.02s}
+#settingsDialog .settings-row:nth-child(2){animation-delay:.045s}
+#settingsDialog .settings-row:nth-child(3){animation-delay:.07s}
+#settingsDialog .settings-row:nth-child(4){animation-delay:.095s}
+#settingsDialog .settings-row:nth-child(5){animation-delay:.12s}
+#settingsDialog .settings-row:nth-child(6){animation-delay:.145s}
+#settingsDialog .settings-row:nth-child(7){animation-delay:.17s}
+#settingsDialog .settings-row:nth-child(8){animation-delay:.195s}
+#settingsDialog .settings-row:nth-child(9){animation-delay:.22s}
+#settingsDialog .settings-row:nth-child(10){animation-delay:.245s}
+#settingsDialog .settings-row:nth-child(11){animation-delay:.27s}
+@media(max-width:700px){
+ #settingsDialog.xdrop-page-dialog,#settingsDetailDialog.xdrop-page-dialog{
+  width:100%!important;height:100dvh!important;max-height:100dvh!important;
+  border:0!important;border-radius:0!important;
+ }
+ #settingsAccountCard.settings-account{margin:10px 10px 7px;width:calc(100% - 20px)}
+ #settingsDialog .settings-list{margin:0 10px 12px}
+ #settingsDialog .settings-row{min-height:66px;padding:11px 14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #settingsDialog .settings-row,#settingsDetailDialog .profile-info-card{
+  animation:none!important;transition:none!important
+ }
+}
+</style>
+
+
+<style id="xdrop-midnight-dark-refresh">
+:root{
+ --bg:#080b12;--panel:#101722;--panel2:#151f2d;--line:#263445;
+ --text:#edf4fb;--muted:#91a2b4;--blue:#25b8b0;--green:#25c89a;
+ --purple:#25b8b0;--purple2:#168f91;--outgoing:#145f61;--incoming:#172433;
+}
+body{background:#080b12!important;color:#edf4fb!important}
+.app,.main{background:#080b12!important}
+.sidebar{background:#0c121c!important;border-color:#243244!important}
+.sidehead,.chathead{background:#0e1722!important;border-color:#263445!important}
+.search,.self-chat-entry{background:#151f2b!important}
+.search input,.composer input{color:#edf4fb!important}
+.search input::placeholder,.composer input::placeholder{color:#8293a5!important}
+.chatitem{border-bottom-color:#1d2a38!important}
+.chatitem:hover,.chatitem.selected{background:#172433!important}
+.chatitem.selected{box-shadow:inset 3px 0 #25b8b0!important}
+.chatmeta strong,.heading strong{color:#edf4fb!important}
+.chatmeta span,.muted,.footnote{color:#94a6b8!important}
+.avatar{background:linear-gradient(145deg,#1a817f,#263b59)!important;border-color:#315b68!important}
+.icon,.chat-action,.compose-tool{background:#1a2939!important;color:#d8e8f4!important;border:1px solid #2b4053!important}
+.new-chat-btn,.primary,.send{background:linear-gradient(135deg,#27c6b5,#138b91)!important;color:#041316!important;box-shadow:0 8px 22px #18a99b2b!important}
+.secondary,.profile-action{background:#1b2a39!important;color:#d9e8f3!important;border:1px solid #304458!important}
+.bottom-nav{background:#0d1722!important;border:1px solid #26384a!important;box-shadow:0 14px 35px #0008!important}
+.bottom-item{color:#8ea2b5!important}
+.bottom-item.active{color:#efffff!important;background:linear-gradient(145deg,#163b40,#102b34)!important;box-shadow:0 0 0 1px #27bdb044!important}
+.bottom-item.active span{color:#35d6c5!important}
+.messages{background:radial-gradient(ellipse at 50% 0%,#142b35 0%,#090e16 68%)!important}
+.message{background:#1a2a39!important;color:#e9f3fb!important}
+.message.mine{background:linear-gradient(135deg,#176e70,#14565f)!important;color:#f2ffff!important}
+.time{color:#b6d0d4!important}
+.composer{background:#0b121b!important}
+.compose-shell{background:#111d2a!important;border-color:#2b3c4d!important}
+.welcome{color:#edf4fb!important}
+.welcome p{color:#92a5b7!important}
+.welcomelogo{background:linear-gradient(145deg,#28c8b7,#126e7a)!important;box-shadow:0 14px 40px #13a89d33!important}
+dialog,.xdrop-page-dialog,#settingsDialog.xdrop-page-dialog,#settingsDetailDialog.xdrop-page-dialog{
+ background:#101925!important;color:#eaf2f9!important;border-color:#2a3b4d!important;
+ box-shadow:0 24px 80px #000b!important;
+}
+dialog::backdrop{background:#02060bd9!important;backdrop-filter:blur(8px)}
+#settingsDialog .page-topbar,#settingsDetailDialog .page-topbar{
+ background:#111d2a!important;color:#edf4fb!important;border-bottom:1px solid #293a4b!important;
+}
+#settingsDialog .page-topbar span,#settingsDetailDialog .page-topbar span{color:#edf4fb!important}
+#settingsDialog .page-topbar .icon,#settingsDetailDialog .page-topbar .icon{background:#1b2c3d!important;color:#d9eaf5!important;border-color:#30475a!important}
+#settingsAccountCard.settings-account{
+ background:linear-gradient(135deg,#172b3a,#111d2a)!important;color:#edf4fb!important;
+ border-color:#2c4254!important;box-shadow:0 8px 24px #0003!important;
+}
+#settingsAccountCard .small-avatar{background:linear-gradient(145deg,#1a8e8b,#244c66)!important;color:#eaffff!important}
+#settingsAccountCard strong{color:#edf4fb!important}
+#settingsAccountCard small{color:#9aafbf!important}
+#settingsDialog .settings-list{background:#111c28!important;border-color:#293b4c!important}
+#settingsDialog .settings-row{background:#111c28!important;color:#eaf2f9!important;border-bottom-color:#263747!important}
+#settingsDialog .settings-row:active{background:#1a2c3a!important}
+#settingsDialog .settings-row>span{background:#19343b!important;color:#42cfc0!important}
+#settingsDialog .settings-row strong{color:#edf4fb!important}
+#settingsDialog .settings-row small{color:#91a6b7!important}
+#settingsDialog .settings-row b{color:#71899b!important}
+#settingsDialog .settings-notice{color:#8499aa!important}
+#settingsDetailDialog .profile-info-card{background:#152231!important;color:#eaf2f9!important;border-color:#2c4053!important}
+#settingsDetailDialog .profile-info-card p,#settingsDetailDialog .profile-info-card label{color:#a7b8c7!important}
+#settingsDetailDialog .profile-info-card input:not([type=color]),#settingsDetailDialog .profile-info-card textarea,#settingsDetailDialog .profile-info-card select{
+ background:#0c1520!important;color:#eaf2f9!important;border-color:#304456!important;
+}
+#settingsDetailDialog .profile-action{background:#19383c!important;color:#8ce9df!important;border-color:#2b5b5d!important}
+.profile-info-row{border-bottom-color:#293a4b!important}
+#settingsDetailDialog .profile-section-title{color:#55d4c7!important}
+.auth-shell{background:radial-gradient(ellipse at 50% 0%,#12343d 0%,#080b12 60%)!important}
+.auth-card{background:#101925!important;border-color:#293b4d!important}
+.tabs{background:#0b131d!important}
+.tab.active{background:#1b3b42!important;color:#efffff!important}
+input,textarea,select{background:#0b1520!important;color:#edf4fb!important;border-color:#2b4053!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+
+<style id="xdrop-social-screens">
+.social-panel{height:100%;min-height:0;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#152b36 0%,#090e16 62%);color:#edf4fb;animation:xdropScreenIn .32s ease both}
+.social-header{min-height:112px;padding:25px clamp(20px,5vw,48px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #253747;background:#0e1823}
+.social-header .eyebrow{font-size:9px;font-weight:800;letter-spacing:2px;color:#51cfc1}
+.social-header h2{font-size:26px;letter-spacing:-.5px;margin:6px 0 3px}
+.social-header p{margin:0;color:#91a5b6;font-size:13px}
+.social-header-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:#17343c;color:#51d2c4;font-size:24px;border:1px solid #2a5960}
+.social-content{max-width:780px;margin:0 auto;padding:22px clamp(14px,4vw,28px) 100px}
+.status-create-card{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;border:1px solid #2a4051;background:linear-gradient(130deg,#172b39,#111d29);box-shadow:0 10px 28px #0003}
+.status-avatar-wrap{position:relative}
+.status-avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#2abdaf,#1a6074);font-size:22px;font-weight:800;color:#f1ffff;border:2px solid #315e67}
+.status-plus{position:absolute;right:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:#29c7a7;color:#071b1b;border:2px solid #142431;font-weight:800}
+.status-copy{flex:1;display:grid;gap:4px}.status-copy strong{font-size:14px}.status-copy small{font-size:12px;color:#91a5b6}
+.status-arrow{font-size:24px;color:#7c95a7}
+.social-section-title{display:flex;align-items:center;gap:9px;margin:28px 3px 13px;color:#9bb0bf;font-size:10px;font-weight:800;letter-spacing:1.7px}
+.section-dot{width:6px;height:6px;border-radius:50%;background:#29c7a7;box-shadow:0 0 12px #29c7a7}
+.social-empty{min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px 20px;border:1px dashed #30485a;border-radius:20px;background:linear-gradient(145deg,#111e2b,#0d1722);animation:xdropCardIn .45s .08s both}
+.social-empty-icon{width:62px;height:62px;border-radius:21px;display:grid;place-items:center;background:#19343c;color:#55d5c8;font-size:30px;margin-bottom:13px}
+.social-empty h3{font-size:16px;margin:0 0 7px}.social-empty p{max-width:360px;color:#91a6b7;font-size:12px;line-height:1.65;margin:0}
+.feature-note{display:block;max-width:420px;margin-top:13px;padding:9px 12px;border-radius:10px;background:#172a35;color:#79bdb9;font-size:10px;line-height:1.5}
+.group-hero{display:flex;align-items:center;gap:16px;padding:20px;border:1px solid #2c4853;border-radius:19px;background:linear-gradient(120deg,#15353b,#142434);box-shadow:0 10px 28px #0003}
+.group-hero-icon{width:55px;height:55px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#27c6b5,#176c79);color:#061619;font-size:25px}
+.group-hero strong,.group-hero small{display:block}.group-hero strong{font-size:14px}.group-hero small{font-size:11px;color:#9bb4c0;margin-top:5px;line-height:1.5}
+@keyframes xdropScreenIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes xdropCardIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.app{grid-template-columns:1fr}.main{display:none}.app.updates-open .sidebar,.app.groups-open .sidebar{display:none}.app.updates-open .main,.app.groups-open .main{display:flex}.social-header{min-height:100px;padding:18px 18px}.social-header h2{font-size:23px}.social-content{padding:17px 14px 95px}.social-empty{min-height:220px}}
+</style>
+
 </head>
 <body>
 <div id="auth" class="auth-shell"><div class="auth-card">
@@ -565,10 +823,45 @@ body{background:#edf3f7!important;color:#172b3a!important}
    <button id="adminConsoleBtn" class="tool-link hidden" type="button"><span class="tool-icon" style="background:#12334a;color:#6fdcff">▦</span><span><strong>NEXORA Admin</strong><small>Platform control centre</small></span><b>›</b></button>
   </div>
   <footer class="profile"><button id="openMyProfile" class="avatar profile-open" type="button" aria-label="Open profile"><span id="myAvatar">X</span></button><button id="openMyProfileText" class="profilemeta profile-open-text" type="button"><strong id="myName">You</strong><span id="myEmail" class="muted tiny"></span></button><button id="openSettings" class="icon" title="Settings" aria-label="Settings">⚙</button><button id="logout" class="icon" title="Log out" aria-label="Log out">↗</button></footer>
-  <nav class="bottom-nav" aria-label="Main navigation"><button class="bottom-item active" id="mobileChatsNav" type="button" aria-current="page"><span>⌂</span><small>Chats</small></button><button class="bottom-item ai-nav" id="mobileAiNav" type="button"><span>✧</span><small>AI</small></button><button class="bottom-item" type="button" disabled title="Coming soon"><span>◉</span><small>Updates</small></button><button class="bottom-item" type="button" disabled title="Coming soon"><span>◎</span><small>Groups</small></button><button class="bottom-item" id="mobileProfileNav" type="button"><span>♙</span><small>Profile</small></button><button class="bottom-item" id="mobileSettingsNav" type="button"><span>⚙</span><small>Settings</small></button></nav>
+  <nav class="bottom-nav" aria-label="Main navigation"><button class="bottom-item active" id="mobileChatsNav" type="button" aria-current="page"><span>⌂</span><small>Chats</small></button><button class="bottom-item ai-nav" id="mobileAiNav" type="button"><span>✧</span><small>AI</small></button><button class="bottom-item" id="mobileUpdatesNav" type="button"><span>◉</span><small>Updates</small></button><button class="bottom-item" id="mobileGroupsNav" type="button"><span>◎</span><small>Groups</small></button><button class="bottom-item admin-tab hidden" id="mobileAdminNav" type="button" aria-label="Admin dashboard"><span>▦</span><small>Admin</small></button><button class="bottom-item" id="mobileProfileNav" type="button"><span>♙</span><small>Profile</small></button><button class="bottom-item" id="mobileSettingsNav" type="button"><span>⚙</span><small>Settings</small></button></nav>
  </aside>
  <main class="main"><section id="aiPanel" class="ai-panel hidden" aria-label="X-DROP AI"><header class="ai-topbar"><button id="aiBack" class="icon mobileback" type="button" aria-label="Back to chats">←</button><div class="ai-mark">✦</div><div class="ai-title"><strong>X-DROP AI</strong><small>Smart assistance, built into X-DROP</small></div><span id="aiStatus" class="ai-status">READY TO CONNECT</span></header><div class="ai-content" id="aiContent"><div id="aiWelcome" class="ai-welcome"><div class="ai-orb">✦</div><h2>Meet your X-DROP assistant.</h2><p>Ask questions, learn coding, get writing help and explore ideas. Your AI chat is connected through a protected server endpoint.</p></div><div id="aiFeatureGrid" class="ai-feature-grid"><article class="ai-feature"><span>⌘</span><strong>Code & debug</strong><small>Understand code, find errors and learn step by step.</small></article><article class="ai-feature"><span>◈</span><strong>Image support</strong><small>Image understanding will be added in a later update.</small></article><article class="ai-feature"><span>✎</span><strong>Write & create</strong><small>Draft messages, ideas, plans and useful content.</small></article><article class="ai-feature"><span>▦</span><strong>Business support</strong><small>Organise customer questions and workflows.</small></article></div><div id="aiMessages" class="ai-messages" aria-live="polite"></div><div class="ai-connect-note"><strong>Privacy & usage</strong>Your message is sent to X-DROP's server-side AI endpoint after sign-in. Avoid sending passwords, private keys or sensitive personal information. AI usage may be subject to service limits.</div><form id="aiForm" class="ai-input-row"><input id="aiPrompt" type="text" maxlength="4000" placeholder="Ask X-DROP AI anything…" autocomplete="off" aria-label="Message X-DROP AI"><button id="aiSend" type="submit">Send</button></form><p class="ai-footnote">X-DROP AI can make mistakes. Check important information before relying on it.</p></div></section><div id="welcome" class="welcome"><div class="welcomelogo">X</div><h2>Welcome to X-DROP</h2><p>Choose a conversation or start a new one.</p><button id="welcomeNew" class="primary">＋ Start a conversation</button></div>
- <section id="chatPanel" class="panel hidden"><header class="chathead"><button id="back" class="icon mobileback" aria-label="Back">←</button><div id="chatAvatar" class="avatar">X</div><div class="heading"><strong id="chatTitle">Conversation</strong><span class="muted tiny">X-DROP chat</span></div><div class="chat-actions"><button class="chat-action" type="button" title="Video calls coming soon" aria-label="Video calls coming soon">▣</button><button class="chat-action" type="button" title="Voice calls coming soon" aria-label="Voice calls coming soon">☎</button><button class="chat-action" type="button" title="More options coming soon" aria-label="More options coming soon">⋮</button></div></header><div id="messages" class="messages"></div><form id="composer" class="composer"><div class="compose-shell"><button id="emojiButton" class="compose-tool" type="button" aria-label="Insert emoji">☻</button><input id="messageInput" maxlength="4000" autocomplete="off" placeholder="Write a message…"><button id="attachButton" class="compose-tool" type="button" aria-label="Attachments">♧</button><button id="cameraButton" class="compose-tool" type="button" aria-label="Camera">▣</button></div><button class="send" aria-label="Send message">➤</button></form><p class="footnote tiny">Never share passwords or verification codes.</p></section></main>
+ <section id="chatPanel" class="panel hidden"><header class="chathead"><button id="back" class="icon mobileback" aria-label="Back">←</button><div id="chatAvatar" class="avatar">X</div><div class="heading"><strong id="chatTitle">Conversation</strong><span class="muted tiny">X-DROP chat</span></div><div class="chat-actions"><button class="chat-action" type="button" title="Video calls coming soon" aria-label="Video calls coming soon">▣</button><button class="chat-action" type="button" title="Voice calls coming soon" aria-label="Voice calls coming soon">☎</button><button class="chat-action" type="button" title="More options coming soon" aria-label="More options coming soon">⋮</button></div></header><div id="messages" class="messages"></div><form id="composer" class="composer"><div class="compose-shell"><button id="emojiButton" class="compose-tool" type="button" aria-label="Insert emoji">☻</button><input id="messageInput" maxlength="4000" autocomplete="off" placeholder="Write a message…"><button id="attachButton" class="compose-tool" type="button" aria-label="Attachments">♧</button><button id="cameraButton" class="compose-tool" type="button" aria-label="Camera">▣</button></div><button class="send" aria-label="Send message">➤</button></form><p id="chatSendStatus" class="chat-send-status" role="status" aria-live="polite"></p><p class="footnote tiny">Never share passwords or verification codes.</p>
+</section>
+<section id="updatesPanel" class="social-panel hidden" aria-label="Updates">
+ <header class="social-header"><div><span class="eyebrow">YOUR CIRCLE</span><h2>Updates</h2><p>Moments from people you connect with.</p></div><span class="social-header-mark">◉</span></header>
+ <div class="social-content">
+  <section class="status-create-card">
+   <div class="status-avatar-wrap"><div class="status-avatar">X</div><span class="status-plus">＋</span></div>
+   <div class="status-copy"><strong>My status</strong><small>Share a moment with your contacts</small></div>
+   <span class="status-arrow">›</span>
+  </section>
+  <div class="social-section-title"><span>RECENT UPDATES</span><span class="section-dot"></span></div>
+  <div class="social-empty">
+   <div class="social-empty-icon">◌</div>
+   <h3>Your updates will appear here</h3>
+   <p>When your contacts share a photo, video or text status, you'll find it here.</p>
+   <span class="feature-note">Status publishing and 24-hour expiry need the media-storage service to be connected.</span>
+  </div>
+ </div>
+</section>
+<section id="groupsPanel" class="social-panel hidden" aria-label="Groups">
+ <header class="social-header"><div><span class="eyebrow">STAY CONNECTED</span><h2>Groups</h2><p>Bring conversations together.</p></div><span class="social-header-mark">◎</span></header>
+ <div class="social-content">
+  <div class="group-hero">
+   <div class="group-hero-icon">✦</div>
+   <div><strong>Better conversations, together.</strong><small>Create spaces for friends, teams and communities.</small></div>
+  </div>
+  <div class="social-section-title"><span>YOUR GROUPS</span><span class="section-dot"></span></div>
+  <div class="social-empty">
+   <div class="social-empty-icon">◎</div>
+   <h3>No groups yet</h3>
+   <p>Groups you create or join will appear here, with their members and latest messages.</p>
+   <span class="feature-note">Group creation, member invitations and group messaging require the group database tables and access policies.</span>
+  </div>
+ </div>
+</section>
+</main>
 </div>
 <dialog id="myProfileDialog" class="xdrop-page-dialog">
  <div class="page-topbar"><button id="closeMyProfile" class="icon" type="button">←</button><span>My profile</span><button id="profileEditToggle" class="icon" type="button" title="Edit profile">✎</button></div>
@@ -808,8 +1101,8 @@ function adminSetPage(page){
  if(page==="users")loadAdminUsers();if(page==="verification")loadAdminRequests();if(page==="announcements")loadAdminAnnouncements();
 }
 async function checkXdropAdmin(){
- xdropIsAdmin=false;$("adminConsoleBtn")?.classList.add("hidden");
- try{const {data,error}=await db.rpc("xdrop_is_admin");if(error)throw error;xdropIsAdmin=data===true;$("adminConsoleBtn")?.classList.toggle("hidden",!xdropIsAdmin)}
+ xdropIsAdmin=false;$("adminConsoleBtn")?.classList.add("hidden");$("mobileAdminNav")?.classList.add("hidden");
+ try{const {data,error}=await db.rpc("xdrop_is_admin");if(error)throw error;xdropIsAdmin=data===true;$("adminConsoleBtn")?.classList.toggle("hidden",!xdropIsAdmin);$("mobileAdminNav")?.classList.toggle("hidden",!xdropIsAdmin)}
  catch(e){console.warn("Admin role check unavailable:",e.message)}
 }
 async function openXdropAdmin(){
@@ -857,7 +1150,7 @@ async function loadAdminAnnouncements(){
  el.innerHTML=data?.length?data.map(a=>`<article class="admin-announcement"><strong>${escapeAdmin(a.title)}</strong><p>${escapeAdmin(a.body)}</p><small>${new Date(a.created_at).toLocaleString()}</small></article>`).join(""):'<div class="admin-empty">No announcements published yet.</div>'}
  catch(e){el.innerHTML=`<div class="admin-empty">${escapeAdmin(e.message)} · Apply the included SQL setup.</div>`}
 }
-$("adminConsoleBtn").addEventListener("click",openXdropAdmin);
+$("adminConsoleBtn").addEventListener("click",openXdropAdmin);$("mobileAdminNav").addEventListener("click",openXdropAdmin);
 $("closeXdropAdmin").addEventListener("click",()=>$("xdropAdminDialog").close());
 document.querySelectorAll(".admin-nav").forEach(b=>b.addEventListener("click",()=>adminSetPage(b.dataset.adminPage)));
 document.querySelectorAll("[data-admin-jump]").forEach(b=>b.addEventListener("click",()=>adminSetPage(b.dataset.adminJump)));
@@ -889,9 +1182,13 @@ async function boot(){
  paintAllMyAvatars(profileAvatarUrl);
  showApp();
  await checkXdropAdmin();
- await loadChats();
+ try{await loadChats()}catch(e){
+  console.warn("Chat list unavailable:",e.message);
+  chatStatus("Chats could not load: "+e.message,"error");
+  $("chatList").innerHTML='<div class="empty"><strong>Could not load conversations</strong><span>'+escapeAdmin(e.message)+'</span><button class="primary" type="button" onclick="location.reload()">Retry</button></div>';
+ }
 }
-$("logout").onclick=async()=>{await db.auth.signOut();user=null;showAuth()};
+$("logout").onclick=async()=>{await db.auth.signOut();user=null;$("mobileAdminNav")?.classList.add("hidden");showAuth()};
 async function openBusinessProfile(){
  $("businessNotice").textContent="";
  $("businessProfileForm").reset();
@@ -1017,12 +1314,27 @@ $("supportInboxBtn").onclick=openSupportInbox;
 $("closeSupportInbox").onclick=()=>$ ("supportInboxDialog").close();
 $("supportStatus").onchange=async()=>{if(!activeSupport)return;const next=$("supportStatus").value;try{const {error}=await db.from("support_conversations").update({status:next,updated_at:new Date().toISOString()}).eq("id",activeSupport.id);if(error)throw error;activeSupport.status=next;note("supportNotice","Conversation marked "+next+".",true);renderSupportList()}catch(e){note("supportNotice","Status update failed: "+e.message);$("supportStatus").value=activeSupport.status}};
 $("supportReplyForm").onsubmit=async e=>{e.preventDefault();if(!activeSupport)return;const body=$("supportReply").value.trim();if(!body)return;$("supportSend").disabled=true;try{const {data,error}=await db.from("support_messages").insert({conversation_id:activeSupport.id,sender_id:user.id,body}).select().single();if(error)throw error;activeSupport.support_messages=[...(activeSupport.support_messages||[]),data];$("supportReply").value="";renderSupportMessages(activeSupport);note("supportNotice","Reply sent.",true)}catch(err){note("supportNotice","Reply failed: "+err.message)}finally{$("supportSend").disabled=false}};
+function chatStatus(message="",kind=""){const el=$("chatSendStatus");if(!el)return;el.textContent=message;el.className="chat-send-status"+(kind?" "+kind:"")}
 $("searchEmail").addEventListener("input",renderChats);
 function openDialog(){$("chatNotice").textContent="";$("newChatDialog").showModal()}$("newChat").onclick=$("welcomeNew").onclick=openDialog;$("closeDialog").onclick=$("cancelDialog").onclick=()=>$("newChatDialog").close();
 $("findPerson").onclick=async()=>{const email=$("recipientEmail").value.trim().toLowerCase();if(!email)return;note("chatNotice","Searching…",true);try{const {data:person,error}=await db.rpc("find_user_by_email",{lookup_email:email});if(error)throw error;if(!person||!person.id){note("chatNotice","No account found with that email.");return}if(person.id===user.id){note("chatNotice","You cannot chat with yourself.");return}const {data:chatId,error:createError}=await db.rpc("create_direct_chat",{other_user:person.id});if(createError)throw createError;$("newChatDialog").close();$("recipientEmail").value="";await loadChats();await openChat(chatId)}catch(e){note("chatNotice",e.message)}};
 async function loadChats(){const {data,error}=await db.from("chat_members").select("chat_id,chats(id,chat_members(user_id,profiles(display_name,avatar_url)),messages(body,created_at))").eq("user_id",user.id);if(error)throw error;chats=(data||[]).map(x=>{const c=x.chats,other=(c.chat_members||[]).find(m=>m.user_id!==user.id)?.profiles,msg=(c.messages||[]).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0];return{id:c.id,name:other?.display_name||"X-DROP user",avatar_url:other?.avatar_url||"",last:msg?.body||"Start chatting",time:msg?.created_at}}).sort((a,b)=>new Date(b.time||0)-new Date(a.time||0));renderChats()}
 function renderChats(){$("chatList").innerHTML="";const q=($("searchEmail").value||"").trim().toLowerCase();const visible=chats.filter(c=>(c.name+" "+c.last).toLowerCase().includes(q));if(!visible.length){$("chatList").innerHTML=q?'<div class="empty">No matching conversations.</div>':'<div class="empty"><div class="empty-icon">✉</div><strong>Your conversations will appear here</strong><span>Start a chat and connect with your people.</span><button class="primary" type="button" onclick="document.getElementById(&quot;newChat&quot;).click()">＋ Start a conversation</button></div>';return}visible.forEach(c=>{const el=document.createElement("div");el.className="chatitem"+(active?.id===c.id?" selected":"");const av=document.createElement("div");av.className="avatar";paintAvatarNode(av,c.avatar_url,initials(c.name));const meta=document.createElement("div");meta.className="chatmeta";const strong=document.createElement("strong");strong.textContent=c.name;const span=document.createElement("span");span.textContent=c.last;meta.append(strong,span);el.append(av,meta);el.onclick=()=>openChat(c.id);$("chatList").append(el)})}
-async function openChat(id){$("app").classList.remove("ai-open");$("aiPanel").classList.add("hidden");setMainNav("mobileChatsNav");selfChatMode=false;active=chats.find(c=>c.id===id)||{id,name:"Conversation"};$("chatTitle").textContent=active.name;$("chatAvatar").textContent=initials(active.name);$("welcome").classList.add("hidden");$("chatPanel").classList.remove("hidden");$("app").classList.add("chat-open");renderChats();if(channel)await db.removeChannel(channel);const {data,error}=await db.from("messages").select("*").eq("chat_id",id).order("created_at",{ascending:true}).limit(200);if(error)throw error;$("messages").innerHTML="";data.forEach(addMessage);channel=db.channel("chat-"+id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"chat_id=eq."+id},p=>addMessage(p.new)).subscribe()}
+async function openChat(id){
+ $("app").classList.remove("ai-open");$("aiPanel").classList.add("hidden");setMainNav("mobileChatsNav");selfChatMode=false;
+ active=chats.find(c=>c.id===id)||{id,name:"Conversation"};
+ $("chatTitle").textContent=active.name;$("chatAvatar").textContent=initials(active.name);
+ $("welcome").classList.add("hidden");$("chatPanel").classList.remove("hidden");$("app").classList.add("chat-open");
+ renderChats();$("messages").innerHTML="";chatStatus("Loading conversation…");
+ try{
+  if(channel){await db.removeChannel(channel);channel=null}
+  const {data,error}=await db.from("messages").select("*").eq("chat_id",id).order("created_at",{ascending:true}).limit(200);
+  if(error)throw error;
+  (data||[]).forEach(addMessage);
+  channel=db.channel("chat-"+id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"chat_id=eq."+id},p=>addMessage(p.new))
+   .subscribe(status=>{if(status==="SUBSCRIBED")chatStatus("Connected","good");else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")chatStatus("Live updates unavailable. Check Supabase Realtime settings.","error")});
+ }catch(err){chatStatus("Could not load messages: "+err.message,"error")}
+}
 function updateSelfChatLabel(){
  const displayName=$("myName")?.textContent||user?.email?.split("@")[0]||"X-DROP user";
  if($("selfChatName"))$("selfChatName").textContent=displayName+" 👑 (You)";
@@ -1037,22 +1349,52 @@ async function openSelfChat(){
  $("messageInput").placeholder="Write a private note…";
  if(channel){await db.removeChannel(channel);channel=null}
  const {data,error}=await db.from("self_messages").select("*").eq("user_id",user.id).order("created_at",{ascending:true}).limit(300);
- if(error){alert("Could not load your private messages: "+error.message);return}
+ if(error){chatStatus("Could not load private notes: "+error.message,"error");return}
  $("messages").innerHTML="";(data||[]).forEach(m=>addMessage({...m,sender_id:user.id}));
- channel=db.channel("self-chat-"+user.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"self_messages",filter:"user_id=eq."+user.id},p=>addMessage({...p.new,sender_id:user.id})).subscribe();
+ channel=db.channel("self-chat-"+user.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"self_messages",filter:"user_id=eq."+user.id},p=>addMessage({...p.new,sender_id:user.id})).subscribe(status=>{if(status==="SUBSCRIBED")chatStatus("Private notes connected","good");else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")chatStatus("Live updates unavailable.","error")});
 }
 $("selfChatBtn").onclick=openSelfChat;
 $("emojiButton").onclick=()=>{const input=$("messageInput");const start=input.selectionStart??input.value.length;const end=input.selectionEnd??input.value.length;input.value=input.value.slice(0,start)+"🙂"+input.value.slice(end);input.focus();input.setSelectionRange(start+2,start+2)};
 $("attachButton").onclick=()=>alert("Photo and file sharing are coming in a future X-DROP update.");
 $("cameraButton").onclick=()=>alert("Camera sharing is coming in a future X-DROP update.");
 function addMessage(m){if(document.querySelector('[data-mid="'+m.id+'"]'))return;const el=document.createElement("div");el.className="message"+(m.sender_id===user.id?" mine":"");el.dataset.mid=m.id;const body=document.createElement("span");body.textContent=m.body;const time=document.createElement("span");time.className="time";time.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});el.append(body,time);$("messages").append(el);$("messages").scrollTop=$("messages").scrollHeight}
-$("composer").onsubmit=async e=>{e.preventDefault();const body=$("messageInput").value.trim();if(!body||!active)return;$("messageInput").value="";const {error}=selfChatMode?await db.from("self_messages").insert({user_id:user.id,body}):await db.from("messages").insert({chat_id:active.id,sender_id:user.id,body});if(error){$("messageInput").value=body;alert("Message not sent: "+error.message)}};
-$("back").onclick=()=>{$("app").classList.remove("chat-open");$("chatPanel").classList.add("hidden");$("welcome").classList.remove("hidden");active=null;selfChatMode=false;$("messageInput").placeholder="Write a message…";if(channel){db.removeChannel(channel);channel=null}renderChats()};
+$("composer").onsubmit=async e=>{
+ e.preventDefault();
+ const input=$("messageInput"),send=$("composer").querySelector(".send"),body=input.value.trim();
+ if(!body||!active||!user||!db)return;
+ const chatAtSend=active.id,isSelf=selfChatMode;
+ input.value="";send.disabled=true;chatStatus("Sending…");
+ try{
+  const query=isSelf
+   ?db.from("self_messages").insert({user_id:user.id,body}).select().single()
+   :db.from("messages").insert({chat_id:chatAtSend,sender_id:user.id,body}).select().single();
+  const {data,error}=await query;
+  if(error)throw error;
+  addMessage(isSelf?{...data,sender_id:user.id}:data);
+  chatStatus("Message sent","good");
+  if(!isSelf){const item=chats.find(c=>c.id===chatAtSend);if(item){item.last=body;item.time=data.created_at;renderChats()}}
+ }catch(err){input.value=body;chatStatus("Message not sent: "+err.message,"error")}
+ finally{send.disabled=false;input.focus()}
+};
+$("back").onclick=()=>{$("app").classList.remove("chat-open");$("chatPanel").classList.add("hidden");$("welcome").classList.remove("hidden");active=null;selfChatMode=false;$("messageInput").placeholder="Write a message…";chatStatus();if(channel){db.removeChannel(channel);channel=null}renderChats()};
 // X-DROP navigation: AI tab is an honest setup screen until its secure backend is connected.
 function setMainNav(activeId){const items=[...document.querySelectorAll(".bottom-item")];items.forEach((b,i)=>{b.classList.toggle("active",b.id===activeId);if(b.id===activeId){b.setAttribute("aria-current","page");document.querySelector(".bottom-nav")?.style.setProperty("--nav-index",String(i))}else b.removeAttribute("aria-current")})}
 function openAiPanel(){if(channel){db.removeChannel(channel);channel=null}selfChatMode=false;active=null;$ ("chatPanel").classList.add("hidden");$("welcome").classList.add("hidden");$("aiPanel").classList.remove("hidden");$("app").classList.remove("chat-open");$("app").classList.add("ai-open");setMainNav("mobileAiNav")}
-function openChatsHome(){$("app").classList.remove("ai-open","chat-open");$("aiPanel").classList.add("hidden");$("chatPanel").classList.add("hidden");$("welcome").classList.remove("hidden");setMainNav("mobileChatsNav")}
+function openChatsHome(){$("app").classList.remove("ai-open","chat-open","updates-open","groups-open");$("aiPanel").classList.add("hidden");$("chatPanel").classList.add("hidden");$("updatesPanel").classList.add("hidden");$("groupsPanel").classList.add("hidden");$("welcome").classList.remove("hidden");setMainNav("mobileChatsNav")}
 $("xdropAiBtn").onclick=openAiPanel;$("mobileAiNav").onclick=openAiPanel;$("aiBack").onclick=openChatsHome;$("mobileChatsNav").onclick=openChatsHome;
+function openSocialPanel(which){
+ if(channel){db.removeChannel(channel);channel=null}
+ selfChatMode=false;active=null;
+ $("aiPanel").classList.add("hidden");$("chatPanel").classList.add("hidden");$("welcome").classList.add("hidden");
+ $("updatesPanel").classList.toggle("hidden",which!=="updates");
+ $("groupsPanel").classList.toggle("hidden",which!=="groups");
+ $("app").classList.remove("chat-open","ai-open","updates-open","groups-open");
+ $("app").classList.add(which==="updates"?"updates-open":"groups-open");
+ setMainNav(which==="updates"?"mobileUpdatesNav":"mobileGroupsNav");
+}
+$("mobileUpdatesNav").onclick=()=>openSocialPanel("updates");
+$("mobileGroupsNav").onclick=()=>openSocialPanel("groups");
+
 // X-DROP AI frontend connection. The server validates the Supabase session.
 const aiConversation=[];
 function addAiBubble(role,text,isError=false){
@@ -1178,6 +1520,6 @@ $("closeSubscriptions").onclick=()=>$ ("subscriptionDialog").close();
 document.querySelectorAll(".cycle-btn").forEach(btn=>btn.onclick=()=>{document.querySelectorAll(".cycle-btn").forEach(b=>b.classList.toggle("active",b===btn));const yearly=btn.dataset.cycle==="yearly";document.querySelectorAll(".plan-price").forEach(el=>el.textContent=yearly?el.dataset.yearly:el.dataset.monthly);document.querySelectorAll(".plan-period").forEach(el=>{if(el.dataset.periodMonthly)el.textContent=yearly?el.dataset.periodYearly:el.dataset.periodMonthly})});
 document.querySelectorAll(".subscribe-plan").forEach(btn=>btn.onclick=()=>alert("Subscription checkout is not connected yet. No payment has been taken. We will activate this after secure payment setup."));
 
-(async()=>{if(!ready){showAuth();note("authNotice","Backend setup required: follow README.md.");return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);db.auth.onAuthStateChange((event,s)=>{if(event==="PASSWORD_RECOVERY"){showAuth();setMode("recovery");note("authNotice","Enter your new password below.",true)}else if(!s){user=null;showAuth()}});try{await boot()}catch(e){showAuth();note("authNotice",e.message)}})();
+(async()=>{if(!ready){showAuth();note("authNotice","Backend setup required: follow README.md.");return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);db.auth.onAuthStateChange((event,s)=>{if(event==="PASSWORD_RECOVERY"){showAuth();setMode("recovery");note("authNotice","Enter your new password below.",true)}else if(!s){user=null;$("mobileAdminNav")?.classList.add("hidden");showAuth()}});try{await boot()}catch(e){showAuth();note("authNotice",e.message)}})();
 </script>
 </body></html>
