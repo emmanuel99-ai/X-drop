@@ -393,6 +393,21 @@ html[data-xdrop-wallpaper="plain"] .messages{background-image:none}html[data-xdr
 }
 body.xdrop-reduce-motion .app,body.xdrop-reduce-motion .sidehead,body.xdrop-reduce-motion .search,body.xdrop-reduce-motion .conversation-heading,body.xdrop-reduce-motion .quick-tools-label,body.xdrop-reduce-motion .profile,body.xdrop-reduce-motion .chatitem,body.xdrop-reduce-motion .welcomelogo,body.xdrop-reduce-motion .welcome h2,body.xdrop-reduce-motion .welcome p,body.xdrop-reduce-motion .welcome .primary,body.xdrop-reduce-motion .chathead,body.xdrop-reduce-motion .message,body.xdrop-reduce-motion .ai-orb,body.xdrop-reduce-motion .bottom-nav,body.xdrop-reduce-motion .bottom-item.active span{animation:none!important}
 
+
+/* NEXORA ADMIN V2 — dashboard inspired by the supplied Admin Dashboard V2 reference */
+.xdrop-admin-dialog{width:min(1480px,98vw);height:min(920px,96dvh);max-width:none;max-height:none;padding:0;border:1px solid #263c51;border-radius:22px;background:#07111d;color:#eaf3ff;overflow:hidden;box-shadow:0 35px 120px #000d}
+.xdrop-admin-dialog::backdrop{background:#020812d9;backdrop-filter:blur(10px)}
+.admin-shell{display:grid;grid-template-columns:236px minmax(0,1fr);height:100%;background:radial-gradient(ellipse at 90% 0%,#12345155,transparent 36%),#081321}
+.admin-sidebar{display:flex;flex-direction:column;gap:8px;padding:25px 16px;background:linear-gradient(180deg,#0c1b2b,#091522);border-right:1px solid #20354a}
+.admin-brand{display:flex;align-items:center;gap:11px;padding:3px 8px 30px}.admin-brand-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#21c6c1,#1673a8);font-weight:900;color:#04121d;box-shadow:0 8px 25px #1ba6b555}.admin-brand strong{display:block;letter-spacing:2px;font-size:13px}.admin-brand small{display:block;color:#7190a9;font-size:9px;letter-spacing:1.4px;margin-top:4px}
+.admin-side-label,.admin-eyebrow{font-size:9px;letter-spacing:1.6px;color:#7292ad;font-weight:800}.admin-side-label{padding:0 10px 8px}.admin-nav{display:flex;align-items:center;gap:12px;width:100%;border:1px solid transparent;background:transparent;color:#92a9bf;padding:12px 13px;border-radius:11px;text-align:left;font-size:12px;cursor:pointer;transition:.25s}.admin-nav span{font-size:17px;width:20px;text-align:center}.admin-nav:hover{background:#14283b;color:#eaf5ff}.admin-nav.active{background:linear-gradient(100deg,#123d56,#102a40);border-color:#24617a;color:#8de9ee;box-shadow:inset 3px 0 #27c5c3,0 8px 24px #0003}.admin-sidebar-foot{margin-top:auto;padding:14px 9px 4px;border-top:1px solid #1d3043;color:#7592a9;font-size:10px}.admin-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#37d6a4;box-shadow:0 0 12px #37d6a4;margin-right:7px}
+.admin-main{min-width:0;overflow:auto;padding:27px clamp(16px,3vw,38px) 18px}.admin-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:23px;border-bottom:1px solid #1b3043}.admin-topbar h2{font-size:24px;margin:7px 0 0;letter-spacing:-.6px}.admin-top-actions{display:flex;align-items:center;gap:13px}.admin-session-pill{font-size:9px;letter-spacing:1px;color:#78dfca;background:#12352f;border:1px solid #245b50;border-radius:30px;padding:9px 12px}.admin-close{width:36px;height:36px;border-radius:10px;border:1px solid #29435b;background:#102236;color:#b8d1e5;font-size:22px;cursor:pointer}.admin-page{padding-top:22px;animation:adminFadeIn .32s ease both}@keyframes adminFadeIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}.admin-welcome{display:flex;align-items:center;justify-content:space-between;min-height:148px;padding:25px 30px;border:1px solid #24516c;border-radius:17px;background:radial-gradient(ellipse at 80% 15%,#1d789655,transparent 40%),linear-gradient(110deg,#12314a,#10243a 60%,#102b40);overflow:hidden}.admin-welcome h3{font-size:25px;margin:10px 0 7px}.admin-welcome p,.admin-section-intro p{font-size:12px;color:#9ab1c7;margin:0;line-height:1.6}.admin-orb{display:grid;place-items:center;width:76px;height:76px;border:1px solid #66dce477;border-radius:24px;color:#9af4ec;font-size:35px;font-weight:900;background:#1a536b66;box-shadow:0 0 50px #1fc4ce35;transform:rotate(10deg);animation:adminOrb 5s ease-in-out infinite}@keyframes adminOrb{50%{transform:rotate(-8deg) translateY(-5px);box-shadow:0 0 65px #1fc4ce55}}
+.admin-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:17px 0}.admin-stat,.admin-card{border:1px solid #213b52;border-radius:14px;background:linear-gradient(145deg,#112338,#0c1b2c);box-shadow:0 12px 35px #0002}.admin-stat{padding:17px}.admin-stat span{display:block;color:#9bb2c7;font-size:11px}.admin-stat strong{display:block;font-size:27px;margin:12px 0 5px;color:#f0f7ff}.admin-stat small{color:#6f8ba4;font-size:9px}.admin-lower-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.admin-card{padding:19px}.admin-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.admin-card-head h3{font-size:15px;margin:6px 0 0}.admin-text-btn{border:0;background:transparent;color:#73dce0;font-size:11px;cursor:pointer}.admin-quick-link{display:flex;align-items:center;gap:12px;width:100%;padding:14px 0;border:0;border-top:1px solid #20364a;background:transparent;color:#eaf3ff;text-align:left;cursor:pointer}.admin-quick-link>span{display:grid;place-items:center;width:37px;height:37px;border-radius:11px;background:#143b52;color:#7de6e4;font-size:18px}.admin-quick-link div{flex:1}.admin-quick-link strong,.admin-quick-link small{display:block}.admin-quick-link strong{font-size:11px}.admin-quick-link small{font-size:9px;color:#819bb2;margin-top:4px}.admin-quick-link b{color:#7e9db6}
+.admin-section-intro{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:2px 0 19px}.admin-section-intro h3{font-size:22px;margin:7px 0}.admin-outline-btn{border:1px solid #31516b;border-radius:9px;padding:10px 13px;background:#10253a;color:#a9d5e7;font-size:11px;cursor:pointer}.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.admin-toolbar input{max-width:390px;width:100%;padding:12px 14px;border:1px solid #28435a;border-radius:10px;background:#0b1b2b;color:#eaf3ff;outline:none}.admin-toolbar input:focus{border-color:#29b9c2;box-shadow:0 0 0 3px #29b9c222}.admin-muted{font-size:10px;color:#7894aa}.admin-table-wrap{overflow:auto;border:1px solid #203a51;border-radius:13px;background:#0c1b2b}.admin-table{width:100%;border-collapse:collapse;min-width:620px}.admin-table th{text-align:left;padding:13px 15px;color:#7794ad;font-size:9px;letter-spacing:1px;border-bottom:1px solid #20384e}.admin-table td{padding:13px 15px;border-bottom:1px solid #1b3044;font-size:11px;color:#c4d5e5}.admin-table tr:last-child td{border-bottom:0}.admin-user-name{font-weight:700;color:#eef7ff}.admin-user-email{font-size:10px;color:#7794aa;margin-top:4px}.admin-status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:9px;background:#263342;color:#9eb1c1}.admin-status.verified{background:#123b35;color:#71e1bd}.admin-status.pending{background:#42351c;color:#f3c66f}.admin-row-action{border:1px solid #2a5a68;background:#103542;color:#85e5dc;border-radius:7px;padding:7px 10px;font-size:10px;cursor:pointer}.admin-row-action.revoke{border-color:#65404a;background:#351d29;color:#f0a7b5}
+.admin-request-list,.admin-announcement-list{display:grid;gap:10px}.admin-request{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px;border:1px solid #213b52;border-radius:12px;background:#0e2032}.admin-request strong,.admin-request small{display:block}.admin-request strong{font-size:12px}.admin-request small{font-size:10px;color:#7894aa;margin-top:5px}.admin-request-actions{display:flex;gap:7px}.admin-request-actions button{border:1px solid #2b5c58;background:#12372f;color:#7ce0bf;border-radius:8px;padding:8px 10px;font-size:10px;cursor:pointer}.admin-request-actions .reject{border-color:#633d4a;background:#351e29;color:#ef9bab}.admin-empty{padding:22px;text-align:center;color:#7994a9;font-size:11px}.admin-announcement-form{display:grid;gap:13px;margin-bottom:15px}.admin-announcement-form label{display:grid;gap:7px;color:#9db5ca;font-size:11px}.admin-announcement-form input,.admin-announcement-form textarea{width:100%;padding:12px;border:1px solid #29435a;border-radius:9px;background:#091827;color:#eaf3ff;font:inherit;resize:vertical}.admin-publish-btn{justify-self:start;border:0;border-radius:9px;padding:11px 16px;background:linear-gradient(100deg,#1caaa8,#237fb0);color:#04131d;font-weight:800;font-size:11px;cursor:pointer}.admin-announcement{padding:13px 0;border-bottom:1px solid #20364a}.admin-announcement:last-child{border-bottom:0}.admin-announcement strong{font-size:12px}.admin-announcement p{font-size:11px;color:#9bb0c3;line-height:1.55;margin:6px 0}.admin-announcement small{font-size:9px;color:#6e8aa2}.admin-notice{display:none;margin-top:12px;padding:10px 12px;border-radius:9px;background:#3a2c1a;color:#f2cb88;font-size:11px}.admin-notice.show{display:block}.admin-footer{display:flex;justify-content:space-between;gap:12px;margin-top:25px;padding-top:13px;border-top:1px solid #1b3043;color:#607e97;font-size:9px}.admin-footer span{color:#7893a9}
+@media(max-width:760px){.xdrop-admin-dialog{width:100vw;height:100dvh;border-radius:0;border:0}.admin-shell{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.admin-sidebar{display:flex;flex-direction:row;align-items:center;gap:4px;padding:9px 10px;border-right:0;border-bottom:1px solid #20354a;overflow-x:auto}.admin-brand{padding:0 10px 0 0;flex:0 0 auto}.admin-brand-mark{width:32px;height:32px}.admin-brand small,.admin-side-label,.admin-sidebar-foot{display:none}.admin-brand strong{font-size:10px}.admin-nav{flex:0 0 auto;width:auto;padding:9px 10px;font-size:10px;gap:6px;white-space:nowrap}.admin-nav span{font-size:14px;width:auto}.admin-main{padding:16px 13px 18px}.admin-topbar{padding-bottom:15px}.admin-topbar h2{font-size:20px}.admin-session-pill{font-size:8px;padding:8px}.admin-welcome{min-height:125px;padding:18px}.admin-welcome h3{font-size:21px}.admin-orb{width:55px;height:55px;font-size:26px}.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-stat{padding:13px}.admin-stat strong{font-size:23px}.admin-lower-grid{grid-template-columns:1fr}.admin-section-intro{align-items:flex-start}.admin-section-intro h3{font-size:19px}.admin-toolbar{align-items:flex-start;flex-direction:column}.admin-toolbar input{max-width:none}.admin-footer{flex-direction:column}.admin-request{align-items:flex-start;flex-direction:column}.admin-request-actions{width:100%}.admin-request-actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){.admin-page,.admin-orb{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -421,6 +436,7 @@ body.xdrop-reduce-motion .app,body.xdrop-reduce-motion .sidehead,body.xdrop-redu
    <button id="supportInboxBtn" class="tool-link" type="button"><span class="tool-icon support-icon">✉</span><span><strong>Customer Support</strong><small>View and reply to enquiries</small></span><b>›</b></button>
    <button id="autoRepliesBtn" class="tool-link" type="button"><span class="tool-icon auto-icon">⚡</span><span><strong>Auto Replies</strong><small>Manage instant responses</small></span><b>›</b></button>
    <button id="xdropAiBtn" class="tool-link" type="button"><span class="tool-icon" style="background:#2c1742;color:#d6a4ff">✦</span><span><strong>X-DROP AI</strong><small>Your smart assistant</small></span><b>›</b></button>
+   <button id="adminConsoleBtn" class="tool-link hidden" type="button"><span class="tool-icon" style="background:#12334a;color:#6fdcff">▦</span><span><strong>NEXORA Admin</strong><small>Platform control centre</small></span><b>›</b></button>
   </div>
   <footer class="profile"><button id="openMyProfile" class="avatar profile-open" type="button" aria-label="Open profile"><span id="myAvatar">X</span></button><button id="openMyProfileText" class="profilemeta profile-open-text" type="button"><strong id="myName">You</strong><span id="myEmail" class="muted tiny"></span></button><button id="openSettings" class="icon" title="Settings" aria-label="Settings">⚙</button><button id="logout" class="icon" title="Log out" aria-label="Log out">↗</button></footer>
   <nav class="bottom-nav" aria-label="Main navigation"><button class="bottom-item active" id="mobileChatsNav" type="button" aria-current="page"><span>▣</span><small>Chats</small></button><button class="bottom-item ai-nav" id="mobileAiNav" type="button"><span>✦</span><small>AI</small></button><button class="bottom-item" type="button" disabled title="Coming soon"><span>◉</span><small>Updates</small></button><button class="bottom-item" type="button" disabled title="Coming soon"><span>◎</span><small>Groups</small></button><button class="bottom-item" id="mobileProfileNav" type="button"><span>◉</span><small>Profile</small></button><button class="bottom-item" id="mobileSettingsNav" type="button"><span>⚙</span><small>Settings</small></button></nav>
@@ -517,6 +533,53 @@ body.xdrop-reduce-motion .app,body.xdrop-reduce-motion .sidehead,body.xdrop-redu
   <div class="actions"><button id="cancelAutoReplies" class="secondary" type="button">Cancel</button><button id="saveAutoReplies" class="primary" type="submit">Save settings</button></div>
  </form>
 </dialog>
+
+<dialog id="xdropAdminDialog" class="xdrop-admin-dialog">
+ <div class="admin-shell">
+  <aside class="admin-sidebar">
+   <div class="admin-brand"><span class="admin-brand-mark">N</span><div><strong>NEXORA</strong><small>X-DROP CONTROL</small></div></div>
+   <div class="admin-side-label">WORKSPACE</div>
+   <button class="admin-nav active" data-admin-page="overview"><span>◫</span> Overview</button>
+   <button class="admin-nav" data-admin-page="users"><span>♙</span> Users</button>
+   <button class="admin-nav" data-admin-page="verification"><span>✓</span> Verification</button>
+   <button class="admin-nav" data-admin-page="announcements"><span>◉</span> Announcements</button>
+   <div class="admin-sidebar-foot"><span class="admin-live-dot"></span> Secure admin session</div>
+  </aside>
+  <main class="admin-main">
+   <header class="admin-topbar"><div><div class="admin-eyebrow">NEXORA / X-DROP</div><h2 id="adminPageTitle">Overview</h2></div><div class="admin-top-actions"><span class="admin-session-pill">● OWNER ACCESS</span><button id="closeXdropAdmin" class="admin-close" type="button" aria-label="Close admin">×</button></div></header>
+   <div id="adminNotice" class="admin-notice" role="status"></div>
+   <section id="adminPageOverview" class="admin-page">
+    <div class="admin-welcome"><div><span class="admin-eyebrow">PLATFORM CONTROL CENTRE</span><h3>Good to see you.</h3><p>Monitor X-DROP activity and manage your community from one place.</p></div><div class="admin-orb">N</div></div>
+    <div class="admin-stat-grid">
+     <article class="admin-stat"><span>Total users</span><strong id="adminTotalUsers">—</strong><small>Registered X-DROP accounts</small></article>
+     <article class="admin-stat"><span>Verified accounts</span><strong id="adminVerifiedUsers">—</strong><small>Approved by an administrator</small></article>
+     <article class="admin-stat"><span>Pending reviews</span><strong id="adminPendingReviews">—</strong><small>Waiting for verification</small></article>
+     <article class="admin-stat"><span>Announcements</span><strong id="adminAnnouncementCount">—</strong><small>Published platform notices</small></article>
+    </div>
+    <div class="admin-lower-grid">
+     <article class="admin-card"><div class="admin-card-head"><div><span class="admin-eyebrow">ACCOUNT OPERATIONS</span><h3>Verification activity</h3></div><button class="admin-text-btn" data-admin-jump="verification" type="button">Open queue →</button></div><div id="adminOverviewQueue" class="admin-queue-preview"><div class="admin-empty">Loading verification activity…</div></div></article>
+     <article class="admin-card"><div class="admin-card-head"><div><span class="admin-eyebrow">QUICK ACCESS</span><h3>Management tools</h3></div></div><button class="admin-quick-link" data-admin-jump="users" type="button"><span>♙</span><div><strong>Manage accounts</strong><small>Search users and manage verification</small></div><b>›</b></button><button class="admin-quick-link" data-admin-jump="announcements" type="button"><span>◉</span><div><strong>Publish announcement</strong><small>Share an update with X-DROP users</small></div><b>›</b></button></article>
+    </div>
+   </section>
+   <section id="adminPageUsers" class="admin-page hidden">
+    <div class="admin-section-intro"><div><span class="admin-eyebrow">COMMUNITY</span><h3>Account management</h3><p>Find an account and manage its verified status.</p></div><button id="adminRefreshUsers" class="admin-outline-btn" type="button">↻ Refresh</button></div>
+    <div class="admin-toolbar"><input id="adminUserSearch" type="search" placeholder="Search by name or email…" aria-label="Search users"><span id="adminUserCount" class="admin-muted">Loading accounts…</span></div>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ACCOUNT</th><th>JOINED</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="adminUsersBody"><tr><td colspan="4" class="admin-empty">Loading accounts…</td></tr></tbody></table></div>
+   </section>
+   <section id="adminPageVerification" class="admin-page hidden">
+    <div class="admin-section-intro"><div><span class="admin-eyebrow">TRUST & SAFETY</span><h3>Verification queue</h3><p>Review requests and approve accounts that meet your requirements.</p></div><button id="adminRefreshRequests" class="admin-outline-btn" type="button">↻ Refresh</button></div>
+    <div id="adminVerificationList" class="admin-request-list"><div class="admin-empty">Loading requests…</div></div>
+   </section>
+   <section id="adminPageAnnouncements" class="admin-page hidden">
+    <div class="admin-section-intro"><div><span class="admin-eyebrow">COMMUNICATIONS</span><h3>Announcements</h3><p>Publish a platform update for signed-in X-DROP users.</p></div></div>
+    <form id="adminAnnouncementForm" class="admin-card admin-announcement-form"><label>Announcement title<input id="adminAnnouncementTitle" maxlength="100" required placeholder="e.g. X-DROP update"></label><label>Message<textarea id="adminAnnouncementBody" maxlength="1200" rows="4" required placeholder="Write a clear update for your community…"></textarea></label><button class="admin-publish-btn" type="submit">Publish announcement ↗</button><p id="adminAnnouncementNotice" class="admin-muted"></p></form>
+    <div class="admin-card"><div class="admin-card-head"><div><span class="admin-eyebrow">PUBLISHED</span><h3>Recent announcements</h3></div></div><div id="adminAnnouncementList" class="admin-announcement-list"><div class="admin-empty">Loading announcements…</div></div></div>
+   </section>
+   <footer class="admin-footer">NEXORA · Innovation. Connection. Possibilities. <span>Admin actions are recorded by Supabase policies.</span></footer>
+  </main>
+ </div>
+</dialog>
+
 <dialog id="newChatDialog"><div class="modalhead"><h3>Start a conversation</h3><button id="closeDialog" class="icon">×</button></div><p class="muted">Enter the email address of an existing X-DROP user.</p><label>Email address<input id="recipientEmail" type="email" placeholder="friend@example.com"></label><p id="chatNotice" class="notice"></p><div class="actions"><button id="cancelDialog" class="secondary">Cancel</button><button id="findPerson" class="primary">Find person</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -610,6 +673,76 @@ $("authForm").onsubmit=async e=>{
   await boot();
  }catch(e){note("authNotice",e.message)}
 };
+
+let xdropIsAdmin=false,adminUsersCache=[],adminRequestsCache=[];
+function adminNotice(message,good=false){const el=$("adminNotice");if(!el)return;el.textContent=message;el.classList.add("show");el.style.background=good?"#12372f":"#3a2c1a";el.style.color=good?"#83e2c1":"#f2cb88"}
+function adminSetPage(page){
+ ["overview","users","verification","announcements"].forEach(p=>{$("adminPage"+p[0].toUpperCase()+p.slice(1)).classList.toggle("hidden",p!==page);document.querySelectorAll(".admin-nav").forEach(b=>b.classList.toggle("active",b.dataset.adminPage===page))});
+ const titles={overview:"Overview",users:"Users",verification:"Verification",announcements:"Announcements"};$("adminPageTitle").textContent=titles[page]||"Overview";
+ if(page==="users")loadAdminUsers();if(page==="verification")loadAdminRequests();if(page==="announcements")loadAdminAnnouncements();
+}
+async function checkXdropAdmin(){
+ xdropIsAdmin=false;$("adminConsoleBtn")?.classList.add("hidden");
+ try{const {data,error}=await db.rpc("xdrop_is_admin");if(error)throw error;xdropIsAdmin=data===true;$("adminConsoleBtn")?.classList.toggle("hidden",!xdropIsAdmin)}
+ catch(e){console.warn("Admin role check unavailable:",e.message)}
+}
+async function openXdropAdmin(){
+ if(!xdropIsAdmin){adminNotice("This account is not authorised for the admin console.");return}
+ $("xdropAdminDialog").showModal();adminSetPage("overview");await loadAdminOverview();
+}
+async function loadAdminOverview(){
+ try{
+  const {data,error}=await db.rpc("xdrop_admin_stats");if(error)throw error;
+  $("adminTotalUsers").textContent=data.total_users??"0";$("adminVerifiedUsers").textContent=data.verified_users??"0";$("adminPendingReviews").textContent=data.pending_reviews??"0";$("adminAnnouncementCount").textContent=data.announcements??"0";
+  const {data:requests,error:re}=await db.rpc("xdrop_admin_list_requests");if(re)throw re;
+  const pending=(requests||[]).filter(x=>x.status==="pending").slice(0,4);
+  $("adminOverviewQueue").innerHTML=pending.length?pending.map(x=>`<div class="admin-request"><div><strong>${escapeAdmin(x.display_name||x.email||"X-DROP user")}</strong><small>${escapeAdmin(x.email||"")} · ${new Date(x.created_at).toLocaleDateString()}</small></div><span class="admin-status pending">Pending</span></div>`).join(""):'<div class="admin-empty">No pending verification requests.</div>';
+ }catch(e){adminNotice("Dashboard data is not ready: "+e.message+" · Apply the included SQL setup first.")}
+}
+function escapeAdmin(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadAdminUsers(){
+ const body=$("adminUsersBody");body.innerHTML='<tr><td colspan="4" class="admin-empty">Loading accounts…</td></tr>';
+ try{const {data,error}=await db.rpc("xdrop_admin_list_users");if(error)throw error;adminUsersCache=data||[];renderAdminUsers()}
+ catch(e){body.innerHTML=`<tr><td colspan="4" class="admin-empty">${escapeAdmin(e.message)} · Apply the included SQL setup.</td></tr>`}
+}
+function renderAdminUsers(){
+ const q=$("adminUserSearch").value.trim().toLowerCase(),items=adminUsersCache.filter(x=>(x.email||"").toLowerCase().includes(q)||(x.display_name||"").toLowerCase().includes(q));
+ $("adminUserCount").textContent=`${items.length} account${items.length===1?"":"s"}`;
+ $("adminUsersBody").innerHTML=items.length?items.map(x=>`<tr><td><div class="admin-user-name">${escapeAdmin(x.display_name||"X-DROP user")}</div><div class="admin-user-email">${escapeAdmin(x.email||"")}</div></td><td>${x.created_at?new Date(x.created_at).toLocaleDateString():"—"}</td><td><span class="admin-status ${x.is_verified?"verified":""}">${x.is_verified?"✓ Verified":"Not verified"}</span></td><td><button class="admin-row-action ${x.is_verified?"revoke":""}" data-admin-verify="${x.user_id}" data-next="${x.is_verified?"false":"true"}">${x.is_verified?"Revoke":"Verify account"}</button></td></tr>`).join(""):'<tr><td colspan="4" class="admin-empty">No matching accounts found.</td></tr>';
+}
+async function setAdminVerified(id,value){
+ if(!confirm(value?"Approve verification for this account?":"Remove this account’s verified status?"))return;
+ try{const {error}=await db.rpc("xdrop_admin_set_verified",{p_user_id:id,p_verified:value});if(error)throw error;adminNotice(value?"Account verified successfully.":"Verification badge removed.",true);await loadAdminUsers();await loadAdminOverview()}
+ catch(e){adminNotice("Could not update verification: "+e.message)}
+}
+async function loadAdminRequests(){
+ const el=$("adminVerificationList");el.innerHTML='<div class="admin-empty">Loading requests…</div>';
+ try{const {data,error}=await db.rpc("xdrop_admin_list_requests");if(error)throw error;adminRequestsCache=data||[];const items=adminRequestsCache.filter(x=>x.status==="pending");
+ el.innerHTML=items.length?items.map(x=>`<article class="admin-request"><div><strong>${escapeAdmin(x.display_name||x.email||"X-DROP user")}</strong><small>${escapeAdmin(x.email||"")} · Requested ${new Date(x.created_at).toLocaleString()}</small></div><div class="admin-request-actions"><button data-review-id="${x.user_id}" data-review="approved">Approve</button><button class="reject" data-review-id="${x.user_id}" data-review="rejected">Decline</button></div></article>`).join(""):'<div class="admin-empty">The verification queue is clear.</div>'}
+ catch(e){el.innerHTML=`<div class="admin-empty">${escapeAdmin(e.message)} · Apply the included SQL setup.</div>`}
+}
+async function reviewAdminRequest(id,status){
+ try{const {error}=await db.rpc("xdrop_admin_review_request",{p_user_id:id,p_status:status});if(error)throw error;adminNotice(status==="approved"?"Verification request approved.":"Verification request declined.",true);await loadAdminRequests();await loadAdminOverview()}
+ catch(e){adminNotice("Could not review request: "+e.message)}
+}
+async function loadAdminAnnouncements(){
+ const el=$("adminAnnouncementList");el.innerHTML='<div class="admin-empty">Loading announcements…</div>';
+ try{const {data,error}=await db.from("xdrop_announcements").select("id,title,body,created_at").order("created_at",{ascending:false}).limit(20);if(error)throw error;
+ el.innerHTML=data?.length?data.map(a=>`<article class="admin-announcement"><strong>${escapeAdmin(a.title)}</strong><p>${escapeAdmin(a.body)}</p><small>${new Date(a.created_at).toLocaleString()}</small></article>`).join(""):'<div class="admin-empty">No announcements published yet.</div>'}
+ catch(e){el.innerHTML=`<div class="admin-empty">${escapeAdmin(e.message)} · Apply the included SQL setup.</div>`}
+}
+$("adminConsoleBtn").addEventListener("click",openXdropAdmin);
+$("closeXdropAdmin").addEventListener("click",()=>$("xdropAdminDialog").close());
+document.querySelectorAll(".admin-nav").forEach(b=>b.addEventListener("click",()=>adminSetPage(b.dataset.adminPage)));
+document.querySelectorAll("[data-admin-jump]").forEach(b=>b.addEventListener("click",()=>adminSetPage(b.dataset.adminJump)));
+$("adminRefreshUsers").addEventListener("click",loadAdminUsers);$("adminRefreshRequests").addEventListener("click",loadAdminRequests);
+$("adminUserSearch").addEventListener("input",renderAdminUsers);
+$("adminUsersBody").addEventListener("click",e=>{const b=e.target.closest("[data-admin-verify]");if(b)setAdminVerified(b.dataset.adminVerify,b.dataset.next==="true")});
+$("adminVerificationList").addEventListener("click",e=>{const b=e.target.closest("[data-review-id]");if(b)reviewAdminRequest(b.dataset.reviewId,b.dataset.review)});
+$("adminAnnouncementForm").addEventListener("submit",async e=>{e.preventDefault();const title=$("adminAnnouncementTitle").value.trim(),body=$("adminAnnouncementBody").value.trim();if(!title||!body)return;
+ const btn=e.submitter;btn.disabled=true;try{const {error}=await db.from("xdrop_announcements").insert({title,body,created_by:user.id});if(error)throw error;$("adminAnnouncementForm").reset();$("adminAnnouncementNotice").textContent="Announcement published.";await loadAdminAnnouncements();await loadAdminOverview()}catch(err){$("adminAnnouncementNotice").textContent="Could not publish: "+err.message}finally{btn.disabled=false}
+});
+
 async function boot(){
  const {data:{session}}=await db.auth.getSession();
  user=session?.user;
@@ -629,6 +762,7 @@ async function boot(){
  profileAvatarUrl=data.avatar_url||"";
  paintAllMyAvatars(profileAvatarUrl);
  showApp();
+ await checkXdropAdmin();
  await loadChats();
 }
 $("logout").onclick=async()=>{await db.auth.signOut();user=null;showAuth()};
