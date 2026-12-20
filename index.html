@@ -334,6 +334,65 @@ html[data-xdrop-wallpaper="plain"] .messages{background-image:none}html[data-xdr
  .auth-card *{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 
+
+
+/* NEXORA X-DROP — premium motion system + animated mobile navigation */
+@keyframes xdPageIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes xdSoftGlow{0%,100%{box-shadow:0 0 0 0 #9b42ff00}50%{box-shadow:0 0 22px 2px #9b42ff24}}
+@keyframes xdAvatarFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes xdMessageIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes xdNavRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes xdNavPulse{0%,100%{transform:scale(1)}45%{transform:scale(1.16)}70%{transform:scale(.96)}}
+@keyframes xdNavShine{0%,65%{transform:translateX(-140%);opacity:0}75%{opacity:.55}100%{transform:translateX(160%);opacity:0}}
+@keyframes xdOrbPulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.045);filter:brightness(1.18)}}
+.app{animation:xdPageIn .55s cubic-bezier(.2,.75,.25,1) both}
+.sidehead,.search,.conversation-heading,.quick-tools-label,.profile{animation:xdPageIn .55s both}
+.sidehead{animation-delay:.04s}.search{animation-delay:.08s}.conversation-heading{animation-delay:.12s}
+.chatitem{animation:xdPageIn .42s both}
+.chatitem:nth-child(1){animation-delay:.04s}.chatitem:nth-child(2){animation-delay:.08s}
+.chatitem:nth-child(3){animation-delay:.12s}.chatitem:nth-child(4){animation-delay:.16s}
+.chatitem:nth-child(5){animation-delay:.20s}.chatitem:nth-child(6){animation-delay:.24s}
+.chatitem:nth-child(7){animation-delay:.28s}.chatitem:nth-child(8){animation-delay:.32s}
+.tool-link{transition:transform .24s ease,border-color .24s ease,background .24s ease,box-shadow .24s ease}
+.tool-link:hover{transform:translateX(3px);box-shadow:0 7px 22px #0004}
+.avatar{transition:transform .25s ease,box-shadow .25s ease}
+.chatitem:hover .avatar{transform:scale(1.06);box-shadow:0 0 0 4px #9b42ff20}
+.welcomelogo{animation:xdAvatarFloat 3.6s ease-in-out infinite,xdSoftGlow 4s ease-in-out infinite}
+.welcome h2,.welcome p,.welcome .primary{animation:xdPageIn .65s both}
+.welcome h2{animation-delay:.08s}.welcome p{animation-delay:.15s}.welcome .primary{animation-delay:.22s}
+.chathead{animation:xdPageIn .38s both}
+.message{animation:xdMessageIn .28s cubic-bezier(.2,.8,.2,1) both}
+.send,.primary,.new-chat-btn,.icon,.chat-action{transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.send:active,.primary:active,.new-chat-btn:active,.icon:active,.chat-action:active{transform:scale(.94)}
+.compose-shell:focus-within{border-color:#8e36e8;box-shadow:0 0 0 3px #8b35f61c,0 8px 25px #0004;transition:box-shadow .22s,border-color .22s}
+.ai-orb{animation:xdOrbPulse 3.4s ease-in-out infinite}
+.ai-feature{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.ai-feature:hover{transform:translateY(-3px);border-color:#7542a0;box-shadow:0 12px 28px #0005}
+.bottom-nav{isolation:isolate;overflow:hidden;animation:xdNavRise .55s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 -12px 35px #0005}
+.bottom-nav:before{content:"";position:absolute;inset:0 auto 0 -35%;width:28%;pointer-events:none;background:linear-gradient(90deg,transparent,#ffffff0d,transparent);transform:skewX(-18deg);animation:xdNavShine 7s ease-in-out infinite;z-index:-1}
+.bottom-item{position:relative;overflow:hidden;border-radius:14px;transition:color .25s ease,background .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.bottom-item span{display:grid;place-items:center;min-width:34px;min-height:27px;border-radius:10px;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .25s ease,box-shadow .25s ease}
+.bottom-item small{transition:opacity .2s ease,transform .2s ease;letter-spacing:.15px}
+.bottom-item.active{color:#e6c2ff!important;background:linear-gradient(145deg,#29143b,#160e20);box-shadow:inset 0 0 0 1px #8e42c64a,0 4px 16px #0003}
+.bottom-item.active span{background:linear-gradient(145deg,#8e35d8,#51158a);color:#fff;box-shadow:0 4px 15px #8b35f64d;animation:xdNavPulse .48s ease-out}
+.bottom-item.active small{color:#f0dfff}
+.bottom-item:not(:disabled):active{transform:scale(.92)}
+.bottom-item:disabled{filter:saturate(.45)}
+.bottom-item:focus-visible{outline:2px solid #bd8af0;outline-offset:1px}
+@media(max-width:700px){
+ .bottom-nav{height:74px;padding:7px 7px calc(7px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#100b17f5,#08070dfc);border-top:1px solid #3b294b;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+ .bottom-item{gap:3px;font-size:20px;padding:3px 0}
+ .bottom-item span{min-height:29px}
+ .bottom-item small{font-size:9px}
+ .sidebar{padding-bottom:74px}
+ .app.chat-open .sidebar,.app.ai-open .sidebar{padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .app,.sidehead,.search,.conversation-heading,.quick-tools-label,.profile,.chatitem,.welcomelogo,.welcome h2,.welcome p,.welcome .primary,.chathead,.message,.ai-orb,.bottom-nav,.bottom-item.active span{animation:none!important}
+ .tool-link,.avatar,.send,.primary,.new-chat-btn,.icon,.chat-action,.compose-shell,.ai-feature,.bottom-item,.bottom-item span,.bottom-item small{transition:none!important}
+}
+body.xdrop-reduce-motion .app,body.xdrop-reduce-motion .sidehead,body.xdrop-reduce-motion .search,body.xdrop-reduce-motion .conversation-heading,body.xdrop-reduce-motion .quick-tools-label,body.xdrop-reduce-motion .profile,body.xdrop-reduce-motion .chatitem,body.xdrop-reduce-motion .welcomelogo,body.xdrop-reduce-motion .welcome h2,body.xdrop-reduce-motion .welcome p,body.xdrop-reduce-motion .welcome .primary,body.xdrop-reduce-motion .chathead,body.xdrop-reduce-motion .message,body.xdrop-reduce-motion .ai-orb,body.xdrop-reduce-motion .bottom-nav,body.xdrop-reduce-motion .bottom-item.active span{animation:none!important}
+
 </style>
 </head>
 <body>
