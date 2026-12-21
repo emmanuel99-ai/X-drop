@@ -473,6 +473,199 @@ dialog,.xdrop-page-dialog,.settings-dialog{background:#101827!important;color:#F
 
 /* E2EE message status */
 .message.undecryptable{border:1px solid #b36a45;color:#f0b38c}.message.legacy-plaintext{opacity:.92}
+
+
+/* NEXORA X-DROP — unified OBSIDIAN GLASS + CHAMPAGNE GOLD interface
+   Visual-only layer: preserve all existing markup, auth logic and Supabase wiring. */
+:root{
+ --bg:#080706;--panel:#100e0b;--panel2:#19150f;--line:#5a4825;
+ --text:#f8f4e9;--muted:#b7aa8b;--blue:#e7bd43;--green:#e7bd43;
+ --champagne:#e8c875;--gold:#e9c34f;--gold-bright:#fff0a6;
+}
+body{background:#070605!important;color:#f8f4e9!important}
+.app{
+ background:
+  radial-gradient(ellipse at 76% 0%,#9b741b24,transparent 38%),
+  radial-gradient(ellipse at 8% 92%,#8b641a18,transparent 36%),
+  linear-gradient(135deg,#080706,#100d08 54%,#050504)!important;
+ color:#f8f4e9!important;
+}
+.sidebar{
+ background:linear-gradient(155deg,#17130deF,#0b0907f5 72%)!important;
+ border-right:1px solid #c6a34a55!important;
+ box-shadow:12px 0 55px #0009,inset -1px 0 #fff1!important;
+ backdrop-filter:blur(26px) saturate(135%)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(135%)!important;
+}
+.sidehead,.profile{background:#17120bbd!important;border-color:#b9963b40!important;backdrop-filter:blur(24px)!important}
+.small .logo,.welcomelogo{
+ background:linear-gradient(145deg,#fff0a1 0%,#e7bd43 48%,#93630c 100%)!important;
+ color:#171106!important;box-shadow:0 9px 32px #e3b63b44,inset 0 1px #fff9!important;
+}
+.small .tag{color:#e3c66f!important}
+.new-chat-btn,.primary,.send{
+ background:linear-gradient(115deg,#fff0a1 0%,#e9c34f 48%,#a97815 100%)!important;
+ color:#171106!important;border:1px solid #ffe99a!important;
+ box-shadow:0 8px 25px #d6a62c35,inset 0 1px #fff9!important;
+}
+.search{background:#ffffff0a!important;border:1px solid #d6b65a55!important;backdrop-filter:blur(20px)!important}
+.search input{color:#f8f4e9!important}
+.conversation-heading,.section,.quick-tools-label{color:#d2bd80!important}
+.chatitem{border-bottom-color:#d6b65a22!important}
+.chatitem:hover,.chatitem.selected{
+ background:linear-gradient(90deg,#e8c34b20,#ffffff08)!important;
+ box-shadow:inset 3px 0 #e9c34f!important;
+}
+.chatitem .avatar{border-color:#c7a348!important;background:linear-gradient(145deg,#76551b,#282016)!important;color:#fff0b1!important}
+.chatmeta span{color:#c2b596!important}
+.self-chat-entry{background:#ffffff08!important;border-bottom-color:#d6b65a2b!important;color:#f8f4e9!important}
+.self-chat-entry .self-icon{background:#1c170d!important;color:#f4d77d!important;border-color:#9b792e!important}
+.quick-tools .tool-link,.tool-link{
+ background:linear-gradient(145deg,#ffffff12,#ffffff05)!important;
+ border:1px solid #d2b35a4d!important;color:#f7efd9!important;
+ box-shadow:inset 0 1px #ffffff16,0 8px 24px #0003!important;
+ backdrop-filter:blur(18px)!important;
+}
+.tool-link:hover{background:#d9b54a18!important;border-color:#f0d47b99!important}
+.tool-link small{color:#b9aa88!important}
+.business-icon,.support-icon,.auto-icon{background:#4b391a!important;color:#f4d77d!important}
+.main{
+ background:
+  radial-gradient(ellipse at 50% 0%,#72521c33 0%,transparent 45%),
+  linear-gradient(145deg,#100d08 0%,#080706 72%)!important;
+}
+.welcome h2{color:#fff8e8!important}.welcome p,.muted{color:#b7aa8b!important}
+.chathead{
+ background:linear-gradient(110deg,#1b160fe0,#0e0b08df)!important;
+ border-bottom:1px solid #c8a64c55!important;
+ backdrop-filter:blur(26px) saturate(145%)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(145%)!important;
+}
+.secure{color:#e8c875!important}
+.messages{
+ background:radial-gradient(ellipse at 50% 0%,#6b4a1818 0%,transparent 52%),#080706b8!important;
+}
+.message{
+ background:linear-gradient(145deg,#ffffff16,#ffffff08)!important;
+ border:1px solid #d7b85d55!important;color:#f8f2e4!important;
+ box-shadow:0 10px 28px #0005,inset 0 1px #ffffff1b!important;
+ backdrop-filter:blur(18px) saturate(135%)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(135%)!important;
+}
+.message.mine{
+ background:linear-gradient(135deg,#765718e8,#3d2b0feF)!important;
+ border:1px solid #f0ce6b88!important;color:#fff5d8!important;
+}
+.time{color:#d7c796!important}
+.composer input,.compose-shell{
+ background:#ffffff0c!important;border:1px solid #d2b35a66!important;color:#fff8e8!important;
+ backdrop-filter:blur(20px)!important;
+}
+.compose-shell:focus-within{border-color:#f0d47b!important;box-shadow:0 0 0 3px #e8c34b20,0 10px 30px #0006!important}
+.icon,.secondary,.chat-action,.compose-tool{
+ background:linear-gradient(145deg,#ffffff16,#ffffff08)!important;
+ color:#f6e6b8!important;border:1px solid #c6a34a66!important;
+}
+.bottom-nav{
+ background:linear-gradient(180deg,#241c10eF,#0b0907f7)!important;
+ border:1px solid #d7b85d66!important;border-bottom:0!important;
+ box-shadow:0 -12px 42px #0009,inset 0 1px #fff2!important;
+ backdrop-filter:blur(30px) saturate(160%)!important;
+ -webkit-backdrop-filter:blur(30px) saturate(160%)!important;
+}
+.bottom-nav:after{
+ background:linear-gradient(145deg,#f5d77b35,#9b6d1d20)!important;
+ border:1px solid #f0d47b88!important;
+ box-shadow:0 0 28px #d6a62c35,inset 0 1px #fff5!important;
+}
+.bottom-item{color:#b5a783!important}
+.bottom-item.active{color:#fff1b6!important}
+.bottom-item.active span{color:#ffe58a!important;filter:drop-shadow(0 0 10px #e9c34f99)!important}
+.bottom-item.active small{color:#fff0bd!important}
+.bottom-item:focus-visible{outline-color:#f2d77e!important}
+dialog,.xdrop-page-dialog,.settings-dialog{
+ background:linear-gradient(145deg,#211a10f2,#0d0a07f5)!important;
+ color:#f8f4e9!important;border:1px solid #d4b45b88!important;
+ box-shadow:0 30px 100px #000c,inset 0 1px #fff2!important;
+ backdrop-filter:blur(28px) saturate(145%)!important;
+}
+dialog::backdrop{background:#030201c9!important;backdrop-filter:blur(12px)!important}
+dialog input,dialog textarea,.xdrop-page-dialog input,.settings-dialog input{
+ background:#080705cc!important;border-color:#9e7e35!important;color:#fff8e8!important;
+}
+.profile-info-card,.settings-row,.support-list,.support-thread{
+ background:#ffffff0b!important;border-color:#c7a34b55!important;
+}
+.profile-action{background:#ffffff10!important;color:#f7e8bd!important;border-color:#c7a34b66!important}
+.ai-panel,.ai-content{background:radial-gradient(ellipse at 50% 0%,#6b4a182e 0%,transparent 50%),#090705!important}
+.ai-feature{background:linear-gradient(145deg,#ffffff14,#ffffff07)!important;border-color:#c7a34b66!important;color:#f8f0dd!important}
+.ai-orb{background:linear-gradient(145deg,#fff0a1,#e7bd43 52%,#7a5010)!important;color:#171106!important;box-shadow:0 0 48px #d6a62c55!important}
+.status-composer .status-copy input,.status-card{
+ background:linear-gradient(145deg,#ffffff14,#ffffff07)!important;
+ border:1px solid #c7a34b66!important;color:#f8f0dd!important;
+ backdrop-filter:blur(18px)!important;
+}
+.status-card-head small,.status-card time,.status-expiry{color:#c6b487!important}
+.status-publish-btn{
+ background:linear-gradient(115deg,#fff0a1,#e7bd43 55%,#a97815)!important;
+ color:#171106!important;border:1px solid #ffe99a!important;
+}
+.status-notice{color:#d9c58f!important}
+/* Admin console — matching gold glass rather than the old teal dashboard. */
+.xdrop-admin-dialog{
+ background:linear-gradient(145deg,#17120cf5,#080706f8)!important;
+ border:1px solid #d4b45b88!important;color:#f8f4e9!important;
+ box-shadow:0 35px 120px #000e,inset 0 1px #fff2!important;
+ backdrop-filter:blur(28px)!important;
+}
+.xdrop-admin-dialog::backdrop{background:#030201df!important;backdrop-filter:blur(12px)!important}
+.admin-shell{background:radial-gradient(ellipse at 90% 0%,#9a711d26,transparent 36%),#090705!important;color:#f8f4e9!important}
+.admin-sidebar{background:linear-gradient(180deg,#1a150df2,#0b0907f5)!important;border-right:1px solid #b9943f66!important;backdrop-filter:blur(24px)!important}
+.admin-brand-mark,.admin-orb{
+ background:linear-gradient(145deg,#fff0a1,#e7bd43 55%,#94620d)!important;
+ color:#171106!important;box-shadow:0 0 45px #d6a62c35!important;
+}
+.admin-nav{color:#c7b991!important}
+.admin-nav:hover,.admin-nav.active{
+ background:linear-gradient(100deg,#e7bd4328,#ffffff09)!important;
+ border-color:#d7b85d77!important;color:#fff0b4!important;
+ box-shadow:inset 3px 0 #e9c34f,0 8px 24px #0005!important;
+}
+.admin-main{background:transparent!important}
+.admin-topbar{background:#ffffff09!important;border-bottom-color:#c7a34b55!important;backdrop-filter:blur(22px)!important}
+.admin-stat,.admin-card,.admin-table-wrap,.admin-welcome,.admin-request{
+ background:linear-gradient(145deg,#ffffff16,#ffffff07)!important;
+ border:1px solid #c7a34b66!important;color:#f8f4e9!important;
+ box-shadow:0 14px 36px #0005,inset 0 1px #ffffff19!important;
+ backdrop-filter:blur(20px) saturate(140%)!important;
+}
+.admin-stat strong{color:#f0cf70!important}
+.admin-stat span,.admin-stat small,.admin-eyebrow,.admin-muted,.admin-section-intro p{color:#c2b38f!important}
+.admin-welcome{background:radial-gradient(ellipse at 80% 15%,#d4a83b2c,transparent 42%),linear-gradient(110deg,#30220d,#171108 65%,#100c07)!important}
+.admin-outline-btn,.admin-text-btn,.admin-quick-link,.admin-close{
+ background:#ffffff10!important;border:1px solid #c7a34b66!important;color:#f4e4b5!important;
+}
+.admin-table th{color:#e0c879!important;border-bottom-color:#b9943f66!important}
+.admin-table td{border-bottom-color:#8d713a44!important;color:#f0e8d4!important}
+.admin-table input,.admin-toolbar input,.admin-page input,.admin-page textarea,.admin-announcement-form input,.admin-announcement-form textarea{
+ background:#080705dd!important;border-color:#a8873d!important;color:#fff8e8!important;
+}
+.admin-session-pill{background:#4b391a!important;color:#ffe9a2!important;border-color:#d0a943!important}
+.admin-row-action,.admin-request-actions button,.admin-publish-btn{
+ background:linear-gradient(115deg,#fff0a1,#e7bd43 60%,#a97815)!important;
+ color:#171106!important;border:1px solid #ffe99a!important;
+}
+.admin-status.verified{background:#493817!important;color:#ffe49a!important}
+.admin-status.pending{background:#3d2b12!important;color:#f4d18a!important}
+.admin-footer{border-top-color:#b9943f44!important;color:#ad9b72!important}
+@media(max-width:700px){
+ .bottom-nav{background:linear-gradient(180deg,#241c10f2,#0b0907fa)!important}
+ .sidebar{border-right:0!important}
+}
+@media(prefers-reduced-transparency:reduce){
+ .sidebar,.chathead,.message,.bottom-nav,dialog,.xdrop-admin-dialog,.admin-stat,.admin-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+
 </style>
 <style>
 
