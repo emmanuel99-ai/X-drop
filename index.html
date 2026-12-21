@@ -903,6 +903,67 @@ html{scroll-behavior:smooth}body{background:#070b12!important;color:var(--xd-ink
 @media(max-width:700px){#xdrop3d-bg{opacity:.34}#app button:not(:disabled):active,#auth button:not(:disabled):active{transform:scale(.98)}}
 @media(prefers-reduced-motion:reduce){#xdrop3d-bg{display:none!important}#app button,#auth button{transition:none!important}}
 </style>
+<style id="xdrop-login-motion-v7">
+/* LOGIN MOTION V7 — black glass + flowing champagne-gold ribbons */
+#auth.auth-shell{
+ position:relative;isolation:isolate;min-height:100svh;overflow:hidden;
+ padding:clamp(18px,4vw,34px);
+ background:
+ radial-gradient(ellipse at 52% 48%,rgba(58,43,27,.38),transparent 48%),
+ radial-gradient(ellipse at 12% 18%,rgba(130,91,42,.16),transparent 34%),
+ linear-gradient(145deg,#050506 0%,#0b0a0b 48%,#030304 100%);
+}
+#auth.auth-shell:before,#auth.auth-shell:after{content:"";position:absolute;inset:-35%;pointer-events:none;z-index:-1;transform:rotate(-18deg);will-change:transform,background-position}
+#auth.auth-shell:before{
+ background:
+ linear-gradient(176deg,transparent 35%,rgba(255,205,119,.02) 39%,rgba(255,210,137,.78) 39.25%,rgba(255,239,194,.92) 39.5%,rgba(125,79,28,.62) 39.85%,transparent 40.5%),
+ linear-gradient(171deg,transparent 47%,rgba(255,207,122,.08) 49%,rgba(199,139,65,.7) 49.2%,rgba(255,232,183,.9) 49.45%,rgba(95,59,27,.58) 49.8%,transparent 50.5%),
+ linear-gradient(184deg,transparent 60%,rgba(255,213,145,.04) 62%,rgba(178,122,54,.78) 62.2%,rgba(255,231,177,.88) 62.45%,rgba(76,48,26,.65) 62.8%,transparent 63.5%);
+ filter:drop-shadow(0 0 13px rgba(221,166,91,.26));
+ animation:xdropGoldFlow 16s ease-in-out infinite alternate;
+}
+#auth.auth-shell:after{
+ background:
+ linear-gradient(168deg,transparent 38%,rgba(255,255,255,.10) 38.1%,rgba(255,255,255,.015) 39%,transparent 40%),
+ linear-gradient(176deg,transparent 54%,rgba(231,178,100,.16) 54.15%,rgba(255,226,171,.52) 54.35%,rgba(255,255,255,.05) 54.65%,transparent 55.2%),
+ linear-gradient(182deg,transparent 70%,rgba(255,255,255,.08) 70.15%,rgba(213,163,91,.42) 70.35%,transparent 71%);
+ filter:blur(2px);opacity:.72;animation:xdropGoldFlow2 21s ease-in-out infinite alternate;
+}
+#auth .auth-card{
+ position:relative;width:min(100%,420px);padding:clamp(24px,5vw,34px);
+ border:1px solid rgba(230,197,145,.28);border-radius:22px;
+ background:linear-gradient(145deg,rgba(35,31,29,.74),rgba(12,12,14,.78) 58%,rgba(26,22,19,.72));
+ box-shadow:0 35px 100px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.12),0 0 34px rgba(186,132,65,.12);
+ backdrop-filter:blur(22px) saturate(125%);-webkit-backdrop-filter:blur(22px) saturate(125%);
+ transform-style:preserve-3d;overflow:hidden;
+}
+#auth .auth-card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,225,175,.8),transparent);opacity:.8}
+#auth .brand{margin-bottom:25px;gap:13px}
+#auth .logo{background:linear-gradient(145deg,#f5d9a6,#9d6b2e 55%,#47301a);color:#17110a;box-shadow:0 7px 28px rgba(201,150,80,.24);border:1px solid rgba(255,230,188,.4)}
+#auth .brandname{color:#fff7e9;letter-spacing:2.4px}
+#auth .tag{color:#c9a875;letter-spacing:2.2px}
+#auth h1{color:#fff8ec;letter-spacing:-.6px}
+#auth .muted{color:#b9b0a3}
+#auth .tabs{position:relative;background:rgba(0,0,0,.38);border:1px solid rgba(230,197,145,.14);border-radius:12px;padding:4px}
+#auth .tab{color:#b9ad9c;border-radius:9px;transition:color .28s ease,background .35s ease,box-shadow .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+#auth .tab.active{background:linear-gradient(110deg,#f5d48e,#d6a653 58%,#b77b34);color:#1b1309;box-shadow:0 4px 18px rgba(211,159,83,.24),inset 0 1px 0 rgba(255,255,255,.45)}
+#auth label{color:#d8c9b4}
+#auth input{background:rgba(3,3,4,.55);border:1px solid rgba(218,187,143,.24);border-radius:10px;color:#fff7e9;transition:border-color .25s,box-shadow .25s,background .25s}
+#auth input::placeholder{color:#82796d}
+#auth input:focus{border-color:#d6aa69;box-shadow:0 0 0 3px rgba(214,170,105,.14);background:rgba(3,3,4,.78)}
+#auth .primary{background:linear-gradient(105deg,#f4d58f,#d4a04e 58%,#b77b34);color:#1b1309;box-shadow:0 8px 25px rgba(190,137,62,.22);transition:transform .25s,filter .25s,box-shadow .25s}
+#auth .primary:hover{filter:brightness(1.1);box-shadow:0 11px 30px rgba(190,137,62,.32);transform:translateY(-2px)}
+#auth .auth-link{color:#e1bd82}
+#auth .auth-foot{color:#a89a85}
+#auth .auth-foot span:first-child{color:#d9ae6d}
+#auth .notice{color:#f0c47e}
+#auth .xdrop-auth-switch{animation:xdropAuthModeV7 .62s cubic-bezier(.16,1,.3,1) both}
+@keyframes xdropGoldFlow{0%{transform:translate3d(-2%,1%,0) rotate(-18deg) scale(1)}50%{transform:translate3d(1%,-1%,0) rotate(-16deg) scale(1.025)}100%{transform:translate3d(3%,2%,0) rotate(-19deg) scale(1.04)}}
+@keyframes xdropGoldFlow2{0%{transform:translate3d(2%,-1%,0) rotate(-18deg)}100%{transform:translate3d(-3%,2%,0) rotate(-16deg)}}
+@keyframes xdropAuthModeV7{0%{opacity:.35;transform:perspective(900px) translateY(17px) rotateX(5deg) scale(.975);filter:blur(3px)}65%{opacity:1;transform:perspective(900px) translateY(-2px) rotateX(-.5deg) scale(1.006);filter:blur(0)}100%{opacity:1;transform:perspective(900px) translateY(0) rotateX(0) scale(1);filter:blur(0)}}
+@media(max-width:520px){#auth.auth-shell{padding:16px}#auth .auth-card{border-radius:19px;padding:24px 21px}#auth.auth-shell:before,#auth.auth-shell:after{inset:-20% -65%;}}
+@media(prefers-reduced-motion:reduce){#auth.auth-shell:before,#auth.auth-shell:after{animation:none}#auth .xdrop-auth-switch{animation:none!important}}
+</style>
 </head>
 <body>
 <div id="auth" class="auth-shell"><div class="auth-card">
@@ -1127,6 +1188,8 @@ function note(id,msg,ok=false){const el=$(id);if(!el)return;el.textContent=msg;e
 function showAuth(){const auth=$("auth"),app=$("app");auth.classList.remove("hidden","x3d-exit");if(!app.classList.contains("hidden")){app.classList.add("x3d-exit");setTimeout(()=>{app.classList.add("hidden");app.classList.remove("x3d-exit");auth.classList.remove("x3d-enter");requestAnimationFrame(()=>auth.classList.add("x3d-enter"))},340)}else{auth.classList.remove("x3d-enter");requestAnimationFrame(()=>auth.classList.add("x3d-enter"))}}
 function showApp(){const auth=$("auth"),app=$("app");app.classList.remove("hidden","x3d-exit");auth.classList.add("x3d-exit");setTimeout(()=>{auth.classList.add("hidden");auth.classList.remove("x3d-exit")},280);app.classList.remove("x3d-enter");requestAnimationFrame(()=>app.classList.add("x3d-enter"))}
 function setMode(m){
+ const authCard=$("auth")?.querySelector(".auth-card");
+ if(authCard){authCard.classList.remove("xdrop-auth-switch");void authCard.offsetWidth;authCard.classList.add("xdrop-auth-switch");}
  mode=m;
  const normal=m==="login"||m==="signup";
  const verify=m==="verify";
