@@ -1231,6 +1231,13 @@ html{scroll-behavior:smooth}body{background:#070b12!important;color:var(--xd-ink
 @keyframes xdropAuthModeV7{0%{opacity:.35;transform:perspective(900px) translateY(17px) rotateX(5deg) scale(.975);filter:blur(3px)}65%{opacity:1;transform:perspective(900px) translateY(-2px) rotateX(-.5deg) scale(1.006);filter:blur(0)}100%{opacity:1;transform:perspective(900px) translateY(0) rotateX(0) scale(1);filter:blur(0)}}
 @media(max-width:520px){#auth.auth-shell{padding:16px}#auth .auth-card{border-radius:19px;padding:24px 21px}#auth.auth-shell:before,#auth.auth-shell:after{inset:-20% -65%;}}
 @media(prefers-reduced-motion:reduce){#auth.auth-shell:before,#auth.auth-shell:after{animation:none}#auth .xdrop-auth-switch{animation:none!important}}
+
+/* Temporary calm interface mode: keep the design, remove elaborate motion. */
+*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
+.auth-card,.auth-card *{transform:none!important;filter:none!important}
+.auth-card{transition:box-shadow .18s ease,border-color .18s ease!important}
+button,.tool-link,.chatitem,.bottom-item,input,textarea{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease!important}
+#xdrop3d-bg{display:none!important}
 </style>
 </head>
 <body>
@@ -1455,97 +1462,35 @@ function paintAllMyAvatars(url){const name=$("myName")?.textContent||user?.email
 function note(id,msg,ok=false){const el=$(id);if(!el)return;el.textContent=msg;el.style.color=ok?"#65dcae":"#ffbf75"}
 function showAuth(){const auth=$("auth"),app=$("app");auth.classList.remove("hidden","x3d-exit");if(!app.classList.contains("hidden")){app.classList.add("x3d-exit");setTimeout(()=>{app.classList.add("hidden");app.classList.remove("x3d-exit");auth.classList.remove("x3d-enter");requestAnimationFrame(()=>auth.classList.add("x3d-enter"))},340)}else{auth.classList.remove("x3d-enter");requestAnimationFrame(()=>auth.classList.add("x3d-enter"))}}
 function showApp(){const auth=$("auth"),app=$("app");app.classList.remove("hidden","x3d-exit");auth.classList.add("x3d-exit");setTimeout(()=>{auth.classList.add("hidden");auth.classList.remove("x3d-exit")},280);app.classList.remove("x3d-enter");requestAnimationFrame(()=>app.classList.add("x3d-enter"))}
-let xdropModeSwitchTimer=0;
-function ensureXdropCenterEmblem(card){
- if(!card)return;
- card.querySelector(".xdrop-glass-fold")?.remove();
- if(!card.querySelector(".xdrop-center-emblem")){
-  const mark=document.createElement("div");
-  mark.className="xdrop-center-emblem";
-  mark.setAttribute("aria-hidden","true");
-  mark.textContent="X";
-  card.appendChild(mark);
- }
-}
 function setMode(m){
  const authCard=$("auth")?.querySelector(".auth-card");
- const previousMode=mode;
- if(authCard)ensureXdropCenterEmblem(authCard);
+ if(authCard)authCard.classList.remove("xdrop-auth-closing","xdrop-auth-switch","xdrop-sensor-active");
+ mode=m;
  const normal=m==="login"||m==="signup";
- const switchingBetweenAccounts=normal&&(previousMode==="login"||previousMode==="signup")&&previousMode!==m;
- const applyMode=()=>{
-  mode=m;
-  if(authCard){
-   authCard.classList.remove("xdrop-auth-closing","xdrop-auth-switch");
-   authCard.classList.remove("xdrop-sensor-active");
-   void authCard.offsetWidth;
-   authCard.classList.add("xdrop-auth-switch");
-   setTimeout(()=>{if(authCard.isConnected)authCard.classList.add("xdrop-sensor-active")},950);
-  }
-  const verify=m==="verify";
-  $("loginTab").classList.toggle("active",m==="login");
-  $("signupTab").classList.toggle("active",m==="signup");
-  $("tabs").classList.toggle("hidden",!normal);
-  $("nameWrap").classList.toggle("hidden",m!=="signup");
-  $("passwordWrap").classList.toggle("hidden",m==="forgot"||verify);
-  $("password").required=m!=="forgot"&&!verify;
-  $("email").readOnly=verify;
-  $("emailWrap").classList.toggle("hidden",m==="recovery");
-  $("forgotPassword").classList.toggle("hidden",m!=="login");
-  $("backToLogin").classList.toggle("hidden",normal||verify);
-  $("verifyPanel").classList.toggle("hidden",!verify);
-  $("authSubmit").classList.toggle("hidden",verify);
-  $("authSubmit").textContent=m==="login"?"Log in":m==="signup"?"Create account":m==="forgot"?"Send reset link":"Update password";
-  if(m==="forgot"){$("authTitle").textContent="A fresh start.";$("authSubtitle").textContent="Enter your account email and we'll send a secure password reset link."}
-  else if(m==="recovery"){$("authTitle").textContent="Choose a new password.";$("authSubtitle").textContent="Create a new password for your X-DROP account."}
-  else if(verify){$("authTitle").textContent="Check your inbox.";$("authSubtitle").textContent="We've sent a confirmation email to finish setting up your X-DROP account."}
-  else if(m==="signup"){$("authTitle").textContent="Make your connection.";$("authSubtitle").textContent="Create your account and bring your conversations together."}
-  else{$("authTitle").textContent="Your people. One place.";$("authSubtitle").textContent="A more thoughtful space for conversations."}
-  note("authNotice","");
- };
- clearTimeout(xdropModeSwitchTimer);
- if(switchingBetweenAccounts&&authCard){
-  authCard.classList.remove("xdrop-auth-switch","xdrop-sensor-active");
-  authCard.classList.add("xdrop-auth-closing");
-  xdropModeSwitchTimer=setTimeout(applyMode,820);
- }else applyMode();
+ const verify=m==="verify";
+ $("loginTab").classList.toggle("active",m==="login");
+ $("signupTab").classList.toggle("active",m==="signup");
+ $("tabs").classList.toggle("hidden",!normal);
+ $("nameWrap").classList.toggle("hidden",m!=="signup");
+ $("passwordWrap").classList.toggle("hidden",m==="forgot"||verify);
+ $("password").required=m!=="forgot"&&!verify;
+ $("email").readOnly=verify;
+ $("emailWrap").classList.toggle("hidden",m==="recovery");
+ $("forgotPassword").classList.toggle("hidden",m!=="login");
+ $("backToLogin").classList.toggle("hidden",normal||verify);
+ $("verifyPanel").classList.toggle("hidden",!verify);
+ $("authSubmit").classList.toggle("hidden",verify);
+ $("authSubmit").textContent=m==="login"?"Log in":m==="signup"?"Create account":m==="forgot"?"Send reset link":"Update password";
+ if(m==="forgot"){$("authTitle").textContent="A fresh start.";$("authSubtitle").textContent="Enter your account email and we'll send a secure password reset link."}
+ else if(m==="recovery"){$("authTitle").textContent="Choose a new password.";$("authSubtitle").textContent="Create a new password for your X-DROP account."}
+ else if(verify){$("authTitle").textContent="Check your inbox.";$("authSubtitle").textContent="We've sent a confirmation email to finish setting up your X-DROP account."}
+ else if(m==="signup"){$("authTitle").textContent="Make your connection.";$("authSubtitle").textContent="Create your account and bring your conversations together."}
+ else{$("authTitle").textContent="Your people. One place.";$("authSubtitle").textContent="A more thoughtful space for conversations."}
+ note("authNotice","");
 }
 
-// Live login-card motion sensor: pointer tracking on desktop and device tilt on supported phones.
-(function initXdropAuthMotionSensor(){
- const auth=$("auth"),card=auth?.querySelector(".auth-card");
- if(!auth||!card)return;
- let px=0,py=0,tx=0,ty=0,raf=0,orientationReady=false;
- const apply=()=>{
-  px+=(tx-px)*.13;py+=(ty-py)*.13;
-  card.style.setProperty("--xdrop-tilt-x",px.toFixed(2)+"deg");
-  card.style.setProperty("--xdrop-tilt-y",py.toFixed(2)+"deg");
-  if(Math.abs(tx-px)>.03||Math.abs(ty-py)>.03)raf=requestAnimationFrame(apply);else raf=0;
- };
- const setTarget=(x,y)=>{tx=Math.max(-8,Math.min(8,x));ty=Math.max(-6,Math.min(6,y));if(!raf)raf=requestAnimationFrame(apply)};
- auth.addEventListener("pointermove",e=>{
-  if(e.pointerType==="touch")return;
-  const r=card.getBoundingClientRect();if(!r.width||!r.height)return;
-  setTarget(((e.clientX-r.left)/r.width-.5)*12,((e.clientY-r.top)/r.height-.5)*-9);
- },{passive:true});
- auth.addEventListener("pointerleave",()=>setTarget(0,0),{passive:true});
- const onOrientation=e=>{
-  if(e.gamma==null||e.beta==null)return;
-  orientationReady=true;
-  setTarget((e.gamma/35)*8,((e.beta-45)/45)*6);
- };
- const enableOrientation=()=>{
-  if(orientationReady)return;
-  const D=window.DeviceOrientationEvent;
-  if(!D)return;
-  if(typeof D.requestPermission==="function"){
-   D.requestPermission().then(result=>{if(result==="granted")window.addEventListener("deviceorientation",onOrientation,{passive:true})}).catch(()=>{});
-  }else window.addEventListener("deviceorientation",onOrientation,{passive:true});
- };
- auth.addEventListener("pointerdown",enableOrientation,{once:true,passive:true});
- window.addEventListener("deviceorientation",onOrientation,{passive:true});
- window.addEventListener("blur",()=>setTarget(0,0));
-})();
+// Login and signup switch instantly; no card folding, tilt, or device-motion effects.
+
 
 $("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
 $("forgotPassword").onclick=()=>setMode("forgot");
@@ -2119,52 +2064,8 @@ document.querySelectorAll(".subscribe-plan").forEach(btn=>btn.onclick=()=>alert(
 
 (async()=>{if(!ready){showAuth();note("authNotice","Backend setup required: follow README.md.");return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);db.auth.onAuthStateChange((event,s)=>{if(event==="PASSWORD_RECOVERY"){showAuth();setMode("recovery");note("authNotice","Enter your new password below.",true)}else if(!s){user=null;$("mobileAdminNav")?.classList.add("hidden");showAuth()}});try{await boot()}catch(e){showAuth();note("authNotice",e.message)}})();
 
-/* Actual 3D ambient scene. CSS transitions remain as a fallback if WebGL/CDN is unavailable. */
-(async function initXdropThreeScene(){
-  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const canvas=document.createElement("canvas");canvas.id="xdrop3d-bg";canvas.setAttribute("aria-hidden","true");document.body.prepend(canvas);
-  try{
-    const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js");
-    const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:window.innerWidth>700,powerPreference:"low-power"});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));renderer.setSize(window.innerWidth,window.innerHeight,false);
-    const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(42,window.innerWidth/window.innerHeight,.1,100);camera.position.z=8;
-    const group=new THREE.Group();group.position.set(window.innerWidth<700?1.35:2.25,window.innerWidth<700?-.95:.15,0);group.scale.setScalar(window.innerWidth<700?.78:1.12);scene.add(group);
-    const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.32,2),new THREE.MeshStandardMaterial({color:0x67d9d1,metalness:.72,roughness:.22,emissive:0x123f50,emissiveIntensity:.55,transparent:true,opacity:.76}));
-    group.add(core);
-    // Floating delivery parcel: a small 3D signature element orbiting the energy core.
-    const parcelGroup=new THREE.Group();
-    const parcelMat=new THREE.MeshStandardMaterial({color:0xf2f6fa,metalness:.38,roughness:.34,emissive:0x183b4b,emissiveIntensity:.22});
-    const parcel=new THREE.Mesh(new THREE.BoxGeometry(.62,.62,.62),parcelMat);
-    const parcelBand=new THREE.Mesh(new THREE.BoxGeometry(.13,.635,.635),new THREE.MeshStandardMaterial({color:0x52d7df,metalness:.55,roughness:.25,emissive:0x145d69,emissiveIntensity:.65}));
-    const parcelBand2=new THREE.Mesh(new THREE.BoxGeometry(.635,.13,.635),parcelBand.material);
-    parcelGroup.add(parcel,parcelBand,parcelBand2);
-    parcelGroup.position.set(-2.55,.22,.15);
-    group.add(parcelGroup);
-    const orbitDots=[];
-    for(let i=0;i<3;i++){
-      const dot=new THREE.Mesh(new THREE.SphereGeometry(.075,12,12),new THREE.MeshBasicMaterial({color:i===1?0xa78bfa:0x62dce8}));
-      dot.userData.phase=i*Math.PI*2/3;group.add(dot);orbitDots.push(dot);
-    }
-    const ringMat=new THREE.MeshStandardMaterial({color:0x9b8cff,metalness:.78,roughness:.2,emissive:0x40328a,emissiveIntensity:.7});
-    const ring1=new THREE.Mesh(new THREE.TorusGeometry(1.92,.045,12,120),ringMat);ring1.rotation.set(.8,.35,.2);group.add(ring1);
-    const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.32,.028,8,120),new THREE.MeshStandardMaterial({color:0x58d6e8,metalness:.7,roughness:.24,emissive:0x145a70,emissiveIntensity:.7}));ring2.rotation.set(1.15,-.5,.7);group.add(ring2);
-    const ring3=new THREE.Mesh(new THREE.TorusGeometry(2.72,.012,6,144),new THREE.MeshBasicMaterial({color:0x8bdce8,transparent:true,opacity:.42}));ring3.rotation.set(.35,.9,-.35);group.add(ring3);
-    scene.add(new THREE.AmbientLight(0xffffff,.8));
-    const light1=new THREE.PointLight(0x62dce8,24,18);light1.position.set(3,3,5);scene.add(light1);
-    const light2=new THREE.PointLight(0x9b8cff,18,16);light2.position.set(-4,-2,3);scene.add(light2);
-    const count=window.innerWidth<700?90:180;const positions=new Float32Array(count*3);
-    for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*13;positions[i*3+1]=(Math.random()-.5)*9;positions[i*3+2]=(Math.random()-.5)*7-1}
-    const particleGeo=new THREE.BufferGeometry();particleGeo.setAttribute("position",new THREE.BufferAttribute(positions,3));
-    const particles=new THREE.Points(particleGeo,new THREE.PointsMaterial({color:0x8bdce8,size:.025,transparent:true,opacity:.62, sizeAttenuation:true}));scene.add(particles);
-    let frame=0,active=true;const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
-    function resize(){renderer.setSize(window.innerWidth,window.innerHeight,false);camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix()}
-    window.addEventListener("resize",resize,{passive:true});
-    document.addEventListener("visibilitychange",()=>{active=!document.hidden;if(active)render()});
-    let pointerX=0,pointerY=0,targetX=0,targetY=0;window.addEventListener("pointermove",e=>{targetX=(e.clientX/window.innerWidth-.5)*.22;targetY=(e.clientY/window.innerHeight-.5)*.16},{passive:true});
-    function render(){if(!active)return;frame=requestAnimationFrame(render);const t=performance.now()*.00025;pointerX+=(targetX-pointerX)*.035;pointerY+=(targetY-pointerY)*.035;group.position.y=(window.innerWidth<700?-.95:.15)+Math.sin(t*1.7)*.16;group.rotation.y=t*.7+pointerX;group.rotation.x=Math.sin(t)*.13+pointerY;core.rotation.y=-t*.35;core.scale.setScalar(1+Math.sin(t*2.4)*.018);ring1.rotation.z=t*.3;ring2.rotation.x=1.15+Math.sin(t*.8)*.12;ring3.rotation.y=t*.18;parcelGroup.rotation.set(Math.sin(t*1.2)*.12,t*-.55,Math.sin(t*.9)*.08);parcelGroup.position.y=.22+Math.sin(t*2.1)*.18;orbitDots.forEach((dot,i)=>{const a=t*1.15+dot.userData.phase;dot.position.set(Math.cos(a)*2.65,Math.sin(a*1.3)*.32,Math.sin(a)*1.55)});particles.rotation.y=t*.08;particles.rotation.x=Math.sin(t*.35)*.025;renderer.render(scene,camera)}
-    render();
-  }catch(error){canvas.remove();console.info("X-DROP 3D scene unavailable; CSS motion remains active.",error)}
-})();
+/* 3D ambient animation temporarily disabled for a clean, lightweight interface. */
+
 
 </script>
 </body></html>
