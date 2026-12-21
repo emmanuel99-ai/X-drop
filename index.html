@@ -958,6 +958,10 @@ html{scroll-behavior:smooth}body{background:#070b12!important;color:var(--xd-ink
 #auth .auth-foot span:first-child{color:#d9ae6d}
 #auth .notice{color:#f0c47e}
 #auth .xdrop-auth-switch{animation:xdropAuthModeV7 .62s cubic-bezier(.16,1,.3,1) both}
+#auth .auth-card.xdrop-sensor-active{transform:perspective(1100px) rotateX(var(--xdrop-tilt-y,0deg)) rotateY(var(--xdrop-tilt-x,0deg)) translateZ(0);transition:transform .24s cubic-bezier(.2,.75,.25,1),box-shadow .3s ease}
+#auth .auth-card.xdrop-auth-closing{animation:xdropAuthCloseFold .24s cubic-bezier(.55,.05,.8,.35) both;pointer-events:none}
+@keyframes xdropAuthCloseFold{0%{opacity:1;transform:perspective(1100px) rotateX(0) rotateY(0) translateZ(0) scale(1);filter:blur(0)}55%{opacity:.72;transform:perspective(1100px) rotateY(-13deg) rotateX(7deg) translateZ(-55px) scale(.94);filter:blur(1px)}100%{opacity:0;transform:perspective(1100px) rotateY(22deg) rotateX(-9deg) translateZ(-120px) scale(.86);filter:blur(5px)}}
+
 @keyframes xdropGoldFlow{0%{transform:translate3d(-2%,1%,0) rotate(-18deg) scale(1)}50%{transform:translate3d(1%,-1%,0) rotate(-16deg) scale(1.025)}100%{transform:translate3d(3%,2%,0) rotate(-19deg) scale(1.04)}}
 @keyframes xdropGoldFlow2{0%{transform:translate3d(2%,-1%,0) rotate(-18deg)}100%{transform:translate3d(-3%,2%,0) rotate(-16deg)}}
 @keyframes xdropAuthModeV7{0%{opacity:.35;transform:perspective(900px) translateY(17px) rotateX(5deg) scale(.975);filter:blur(3px)}65%{opacity:1;transform:perspective(900px) translateY(-2px) rotateX(-.5deg) scale(1.006);filter:blur(0)}100%{opacity:1;transform:perspective(900px) translateY(0) rotateX(0) scale(1);filter:blur(0)}}
@@ -1187,32 +1191,86 @@ function paintAllMyAvatars(url){const name=$("myName")?.textContent||user?.email
 function note(id,msg,ok=false){const el=$(id);if(!el)return;el.textContent=msg;el.style.color=ok?"#65dcae":"#ffbf75"}
 function showAuth(){const auth=$("auth"),app=$("app");auth.classList.remove("hidden","x3d-exit");if(!app.classList.contains("hidden")){app.classList.add("x3d-exit");setTimeout(()=>{app.classList.add("hidden");app.classList.remove("x3d-exit");auth.classList.remove("x3d-enter");requestAnimationFrame(()=>auth.classList.add("x3d-enter"))},340)}else{auth.classList.remove("x3d-enter");requestAnimationFrame(()=>auth.classList.add("x3d-enter"))}}
 function showApp(){const auth=$("auth"),app=$("app");app.classList.remove("hidden","x3d-exit");auth.classList.add("x3d-exit");setTimeout(()=>{auth.classList.add("hidden");auth.classList.remove("x3d-exit")},280);app.classList.remove("x3d-enter");requestAnimationFrame(()=>app.classList.add("x3d-enter"))}
+let xdropModeSwitchTimer=0;
 function setMode(m){
  const authCard=$("auth")?.querySelector(".auth-card");
- if(authCard){authCard.classList.remove("xdrop-auth-switch");void authCard.offsetWidth;authCard.classList.add("xdrop-auth-switch");}
- mode=m;
+ const previousMode=mode;
  const normal=m==="login"||m==="signup";
- const verify=m==="verify";
- $("loginTab").classList.toggle("active",m==="login");
- $("signupTab").classList.toggle("active",m==="signup");
- $("tabs").classList.toggle("hidden",!normal);
- $("nameWrap").classList.toggle("hidden",m!=="signup");
- $("passwordWrap").classList.toggle("hidden",m==="forgot"||verify);
- $("password").required=m!=="forgot"&&!verify;
- $("email").readOnly=verify;
- $("emailWrap").classList.toggle("hidden",m==="recovery");
- $("forgotPassword").classList.toggle("hidden",m!=="login");
- $("backToLogin").classList.toggle("hidden",normal||verify);
- $("verifyPanel").classList.toggle("hidden",!verify);
- $("authSubmit").classList.toggle("hidden",verify);
- $("authSubmit").textContent=m==="login"?"Log in":m==="signup"?"Create account":m==="forgot"?"Send reset link":"Update password";
- if(m==="forgot"){$("authTitle").textContent="A fresh start.";$ ("authSubtitle").textContent="Enter your account email and we'll send a secure password reset link."}
- else if(m==="recovery"){$("authTitle").textContent="Choose a new password.";$ ("authSubtitle").textContent="Create a new password for your X-DROP account."}
- else if(verify){$("authTitle").textContent="Check your inbox.";$ ("authSubtitle").textContent="We've sent a confirmation email to finish setting up your X-DROP account."}
- else if(m==="signup"){$("authTitle").textContent="Make your connection.";$ ("authSubtitle").textContent="Create your account and bring your conversations together."}
- else{$("authTitle").textContent="Your people. One place.";$ ("authSubtitle").textContent="A more thoughtful space for conversations."}
- note("authNotice","");
+ const switchingBetweenAccounts=normal&&(previousMode==="login"||previousMode==="signup")&&previousMode!==m;
+ const applyMode=()=>{
+  mode=m;
+  if(authCard){
+   authCard.classList.remove("xdrop-auth-closing","xdrop-auth-switch");
+   authCard.classList.remove("xdrop-sensor-active");
+   void authCard.offsetWidth;
+   authCard.classList.add("xdrop-auth-switch");
+   setTimeout(()=>{if(authCard.isConnected)authCard.classList.add("xdrop-sensor-active")},680);
+  }
+  const verify=m==="verify";
+  $("loginTab").classList.toggle("active",m==="login");
+  $("signupTab").classList.toggle("active",m==="signup");
+  $("tabs").classList.toggle("hidden",!normal);
+  $("nameWrap").classList.toggle("hidden",m!=="signup");
+  $("passwordWrap").classList.toggle("hidden",m==="forgot"||verify);
+  $("password").required=m!=="forgot"&&!verify;
+  $("email").readOnly=verify;
+  $("emailWrap").classList.toggle("hidden",m==="recovery");
+  $("forgotPassword").classList.toggle("hidden",m!=="login");
+  $("backToLogin").classList.toggle("hidden",normal||verify);
+  $("verifyPanel").classList.toggle("hidden",!verify);
+  $("authSubmit").classList.toggle("hidden",verify);
+  $("authSubmit").textContent=m==="login"?"Log in":m==="signup"?"Create account":m==="forgot"?"Send reset link":"Update password";
+  if(m==="forgot"){$("authTitle").textContent="A fresh start.";$("authSubtitle").textContent="Enter your account email and we'll send a secure password reset link."}
+  else if(m==="recovery"){$("authTitle").textContent="Choose a new password.";$("authSubtitle").textContent="Create a new password for your X-DROP account."}
+  else if(verify){$("authTitle").textContent="Check your inbox.";$("authSubtitle").textContent="We've sent a confirmation email to finish setting up your X-DROP account."}
+  else if(m==="signup"){$("authTitle").textContent="Make your connection.";$("authSubtitle").textContent="Create your account and bring your conversations together."}
+  else{$("authTitle").textContent="Your people. One place.";$("authSubtitle").textContent="A more thoughtful space for conversations."}
+  note("authNotice","");
+ };
+ clearTimeout(xdropModeSwitchTimer);
+ if(switchingBetweenAccounts&&authCard){
+  authCard.classList.remove("xdrop-auth-switch","xdrop-sensor-active");
+  authCard.classList.add("xdrop-auth-closing");
+  xdropModeSwitchTimer=setTimeout(applyMode,245);
+ }else applyMode();
 }
+
+// Live login-card motion sensor: pointer tracking on desktop and device tilt on supported phones.
+(function initXdropAuthMotionSensor(){
+ const auth=$("auth"),card=auth?.querySelector(".auth-card");
+ if(!auth||!card)return;
+ let px=0,py=0,tx=0,ty=0,raf=0,orientationReady=false;
+ const apply=()=>{
+  px+=(tx-px)*.13;py+=(ty-py)*.13;
+  card.style.setProperty("--xdrop-tilt-x",px.toFixed(2)+"deg");
+  card.style.setProperty("--xdrop-tilt-y",py.toFixed(2)+"deg");
+  if(Math.abs(tx-px)>.03||Math.abs(ty-py)>.03)raf=requestAnimationFrame(apply);else raf=0;
+ };
+ const setTarget=(x,y)=>{tx=Math.max(-8,Math.min(8,x));ty=Math.max(-6,Math.min(6,y));if(!raf)raf=requestAnimationFrame(apply)};
+ auth.addEventListener("pointermove",e=>{
+  if(e.pointerType==="touch")return;
+  const r=card.getBoundingClientRect();if(!r.width||!r.height)return;
+  setTarget(((e.clientX-r.left)/r.width-.5)*12,((e.clientY-r.top)/r.height-.5)*-9);
+ },{passive:true});
+ auth.addEventListener("pointerleave",()=>setTarget(0,0),{passive:true});
+ const onOrientation=e=>{
+  if(e.gamma==null||e.beta==null)return;
+  orientationReady=true;
+  setTarget((e.gamma/35)*8,((e.beta-45)/45)*6);
+ };
+ const enableOrientation=()=>{
+  if(orientationReady)return;
+  const D=window.DeviceOrientationEvent;
+  if(!D)return;
+  if(typeof D.requestPermission==="function"){
+   D.requestPermission().then(result=>{if(result==="granted")window.addEventListener("deviceorientation",onOrientation,{passive:true})}).catch(()=>{});
+  }else window.addEventListener("deviceorientation",onOrientation,{passive:true});
+ };
+ auth.addEventListener("pointerdown",enableOrientation,{once:true,passive:true});
+ window.addEventListener("deviceorientation",onOrientation,{passive:true});
+ window.addEventListener("blur",()=>setTarget(0,0));
+})();
+
 $("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
 $("forgotPassword").onclick=()=>setMode("forgot");
 $("backToLogin").onclick=()=>setMode("login");
