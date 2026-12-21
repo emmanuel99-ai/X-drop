@@ -891,6 +891,18 @@ html{scroll-behavior:smooth}body{background:#070b12!important;color:var(--xd-ink
 @media(prefers-reduced-motion:reduce){#xdrop3d-bg{display:none!important}#app *,#auth *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 
+<style id="xdrop-motion-refinement">
+/* Refined motion layer: restrained depth, accessible focus and touch feedback. */
+#xdrop3d-bg{opacity:.58}
+#app button:not(:disabled),#auth button:not(:disabled){-webkit-tap-highlight-color:transparent}
+#app button:not(:disabled),#auth button:not(:disabled),#app a{transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s ease,background-color .22s ease,border-color .22s ease}
+#app button:not(:disabled):active,#auth button:not(:disabled):active{transform:translateY(1px) scale(.985)}
+#app :is(button,a,input,textarea,select):focus-visible,#auth :is(button,a,input,textarea,select):focus-visible{outline:2px solid #8b6bff;outline-offset:3px}
+#app .sidebar,#app .main{transition:box-shadow .35s ease,border-color .35s ease}
+@media(hover:hover) and (pointer:fine){#app .sidebar:hover,#app .main:hover{box-shadow:0 18px 55px #0002}}
+@media(max-width:700px){#xdrop3d-bg{opacity:.34}#app button:not(:disabled):active,#auth button:not(:disabled):active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){#xdrop3d-bg{display:none!important}#app button,#auth button{transition:none!important}}
+</style>
 </head>
 <body>
 <div id="auth" class="auth-shell"><div class="auth-card">
@@ -1739,6 +1751,7 @@ document.querySelectorAll(".subscribe-plan").forEach(btn=>btn.onclick=()=>alert(
     const ringMat=new THREE.MeshStandardMaterial({color:0x9b8cff,metalness:.78,roughness:.2,emissive:0x40328a,emissiveIntensity:.7});
     const ring1=new THREE.Mesh(new THREE.TorusGeometry(1.92,.045,12,120),ringMat);ring1.rotation.set(.8,.35,.2);group.add(ring1);
     const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.32,.028,8,120),new THREE.MeshStandardMaterial({color:0x58d6e8,metalness:.7,roughness:.24,emissive:0x145a70,emissiveIntensity:.7}));ring2.rotation.set(1.15,-.5,.7);group.add(ring2);
+    const ring3=new THREE.Mesh(new THREE.TorusGeometry(2.72,.012,6,144),new THREE.MeshBasicMaterial({color:0x8bdce8,transparent:true,opacity:.42}));ring3.rotation.set(.35,.9,-.35);group.add(ring3);
     scene.add(new THREE.AmbientLight(0xffffff,.8));
     const light1=new THREE.PointLight(0x62dce8,24,18);light1.position.set(3,3,5);scene.add(light1);
     const light2=new THREE.PointLight(0x9b8cff,18,16);light2.position.set(-4,-2,3);scene.add(light2);
@@ -1750,7 +1763,8 @@ document.querySelectorAll(".subscribe-plan").forEach(btn=>btn.onclick=()=>alert(
     function resize(){renderer.setSize(window.innerWidth,window.innerHeight,false);camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix()}
     window.addEventListener("resize",resize,{passive:true});
     document.addEventListener("visibilitychange",()=>{active=!document.hidden;if(active)render()});
-    function render(){if(!active)return;frame=requestAnimationFrame(render);const t=performance.now()*.00025;group.position.y=(window.innerWidth<700?-.95:.15)+Math.sin(t*1.7)*.16;group.rotation.y=t*.7;group.rotation.x=Math.sin(t)*.13;core.rotation.y=-t*.35;ring1.rotation.z=t*.3;ring2.rotation.x=1.15+Math.sin(t*.8)*.12;parcelGroup.rotation.set(Math.sin(t*1.2)*.12,t*-.55,Math.sin(t*.9)*.08);parcelGroup.position.y=.22+Math.sin(t*2.1)*.18;orbitDots.forEach((dot,i)=>{const a=t*1.15+dot.userData.phase;dot.position.set(Math.cos(a)*2.65,Math.sin(a*1.3)*.32,Math.sin(a)*1.55)});particles.rotation.y=t*.08;renderer.render(scene,camera)}
+    let pointerX=0,pointerY=0,targetX=0,targetY=0;window.addEventListener("pointermove",e=>{targetX=(e.clientX/window.innerWidth-.5)*.22;targetY=(e.clientY/window.innerHeight-.5)*.16},{passive:true});
+    function render(){if(!active)return;frame=requestAnimationFrame(render);const t=performance.now()*.00025;pointerX+=(targetX-pointerX)*.035;pointerY+=(targetY-pointerY)*.035;group.position.y=(window.innerWidth<700?-.95:.15)+Math.sin(t*1.7)*.16;group.rotation.y=t*.7+pointerX;group.rotation.x=Math.sin(t)*.13+pointerY;core.rotation.y=-t*.35;core.scale.setScalar(1+Math.sin(t*2.4)*.018);ring1.rotation.z=t*.3;ring2.rotation.x=1.15+Math.sin(t*.8)*.12;ring3.rotation.y=t*.18;parcelGroup.rotation.set(Math.sin(t*1.2)*.12,t*-.55,Math.sin(t*.9)*.08);parcelGroup.position.y=.22+Math.sin(t*2.1)*.18;orbitDots.forEach((dot,i)=>{const a=t*1.15+dot.userData.phase;dot.position.set(Math.cos(a)*2.65,Math.sin(a*1.3)*.32,Math.sin(a)*1.55)});particles.rotation.y=t*.08;particles.rotation.x=Math.sin(t*.35)*.025;renderer.render(scene,camera)}
     render();
   }catch(error){canvas.remove();console.info("X-DROP 3D scene unavailable; CSS motion remains active.",error)}
 })();
