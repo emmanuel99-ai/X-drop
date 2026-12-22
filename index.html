@@ -1730,7 +1730,7 @@ body{
  }
 }
 </style>
-<dialog id="settingsDialog class="xdrop-page-dialog">
+<dialog id="settingsDialog" class="xdrop-page-dialog">
  <div class="page-topbar"><button id="closeSettings" class="icon" type="button"><span class="x-line-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span></button><span>Settings</span><button id="settingsSearch" class="icon" type="button" aria-label="Search settings"><span class="x-line-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></span></button></div>
  <button id="settingsAccountCard" class="settings-account"><div class="profile-big-avatar small-avatar" id="settingsAvatar">X</div><div><strong id="settingsName">X-DROP user</strong><small id="settingsEmail"></small></div><span>›</span></button>
  <div class="settings-list">
@@ -2349,9 +2349,9 @@ async function xdropDeleteOwnMessage(m,el){
 }
 async function addMessage(m){if(m.expires_at&&new Date(m.expires_at).getTime()<=Date.now())return;if(document.querySelector('[data-mid="'+m.id+'"]'))return;const el=document.createElement("div");el.className="message"+(m.sender_id===user.id?" mine":"");el.dataset.mid=m.id;const body=document.createElement("div");if(m.encrypted_payload){try{body.textContent=await e2eeDecryptMessage(m.encrypted_payload,m.chat_id)}catch(err){body.textContent="🔒 Unable to decrypt this message on this device.";el.classList.add("undecryptable")}}else if(m.media_url&&m.message_type&&m.message_type!=="text"){try{const signed=await db.storage.from("xdrop-chat-media").createSignedUrl(m.media_url,3600);if(signed.error)throw signed.error;const url=signed.data.signedUrl;if(m.message_type==="image"){const img=document.createElement("img");img.src=url;img.alt=m.media_name||"Shared image";img.loading="lazy";img.style.cssText="max-width:min(100%,320px);max-height:320px;border-radius:12px;display:block";body.append(img)}else if(m.message_type==="video"||m.message_type==="audio"){const media=document.createElement(m.message_type);media.src=url;media.controls=true;media.playsInline=true;media.style.cssText="max-width:100%;width:280px";body.append(media)}else{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="📄 "+(m.media_name||"Download file");a.style.color="white";body.append(a)}}catch(err){body.textContent="Attachment unavailable: "+err.message}}else{body.textContent=m.body||"";el.classList.add("legacy-plaintext")}if(m.reply_to){const replyTag=document.createElement("small");replyTag.textContent="↪ Reply";replyTag.style.cssText="display:block;color:#d5b9ff;font-size:10px;margin-bottom:4px";el.append(replyTag)}const actions=document.createElement("div");actions.style.cssText="display:flex;justify-content:flex-end;gap:8px;margin-top:6px";const react=document.createElement("button");react.type="button";react.textContent="♡";react.title="React with heart";react.style.cssText="border:0;background:transparent;color:#ffd1e8;padding:2px 6px";react.onclick=async()=>{try{const found=await db.from("message_reactions").select("id").eq("message_id",m.id).eq("user_id",user.id).eq("emoji","❤️").maybeSingle();if(found.error)throw found.error;if(found.data){const del=await db.from("message_reactions").delete().eq("id",found.data.id);if(del.error)throw del.error;react.textContent="♡"}else{const ins=await db.from("message_reactions").insert({message_id:m.id,user_id:user.id,emoji:"❤️"});if(ins.error)throw ins.error;react.textContent="♥"}}catch(e){chatStatus("Reaction unavailable: "+e.message,"error")}};const reply=document.createElement("button");reply.type="button";reply.textContent="↩";reply.title="Reply to this message";reply.style.cssText="border:0;background:transparent;color:#d7c7ef;padding:2px 6px";reply.onclick=()=>{replyingTo=m.id;$("messageInput").placeholder="Replying to message…";$("messageInput").focus();chatStatus("Replying to a message. Clear the text to cancel.")};actions.append(react,reply);
 if(m.sender_id===user.id&&!selfChatMode&&!active?.is_group){
- const edit=document.createElement("button");edit.type="button";edit.textContent="✎";edit.title="Edit message";edit.style.cssText="border:0;background:transparent;color:#d7c7ef;padding:2px 6px";
+ const edit=document.createElement("button");edit.type="button";edit.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg>';edit.title="Edit message";edit.style.cssText="border:0;background:transparent;color:#d7c7ef;padding:2px 6px";
  edit.onclick=()=>xdropEditOwnMessage(m,el,body);
- const del=document.createElement("button");del.type="button";del.textContent="⌫";del.title="Delete message";del.style.cssText="border:0;background:transparent;color:#f0a0a0;padding:2px 6px";
+ const del=document.createElement("button");del.type="button";del.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>';del.title="Delete message";del.style.cssText="border:0;background:transparent;color:#f0a0a0;padding:2px 6px";
  del.onclick=()=>xdropDeleteOwnMessage(m,el);
  actions.append(edit,del);
 }
@@ -2829,6 +2829,28 @@ async function openSetting(item){if(item==="Subscriptions"){$("settingsDialog").
 }
 $("settingsChats").onclick=()=>openSetting("Chats");$("settingsSearch").onclick=()=>{const q=prompt("Search settings (e.g. privacy, theme, notifications):");if(!q)return;const match=["Subscriptions","Linked devices","Account","Privacy","Lists","Chats","Appearance","Notifications","Storage and data","Connected accounts","Accessibility"].find(x=>x.toLowerCase().includes(q.toLowerCase()));if(match)openSetting(match);else $("settingsNotice").textContent="No matching setting found."};
 $("settingsDetailBack").onclick=()=>$ ("settingsDetailDialog").close();
+// Reliable settings navigation: delegated capture handlers survive mobile navigation re-renders.
+function xdropShowSettings(){
+ const dialog=$("settingsDialog");
+ if(!dialog)return;
+ const name=$("myName")?.textContent||"X-DROP user";
+ $("settingsName").textContent=name;
+ $("settingsEmail").textContent=user?.email||"";
+ if(typeof paintAvatar==="function")paintAvatar("settingsAvatar",profileAvatarUrl,initials(name));
+ if(!dialog.open){try{dialog.showModal()}catch(e){dialog.setAttribute("open","");}}
+}
+document.addEventListener("click",e=>{
+ const target=e.target?.closest?.("#mobileSettingsNav,#openSettings,#closeSettings,.settings-row[data-setting],#settingsChats,#settingsAccountCard,#settingsSearch");
+ if(!target)return;
+ if(target.id==="mobileSettingsNav"||target.id==="openSettings"){e.preventDefault();e.stopImmediatePropagation();xdropShowSettings();return}
+ if(target.id==="closeSettings"){e.preventDefault();e.stopImmediatePropagation();$("settingsDialog")?.close();return}
+ if(target.matches(".settings-row[data-setting]")||target.id==="settingsChats"){
+  e.preventDefault();e.stopImmediatePropagation();openSetting(target.dataset.setting||"Chats");return;
+ }
+ if(target.id==="settingsAccountCard"){e.preventDefault();e.stopImmediatePropagation();$("settingsDialog")?.close();openMyProfile();return}
+ if(target.id==="settingsSearch"){e.preventDefault();e.stopImmediatePropagation();const q=prompt("Search settings");if(q){const hit=[...document.querySelectorAll(".settings-row[data-setting]")].find(row=>row.dataset.setting.toLowerCase().includes(q.trim().toLowerCase()));if(hit)openSetting(hit.dataset.setting);else $("settingsNotice").textContent="No matching setting found."}}
+},true);
+
 document.querySelectorAll(".settings-row[data-setting]").forEach(row=>row.addEventListener("click",()=>openSetting(row.dataset.setting)));
 $("closeSubscriptions").onclick=()=>$ ("subscriptionDialog").close();
 document.querySelectorAll(".cycle-btn").forEach(btn=>btn.onclick=()=>{document.querySelectorAll(".cycle-btn").forEach(b=>b.classList.toggle("active",b===btn));const yearly=btn.dataset.cycle==="yearly";document.querySelectorAll(".plan-price").forEach(el=>el.textContent=yearly?el.dataset.yearly:el.dataset.monthly);document.querySelectorAll(".plan-period").forEach(el=>{if(el.dataset.periodMonthly)el.textContent=yearly?el.dataset.periodYearly:el.dataset.periodMonthly})});
