@@ -2132,10 +2132,33 @@ function e2eeUnB64(value){return Uint8Array.from(atob(value),c=>c.charCodeAt(0))
 async function ensureE2EEIdentity(){
  if(!window.crypto?.subtle||!window.indexedDB)throw new Error("This browser does not support secure message encryption storage. Update Chrome and try again.");
  let pair=await e2eeStoreGet("keypair");
- if(!pair){pair=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},false,["deriveBits"]);await e2eeStoreSet("keypair",pair)}
+ // Keep a valid existing identity so previously encrypted messages remain readable.
+ if(pair?.privateKey&&pair?.publicKey){
+  try{await crypto.subtle.exportKey("raw",pair.publicKey);await crypto.subtle.deriveBits({name:"ECDH",public:pair.publicKey},pair.privateKey,256)}
+  catch(_){pair=null}
+ }else pair=null;
+ if(!pair){
+  pair=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},false,["deriveBits"]);
+  await e2eeStoreSet("keypair",pair);
+ }
  const raw=await crypto.subtle.exportKey("raw",pair.publicKey),pub=e2eeB64(raw);
- const {error}=await db.rpc("xdrop_set_e2ee_public_key",{p_public_key:pub});if(error)throw new Error("Encryption setup is not complete. Apply X-DROP-E2EE-Setup.sql in Supabase. "+error.message);
+ let lastError=null;
+ for(let attempt=0;attempt<3;attempt++){
+  const {error}=await db.rpc("xdrop_set_e2ee_public_key",{p_public_key:pub});
+  if(!error){lastError=null;break}
+  lastError=error;
+  if(attempt<2)await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)));
+ }
+ if(lastError)throw new Error("Could not register this account's encryption key. Please retry signing in. "+lastError.message);
  xdropE2EE={privateKey:pair.privateKey,publicKey:pair.publicKey,publicKeyB64:pub,ready:true};
+}
+async function refreshChatPeerKey(chat){
+ if(!chat?.id||!chat?.peerId)return null;
+ const {data,error}=await db.rpc("xdrop_chat_peer_profiles",{_chat_ids:[chat.id]});
+ if(error)throw new Error("Could not refresh this contact's encryption key. "+error.message);
+ const peer=(data||[]).find(p=>p.user_id===chat.peerId);
+ chat.peerPublicKey=peer?.e2ee_public_key||null;
+ return chat.peerPublicKey;
 }
 async function e2eeImportPublic(b64){return crypto.subtle.importKey("raw",e2eeUnB64(b64),{name:"ECDH",namedCurve:"P-256"},false,[])}
 async function e2eeAesKey(peerPublicB64,chatId){
@@ -2236,7 +2259,7 @@ $("composer").onsubmit=async e=>{
   else{
    const chat=chats.find(c=>c.id===chatAtSend)||active;
    if(chat.is_group){query=db.from("messages").insert({chat_id:chatAtSend,sender_id:user.id,body,message_type:"text",reply_to:replyingTo||null}).select().single()}
-   else{const encrypted_payload=await e2eeEncryptMessage(body,chat);query=db.from("messages").insert({chat_id:chatAtSend,sender_id:user.id,body:"[Encrypted message]",encrypted_payload,reply_to:replyingTo||null}).select().single()}
+   else{if(!xdropE2EE.ready)await ensureE2EEIdentity();await refreshChatPeerKey(chat);const encrypted_payload=await e2eeEncryptMessage(body,chat);query=db.from("messages").insert({chat_id:chatAtSend,sender_id:user.id,body:"[Encrypted message]",encrypted_payload,reply_to:replyingTo||null}).select().single()}
   }
   const {data,error}=await query;
   if(error)throw error;
