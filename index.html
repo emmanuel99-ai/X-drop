@@ -1551,8 +1551,8 @@ function adminSetPage(page){
  if(page==="users")loadAdminUsers();if(page==="verification")loadAdminRequests();if(page==="announcements")loadAdminAnnouncements();
 }
 async function checkXdropAdmin(){
- xdropIsAdmin=false;$("adminConsoleBtn")?.classList.remove("hidden");$("mobileAdminNav")?.classList.remove("hidden");
- try{const {data,error}=await db.rpc("xdrop_is_admin");if(error)throw error;xdropIsAdmin=data===true;$("adminConsoleBtn")?.classList.remove("hidden");$("mobileAdminNav")?.classList.remove("hidden")}
+ xdropIsAdmin=false;$("adminConsoleBtn")?.classList.add("hidden");$("mobileAdminNav")?.classList.add("hidden");
+ try{const {data,error}=await db.rpc("xdrop_is_admin");if(error)throw error;xdropIsAdmin=data===true;if(xdropIsAdmin){$("adminConsoleBtn")?.classList.remove("hidden");$("mobileAdminNav")?.classList.remove("hidden")}}
  catch(e){console.warn("Admin role check unavailable:",e.message)}
 }
 async function openXdropAdmin(){
@@ -1913,7 +1913,7 @@ function openSocialPanel(which){
  setMainNav(which==="updates"?"mobileUpdatesNav":"mobileGroupsNav");
 }
 $("mobileUpdatesNav").onclick=()=>{openSocialPanel("updates");loadStatuses()};
-$("mobileGroupsNav").onclick=()=>openSocialPanel("groups");
+$("mobileGroupsNav").onclick=()=>{openSocialPanel("groups");loadChats().catch(e=>{const host=$("groupsList");if(host)host.textContent="Groups could not load: "+e.message})};
 
 // X-DROP groups: database-backed group list and creation.
 function renderGroupsList(){
