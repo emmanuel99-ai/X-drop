@@ -2291,29 +2291,23 @@ $("composer").onsubmit=async e=>{
 };
 $("back").onclick=()=>{$("app").classList.remove("chat-open");$("chatPanel").classList.add("hidden");$("welcome").classList.remove("hidden");active=null;selfChatMode=false;$("messageInput").placeholder="Write a message…";chatStatus();if(channel){db.removeChannel(channel);channel=null}renderChats()};
 const chatOptionDialog=$("chatOptionsDialog");
-$("chatMoreOptions").onclick=()=>{const group=!!(active&&active.is_group);async function xdropGroupMembers(chatId){
+async function xdropGroupMembers(chatId){
  const q=await db.from("chat_members").select("user_id,role,profiles(display_name,email)").eq("chat_id",chatId).order("joined_at",{ascending:true});
  if(q.error)throw q.error;return q.data||[];
 }
 async function xdropGroupInfo(){
  if(!active?.is_group)return;
  try{
-  const [chat,members]=await Promise.all([
-   db.from("chats").select("name,description,created_at,created_by").eq("id",active.id).single(),
-   xdropGroupMembers(active.id)
-  ]);
+  const [chat,members]=await Promise.all([db.from("chats").select("name,description,created_at,created_by").eq("id",active.id).single(),xdropGroupMembers(active.id)]);
   if(chat.error)throw chat.error;
   const lines=members.map((m,i)=>`${i+1}. ${m.profiles?.display_name||"X-DROP user"} — ${m.role}`);
-  const details=`${chat.data.name||active.name}\n${chat.data.description||"No group description"}\n\nMembers (${members.length})\n${lines.join("\n")}`;
-  alert(details);
+  alert(`${chat.data.name||active.name}\n${chat.data.description||"No group description"}\n\nMembers (${members.length})\n${lines.join("\n")}`);
   const me=members.find(m=>m.user_id===user.id);
-  if(me&&["owner","admin"].includes(me.role)){
-   if(confirm("Edit group name and description?")){
-    const name=prompt("Group name:",chat.data.name||active.name);if(name===null)return;
-    const description=prompt("Group description:",chat.data.description||"");if(description===null)return;
-    const up=await db.from("chats").update({name:name.trim().slice(0,80),description:description.trim().slice(0,500)}).eq("id",active.id);
-    if(up.error)throw up.error;active.name=name.trim();$("chatTitle").textContent=active.name;await loadChats();chatStatus("Group information updated.","good");
-   }
+  if(me&&["owner","admin"].includes(me.role)&&confirm("Edit group name and description?")){
+   const name=prompt("Group name:",chat.data.name||active.name);if(name===null)return;
+   const description=prompt("Group description:",chat.data.description||"");if(description===null)return;
+   const up=await db.from("chats").update({name:name.trim().slice(0,80),description:description.trim().slice(0,500)}).eq("id",active.id);
+   if(up.error)throw up.error;active.name=name.trim();$("chatTitle").textContent=active.name;await loadChats();chatStatus("Group information updated.","good");
   }
  }catch(e){chatStatus("Could not load group information: "+e.message,"error")}
 }
@@ -2327,8 +2321,7 @@ async function xdropAddGroupMember(){
   const person=Array.isArray(found.data)?found.data[0]:found.data;
   if(!person?.id){alert("No X-DROP account found with that email.");return}
   if(members.some(m=>m.user_id===person.id)){alert("That person is already in this group.");return}
-  const ins=await db.from("chat_members").insert({chat_id:active.id,user_id:person.id,role:"member"});
-  if(ins.error)throw ins.error;
+  const ins=await db.from("chat_members").insert({chat_id:active.id,user_id:person.id,role:"member"});if(ins.error)throw ins.error;
   await loadChats();chatStatus("Member added to the group.","good");
  }catch(e){alert("Could not add member: "+e.message)}
 }
@@ -2336,43 +2329,46 @@ async function xdropGroupMedia(){
  if(!active?.is_group)return;
  try{
   const q=await db.from("messages").select("id,message_type,media_url,media_name,created_at").eq("chat_id",active.id).not("media_url","is",null).order("created_at",{ascending:false}).limit(80);
-  if(q.error)throw q.error;
-  const files=q.data||[];if(!files.length){alert("No shared media in this group yet.");return}
+  if(q.error)throw q.error;const files=q.data||[];if(!files.length){alert("No shared media in this group yet.");return}
   const lines=files.map((m,i)=>`${i+1}. ${m.media_name||m.message_type||"Attachment"} (${m.message_type})`);
-  const pick=prompt("GROUP MEDIA\n"+lines.join("\n")+"\n\nEnter a number to open an item, or Cancel:", "1");
-  if(pick===null)return;const item=files[Number(pick)-1];if(!item){alert("That item number is not valid.");return}
+  const pick=prompt("GROUP MEDIA\n"+lines.join("\n")+"\n\nEnter a number to open an item, or Cancel:","1");if(pick===null)return;
+  const item=files[Number(pick)-1];if(!item){alert("That item number is not valid.");return}
   const signed=await db.storage.from("xdrop-chat-media").createSignedUrl(item.media_url,3600);if(signed.error)throw signed.error;
   window.open(signed.data.signedUrl,"_blank","noopener");
  }catch(e){chatStatus("Could not load group media: "+e.message,"error")}
 }
 async function xdropSearchMessages(){
  const q=prompt("Search text in this conversation:");if(!q?.trim())return;
- const needle=q.trim().toLowerCase();
- const nodes=[...$("messages").querySelectorAll(".message")];
+ const needle=q.trim().toLowerCase(),nodes=[...$("messages").querySelectorAll(".message")];
  const found=nodes.find(n=>n.textContent.toLowerCase().includes(needle));
  if(found){found.scrollIntoView({behavior:"smooth",block:"center"});found.style.outline="2px solid var(--purple)";setTimeout(()=>found.style.outline="",1800);return}
- if(nodes.length>=200)alert("No match in the 200 most recent loaded messages. Older messages are not searched yet.");
- else alert("No matching loaded message was found. Encrypted messages can only be searched on this device after they are loaded.");
+ alert("No match was found in the messages currently loaded on this device. Encrypted messages cannot be searched on the server.");
 }
 async function xdropLeaveGroup(){
- if(!active?.is_group)return;
- if(!confirm("Leave this group? You will no longer receive its messages."))return;
+ if(!active?.is_group||!confirm("Leave this group? You will no longer receive its messages."))return;
  try{const id=active.id;const res=await db.from("chat_members").delete().eq("chat_id",id).eq("user_id",user.id);if(res.error)throw res.error;
   if(channel){await db.removeChannel(channel);channel=null}active=null;await loadChats();$("chatPanel").classList.add("hidden");$("app").classList.remove("chat-open");$("welcome").classList.remove("hidden");chatStatus("You left the group.","good");
  }catch(e){chatStatus("Could not leave group: "+e.message,"error")}
 }
-$("chatMoreOptions").onclick=()=>{const group=!!(active&&active.is_group);document.querySelectorAll("#chatOptionRows [data-chat-option]").forEach(btn=>{btn.hidden=!group&&["add","info","media"].includes(btn.dataset.chatOption);if(btn.dataset.chatOption==="more")btn.textContent=group?"↪　Leave group":"⋯　More"});chatOptionDialog.showModal()};
+$("chatMoreOptions").onclick=()=>{const group=!!(active&&active.is_group);document.querySelectorAll("#chatOptionRows [data-chat-option]").forEach(btn=>{btn.hidden=!group&&["add","info","media"].includes(btn.dataset.chatOption);if(btn.dataset.chat-option==="more")btn.textContent=group?"↪　Leave group":"⋯　More"});chatOptionDialog.showModal()};
 $("closeChatOptions").onclick=()=>chatOptionDialog.close();
 document.querySelectorAll("#chatOptionRows [data-chat-option]").forEach(btn=>btn.addEventListener("click",async()=>{
  const action=btn.dataset.chatOption;chatOptionDialog.close();if(!active)return;
  if(action==="search"){await xdropSearchMessages();return}
- if(action==="mute"){prefs.mutedChats=prefs.mutedChats||{};prefs.mutedChats[active.id]=!prefs.mutedChats[active.id];savePrefs();chatStatus(prefs.mutedChats[active.id]?"This chat is muted on this device.":"This chat is unmuted.","good");return}
- if(action==="disappear"){const current=await db.from("chats").select("disappearing_seconds").eq("id",active.id).single();if(current.error){chatStatus("Could not read timer setting: "+current.error.message,"error");return}const map={0:"off",86400:"24h",604800:"7d",7776000:"90d"};const value=prompt("Disappearing messages\nChoose: off, 24h, 7d or 90d. New messages will expire for everyone in this chat.",map[current.data.disappearing_seconds]||"off");if(value===null)return;const v=value.trim().toLowerCase(),seconds=({"off":0,"24h":86400,"7d":604800,"90d":7776000})[v];if(seconds===undefined){alert("Choose off, 24h, 7d or 90d.");return}const saved=await db.rpc("xdrop_set_disappearing_timer",{p_chat_id:active.id,p_seconds:seconds});if(saved.error){chatStatus("Could not update disappearing messages: "+saved.error.message,"error");return}chatStatus(v==="off"?"Disappearing messages turned off.":"New messages will expire after "+v+".","good");return}
+ if(action==="mute"){prefs.mutedChats=prefs.mutedChats||{};prefs.mutedChats[active.id]=!prefs.mutedChats[active.id];savePrefs();chatStatus(prefs.mutedChats[active.id]?"This chat is marked muted on this device.":"This chat is unmuted.","good");return}
+ if(action==="disappear"){
+  const current=await db.from("chats").select("disappearing_seconds").eq("id",active.id).single();if(current.error){chatStatus("Could not read timer setting: "+current.error.message,"error");return}
+  const map={0:"off",86400:"24h",604800:"7d",7776000:"90d"};
+  const value=prompt("Disappearing messages\nChoose: off, 24h, 7d or 90d. New messages will expire for everyone in this chat.",map[current.data.disappearing_seconds]||"off");if(value===null)return;
+  const v=value.trim().toLowerCase(),seconds=({"off":0,"24h":86400,"7d":604800,"90d":7776000})[v];if(seconds===undefined){alert("Choose off, 24h, 7d or 90d.");return}
+  const saved=await db.rpc("xdrop_set_disappearing_timer",{p_chat_id:active.id,p_seconds:seconds});if(saved.error){chatStatus("Could not update disappearing messages: "+saved.error.message,"error");return}
+  chatStatus(v==="off"?"Disappearing messages turned off.":"New messages will expire after "+v+".","good");return
+ }
  if(action==="theme"){openSetting("Chats");return}
  if(action==="info"){await xdropGroupInfo();return}
  if(action==="add"){await xdropAddGroupMember();return}
  if(action==="media"){await xdropGroupMedia();return}
- if(action==="more"){if(active.is_group)await xdropLeaveGroup();else alert("More options for this direct chat are being prepared.");return}
+ if(action==="more"){if(active.is_group)await xdropLeaveGroup();else alert("No additional direct-chat actions are available yet.");return}
 }));
 // X-DROP navigation: AI tab is an honest setup screen until its secure backend is connected.
 function setMainNav(activeId){const items=[...document.querySelectorAll(".bottom-item")];items.forEach((b,i)=>{b.classList.toggle("active",b.id===activeId);if(b.id===activeId){b.setAttribute("aria-current","page");document.querySelector(".bottom-nav")?.style.setProperty("--nav-index",String(i))}else b.removeAttribute("aria-current")})}
