@@ -2296,55 +2296,37 @@ async function xdropGroupMembers(chatId){
  const q=await db.from("chat_members").select("user_id,role,profiles(display_name,email)").eq("chat_id",chatId).order("joined_at",{ascending:true});
  if(q.error)throw q.error;return q.data||[];
 }
+function xdropSafeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function xdropGroupInfo(){
- if(!active?.is_group)return;
+ if(!active?.is_group)return;const id=active.id;
  try{
-  const [chat,members]=await Promise.all([db.from("chats").select("name,description,created_at,created_by").eq("id",active.id).single(),xdropGroupMembers(active.id)]);
-  if(chat.error)throw chat.error;
-  const lines=members.map((m,i)=>`${i+1}. ${m.profiles?.display_name||"X-DROP user"} — ${m.role}`);
-  alert(`${chat.data.name||active.name}\n${chat.data.description||"No group description"}\n\nMembers (${members.length})\n${lines.join("\n")}`);
-  const me=members.find(m=>m.user_id===user.id);
-  if(me&&["owner","admin"].includes(me.role)&&confirm("Edit group name and description?")){
-   const name=prompt("Group name:",chat.data.name||active.name);if(name===null)return;
-   const description=prompt("Group description:",chat.data.description||"");if(description===null)return;
-   const up=await db.from("chats").update({name:name.trim().slice(0,80),description:description.trim().slice(0,500)}).eq("id",active.id);
-   if(up.error)throw up.error;active.name=name.trim();$("chatTitle").textContent=active.name;await loadChats();chatStatus("Group information updated.","good");
-  }
-  if(me&&["owner","admin"].includes(me.role)&&confirm("Remove a member from this group?")){const removable=members.filter(m=>m.user_id!==user.id);if(removable.length){const choice=prompt("Enter the number of the member to remove:\n"+removable.map((m,i)=>`${i+1}. ${m.profiles?.display_name||m.profiles?.email||"Member"}`).join("\n"));if(choice!==null){const target=removable[Number(choice)-1];if(!target)alert("Invalid member number.");else{const removed=await db.from("chat_members").delete().eq("chat_id",active.id).eq("user_id",target.user_id);if(removed.error)throw removed.error;await loadChats();chatStatus("Group member removed.","good")}}}else alert("There are no other members to remove.")}
+  const pair=await Promise.all([db.from("chats").select("name,description").eq("id",id).single(),xdropGroupMembers(id)]);
+  if(pair[0].error)throw pair[0].error;const chat=pair[0].data,members=pair[1],me=members.find(m=>m.user_id===user.id),admin=!!me&&["owner","admin"].includes(me.role);
+  const rows=members.map(m=>'<div class="profile-info-row" style="display:flex;align-items:center;gap:10px"><span style="flex:1"><strong>'+xdropSafeText(m.profiles?.display_name||"X-DROP user")+'</strong><small>'+xdropSafeText(m.profiles?.email||m.role||"Member")+' · '+xdropSafeText(m.role||"member")+'</small></span>'+(admin&&m.user_id!==user.id?'<button type="button" class="profile-action" data-xdrop-remove="'+xdropSafeText(m.user_id)+'">Remove</button>':'')+'</div>').join("");
+  settingSection("Group information",'<section class="profile-info-card"><div class="profile-section-title">GROUP DETAILS</div><strong>'+xdropSafeText(chat.name||active.name)+'</strong><p class="muted tiny">'+xdropSafeText(chat.description||"No group description.")+'</p><p class="muted tiny">'+members.length+' members</p>'+(admin?'<button type="button" class="profile-action" id="xdropEditGroup">Edit group details</button>':'')+'</section><section class="profile-info-card"><div class="profile-section-title">MEMBERS</div>'+rows+'</section><p id="xdropGroupNotice" class="notice" role="status"></p>');
+  const edit=$("xdropEditGroup");if(edit)edit.onclick=async()=>{const name=prompt("Group name:",chat.name||active.name);if(name===null)return;const clean=name.trim();if(clean.length<2||clean.length>80){$("xdropGroupNotice").textContent="Name must be 2–80 characters.";return}const desc=prompt("Group description:",chat.description||"");if(desc===null)return;const res=await db.from("chats").update({name:clean,description:desc.trim().slice(0,500)}).eq("id",id);if(res.error){$("xdropGroupNotice").textContent=res.error.message;return}if(active?.id===id){active.name=clean;$("chatTitle").textContent=clean}await loadChats();chatStatus("Group details updated.","good");await xdropGroupInfo()};
+  document.querySelectorAll("[data-xdrop-remove]").forEach(btn=>btn.onclick=async()=>{if(!confirm("Remove this member from the group?"))return;const res=await db.from("chat_members").delete().eq("chat_id",id).eq("user_id",btn.dataset.xdropRemove);if(res.error){$("xdropGroupNotice").textContent=res.error.message;return}await loadChats();chatStatus("Member removed.","good");await xdropGroupInfo()});
  }catch(e){chatStatus("Could not load group information: "+e.message,"error")}
 }
 async function xdropAddGroupMember(){
- if(!active?.is_group)return;
- try{
-  const members=await xdropGroupMembers(active.id),me=members.find(m=>m.user_id===user.id);
-  if(!me||!["owner","admin"].includes(me.role)){alert("Only group admins can add members.");return}
-  const email=prompt("Enter the registered X-DROP email address to add:");if(!email)return;
-  const found=await db.rpc("find_user_by_email",{lookup_email:email.trim().toLowerCase()});if(found.error)throw found.error;
-  const person=Array.isArray(found.data)?found.data[0]:found.data;
-  if(!person?.id){alert("No X-DROP account found with that email.");return}
-  if(members.some(m=>m.user_id===person.id)){alert("That person is already in this group.");return}
-  const ins=await db.from("chat_members").insert({chat_id:active.id,user_id:person.id,role:"member"});if(ins.error)throw ins.error;
-  await loadChats();chatStatus("Member added to the group.","good");
- }catch(e){alert("Could not add member: "+e.message)}
+ if(!active?.is_group)return;const id=active.id;
+ try{const members=await xdropGroupMembers(id),me=members.find(m=>m.user_id===user.id);if(!me||!["owner","admin"].includes(me.role)){chatStatus("Only group admins can add members.","error");return}
+ settingSection("Add group member",'<section class="profile-info-card"><div class="profile-section-title">INVITE AN X-DROP USER</div><p class="muted tiny">Enter the email address registered to their X-DROP account.</p><input id="xdropInviteEmail" type="email" placeholder="person@example.com" style="width:100%;padding:13px;border-radius:12px"><button type="button" class="profile-action" id="xdropInviteSubmit">Add member</button><p id="xdropInviteNotice" class="notice" role="status"></p></section>');
+ $("xdropInviteSubmit").onclick=async()=>{const email=$("xdropInviteEmail").value.trim().toLowerCase(),note=$("xdropInviteNotice"),button=$("xdropInviteSubmit");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){note.textContent="Enter a valid email address.";return}button.disabled=true;button.textContent="Checking…";try{const found=await db.rpc("find_user_by_email",{lookup_email:email});if(found.error)throw found.error;const person=Array.isArray(found.data)?found.data[0]:found.data;if(!person?.id){note.textContent="No X-DROP account found for that email.";return}if(person.id===user.id||members.some(m=>m.user_id===person.id)){note.textContent="This account is already in the group.";return}const ins=await db.from("chat_members").insert({chat_id:id,user_id:person.id,role:"member"});if(ins.error)throw ins.error;await loadChats();note.textContent="Member added successfully.";chatStatus("Member added to the group.","good")}catch(e){note.textContent="Could not add member: "+e.message}finally{button.disabled=false;button.textContent="Add member"}};
+ }catch(e){chatStatus("Could not prepare invitation: "+e.message,"error")}
 }
 async function xdropGroupMedia(){
- if(!active?.is_group)return;
- try{
-  const q=await db.from("messages").select("id,message_type,media_url,media_name,created_at").eq("chat_id",active.id).not("media_url","is",null).order("created_at",{ascending:false}).limit(80);
-  if(q.error)throw q.error;const files=q.data||[];if(!files.length){alert("No shared media in this group yet.");return}
-  const lines=files.map((m,i)=>`${i+1}. ${m.media_name||m.message_type||"Attachment"} (${m.message_type})`);
-  const pick=prompt("GROUP MEDIA\n"+lines.join("\n")+"\n\nEnter a number to open an item, or Cancel:","1");if(pick===null)return;
-  const item=files[Number(pick)-1];if(!item){alert("That item number is not valid.");return}
-  const signed=await db.storage.from("xdrop-chat-media").createSignedUrl(item.media_url,3600);if(signed.error)throw signed.error;
-  window.open(signed.data.signedUrl,"_blank","noopener");
+ if(!active?.is_group)return;const id=active.id;
+ try{const q=await db.from("messages").select("id,message_type,media_url,media_name,created_at").eq("chat_id",id).not("media_url","is",null).order("created_at",{ascending:false}).limit(80);if(q.error)throw q.error;const files=q.data||[];if(!files.length){settingSection("Group media",'<section class="profile-info-card">No shared media yet.</section>');return}settingSection("Group media",'<section class="profile-info-card">Loading shared files…</section>');
+ const items=await Promise.all(files.map(async m=>{const x=await db.storage.from("xdrop-chat-media").createSignedUrl(m.media_url,3600);return {m,url:x.error?null:x.data?.signedUrl}}));if(active?.id!==id)return;
+ const rows=items.map(x=>'<div class="profile-info-row" style="display:flex;align-items:center;gap:10px"><span style="flex:1"><strong>'+xdropSafeText(x.m.media_name||x.m.message_type||"Attachment")+'</strong><small>'+xdropSafeText(x.m.message_type||"Media")+' · '+xdropSafeText(new Date(x.m.created_at).toLocaleString())+'</small></span>'+(x.url?'<a class="profile-action" href="'+xdropSafeText(x.url)+'" target="_blank" rel="noopener">Open</a>':'<small>Unavailable</small>')+'</div>').join("");
+ settingSection("Group media",'<section class="profile-info-card"><div class="profile-section-title">SHARED FILES ('+files.length+')</div>'+rows+'</section><p class="muted tiny">Secure media links expire after one hour.</p>');
  }catch(e){chatStatus("Could not load group media: "+e.message,"error")}
 }
 async function xdropSearchMessages(){
- const q=prompt("Search text in this conversation:");if(!q?.trim())return;
- const needle=q.trim().toLowerCase(),nodes=[...$("messages").querySelectorAll(".message")];
- const found=nodes.find(n=>n.textContent.toLowerCase().includes(needle));
- if(found){found.scrollIntoView({behavior:"smooth",block:"center"});found.style.outline="2px solid var(--purple)";setTimeout(()=>found.style.outline="",1800);return}
- alert("No match was found in the messages currently loaded on this device. Encrypted messages cannot be searched on the server.");
+ settingSection("Search this chat",'<section class="profile-info-card"><div class="profile-section-title">FIND A MESSAGE</div><input id="xdropSearchInput" type="search" placeholder="Search loaded messages…" style="width:100%;padding:13px;border-radius:12px"><button type="button" class="profile-action" id="xdropSearchRun">Search messages</button><p class="muted tiny">Search checks messages currently loaded in this conversation. Encrypted history is not searched on the server.</p><div id="xdropSearchResults" aria-live="polite"></div></section>');
+ const run=()=>{const q=$("xdropSearchInput").value.trim().toLowerCase(),host=$("xdropSearchResults");host.replaceChildren();if(!q){host.textContent="Enter a search term.";return}const found=[...$("messages").querySelectorAll(".message")].filter(n=>n.textContent.toLowerCase().includes(q));if(!found.length){host.textContent="No matches in the messages currently loaded.";return}const p=document.createElement("p");p.className="muted tiny";p.textContent=found.length+" matching messages";host.append(p);found.slice(0,30).forEach(node=>{const b=document.createElement("button");b.type="button";b.className="profile-action";b.style.cssText="display:block;width:100%;text-align:left;margin:6px 0;white-space:normal";b.textContent=node.textContent.trim().slice(0,180)||"Message";b.onclick=()=>{$("settingsDetailDialog").close();node.scrollIntoView({behavior:"smooth",block:"center"});node.style.outline="2px solid var(--purple)";setTimeout(()=>node.style.outline="",1800)};host.append(b)})};
+ $("xdropSearchRun").onclick=run;$("xdropSearchInput").addEventListener("keydown",e=>{if(e.key==="Enter")run()});
 }
 async function xdropLeaveGroup(){
  if(!active?.is_group||!confirm("Leave this group? You will no longer receive its messages."))return;
