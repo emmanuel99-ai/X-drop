@@ -1614,8 +1614,8 @@ $("resendConfirmation").onclick=async()=>{
  finally{btn.disabled=false;btn.textContent="↻ Resend confirmation email"}
 };
 $("authForm").onsubmit=async e=>{
- if(!authReady())return;
  e.preventDefault();
+ if(!authReady())return;
  if(!ready){note("authNotice","First add your Supabase URL and public anon key in this file.");return}
  const email=$("email").value.trim(),password=$("password").value;
  try{
