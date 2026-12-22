@@ -2512,13 +2512,9 @@ async function loadStatuses(){
    return;
   }
   const ids=[...new Set(statuses.map(x=>x.user_id))];
-  let profileRows=[];
-  const profiles=await db.from("profiles").select("id,display_name,avatar_url").in("id",ids);
-  if(!profiles.error)profileRows=profiles.data||[];
-  else{
-   const fallback=await db.rpc("xdrop_status_profiles",{_user_ids:ids});
-   if(!fallback.error)profileRows=fallback.data||[];
-  }
+  const profileResult=await db.rpc("xdrop_status_profiles",{_user_ids:ids});
+  if(profileResult.error)throw profileResult.error;
+  const profileRows=profileResult.data||[];
   const profileMap=new Map(profileRows.map(p=>[p.id||p.user_id,p]));
   const grouped=new Map();
   statuses.forEach(st=>{if(!grouped.has(st.user_id))grouped.set(st.user_id,[]);grouped.get(st.user_id).push(st)});
