@@ -2309,6 +2309,7 @@ async function xdropGroupInfo(){
    const up=await db.from("chats").update({name:name.trim().slice(0,80),description:description.trim().slice(0,500)}).eq("id",active.id);
    if(up.error)throw up.error;active.name=name.trim();$("chatTitle").textContent=active.name;await loadChats();chatStatus("Group information updated.","good");
   }
+  if(me&&["owner","admin"].includes(me.role)&&confirm("Remove a member from this group?")){const removable=members.filter(m=>m.user_id!==user.id);if(removable.length){const choice=prompt("Enter the number of the member to remove:\n"+removable.map((m,i)=>`${i+1}. ${m.profiles?.display_name||m.profiles?.email||"Member"}`).join("\n"));if(choice!==null){const target=removable[Number(choice)-1];if(!target)alert("Invalid member number.");else{const removed=await db.from("chat_members").delete().eq("chat_id",active.id).eq("user_id",target.user_id);if(removed.error)throw removed.error;await loadChats();chatStatus("Group member removed.","good")}}}else alert("There are no other members to remove.")}
  }catch(e){chatStatus("Could not load group information: "+e.message,"error")}
 }
 async function xdropAddGroupMember(){
@@ -2403,7 +2404,7 @@ async function createXdropGroup(){
  const emails=[...new Set(raw.split(",").map(x=>x.trim().toLowerCase()).filter(Boolean))];
  if(emails.length>99){alert("A group can have up to 100 members including you.");return}
  const ids=[];
- for(const email of emails){try{const found=await db.rpc("find_user_by_email",{lookup_email:email});if(found.error)throw found.error;if(found.data?.id)ids.push(found.data.id);else alert("No X-DROP account found for "+email)}catch(e){alert("Could not find "+email+": "+e.message);return}}
+ for(const email of emails){try{const found=await db.rpc("find_user_by_email",{lookup_email:email});if(found.error)throw found.error;const person=Array.isArray(found.data)?found.data[0]:found.data;if(person?.id)ids.push(person.id);else alert("No X-DROP account found for "+email)}catch(e){alert("Could not find "+email+": "+e.message);return}}
  const result=await db.rpc("xdrop_create_group",{_name:clean,_member_ids:ids});
  if(result.error){alert("Group creation failed: "+result.error.message);return}
  await loadChats();openSocialPanel("groups");renderGroupsList();await openChat(result.data);
