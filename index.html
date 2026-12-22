@@ -1605,7 +1605,7 @@ $("forgotPassword").onclick=()=>setMode("forgot");
 $("backToLogin").onclick=()=>setMode("login");
 $("editEmail").onclick=()=>{const currentEmail=$("email").value.trim();setMode("signup");$("email").value=currentEmail;$("email").readOnly=false;note("authNotice","Edit the address, then create the account again.",true)};
 $("resendConfirmation").onclick=async()=>{
- if(!authReady())return;
+ if(!await authReady())return;
  const email=$("email").value.trim();
  if(!email){note("authNotice","Enter your email address first.");return}
  const btn=$("resendConfirmation");btn.disabled=true;btn.textContent="Sending…";
@@ -1615,7 +1615,7 @@ $("resendConfirmation").onclick=async()=>{
 };
 $("authForm").onsubmit=async e=>{
  e.preventDefault();
- if(!authReady())return;
+ if(!await authReady())return;
  if(!ready){note("authNotice","First add your Supabase URL and public anon key in this file.");return}
  const email=$("email").value.trim(),password=$("password").value;
  try{
@@ -2223,26 +2223,44 @@ $("closeSubscriptions").onclick=()=>$ ("subscriptionDialog").close();
 document.querySelectorAll(".cycle-btn").forEach(btn=>btn.onclick=()=>{document.querySelectorAll(".cycle-btn").forEach(b=>b.classList.toggle("active",b===btn));const yearly=btn.dataset.cycle==="yearly";document.querySelectorAll(".plan-price").forEach(el=>el.textContent=yearly?el.dataset.yearly:el.dataset.monthly);document.querySelectorAll(".plan-period").forEach(el=>{if(el.dataset.periodMonthly)el.textContent=yearly?el.dataset.periodYearly:el.dataset.periodMonthly})});
 document.querySelectorAll(".subscribe-plan").forEach(btn=>btn.onclick=()=>alert("Subscription checkout is not connected yet. No payment has been taken. We will activate this after secure payment setup."));
 
+let supabaseCreateClient=window.supabase?.createClient||null;
+let supabaseInitPromise=null;
+async function loadSupabaseLibrary(){
+ if(supabaseCreateClient)return supabaseCreateClient;
+ if(supabaseInitPromise)return supabaseInitPromise;
+ supabaseInitPromise=(async()=>{
+  const sources=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2","https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"];
+  let lastError=null;
+  for(const src of sources){
+   try{
+    await new Promise((resolve,reject)=>{
+     const script=document.createElement("script"),timer=setTimeout(()=>{script.remove();reject(new Error("Timed out loading "+new URL(src).hostname))},10000);
+     script.src=src;script.async=true;
+     script.onload=()=>{clearTimeout(timer);window.supabase?.createClient?resolve():reject(new Error("Library loaded without its browser client"))};
+     script.onerror=()=>{clearTimeout(timer);reject(new Error("Could not load "+new URL(src).hostname))};
+     document.head.appendChild(script);
+    });
+    if(window.supabase?.createClient){supabaseCreateClient=window.supabase.createClient;return supabaseCreateClient}
+   }catch(err){lastError=err;console.warn("X-DROP auth library fallback:",err.message)}
+  }
+  try{const mod=await import("https://esm.sh/@supabase/supabase-js@2?bundle");if(typeof mod.createClient==="function"){supabaseCreateClient=mod.createClient;return supabaseCreateClient}}
+  catch(err){lastError=err}
+  throw new Error("Secure sign-in could not load. Check your connection or disable content blocking, then refresh. "+(lastError?.message||""));
+ })();
+ try{return await supabaseInitPromise}catch(err){supabaseInitPromise=null;throw err}
+}
 async function ensureSupabaseClient(){
  if(!ready)throw new Error("Supabase setup is incomplete. Check the project URL and public key.");
- if(!window.supabase?.createClient){
-  await new Promise((resolve,reject)=>{
-   const script=document.createElement("script");
-   script.src="https://unpkg.com/@supabase/supabase-js@2";
-   script.onload=()=>window.supabase?.createClient?resolve():reject(new Error("Supabase sign-in library did not initialize."));
-   script.onerror=()=>reject(new Error("Could not load the secure sign-in service. Check your internet connection and refresh."));
-   document.head.appendChild(script);
-  });
- }
- if(!window.supabase?.createClient)throw new Error("Secure sign-in service is unavailable. Refresh the page and try again.");
- if(!db)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ const createClient=await loadSupabaseLibrary();
+ if(!db)db=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
  if(!db?.auth)throw new Error("Secure sign-in could not start. Refresh the page and try again.");
  return db;
 }
-function authReady(){
+async function authReady(){
  if(db?.auth)return true;
- note("authNotice","Secure sign-in is still connecting. Wait a moment, then try again.");
- return false;
+ note("authNotice","Connecting to secure sign-in…");
+ try{await ensureSupabaseClient();return true}
+ catch(err){note("authNotice",err?.message||"Secure sign-in is unavailable. Refresh and try again.");return false}
 }
 (async()=>{
  try{
@@ -2252,11 +2270,7 @@ function authReady(){
    else if(!s){user=null;$("mobileAdminNav")?.classList.add("hidden");showAuth()}
   });
   await boot();
- }catch(e){
-  showAuth();
-  note("authNotice",e?.message||"Could not connect to secure sign-in. Refresh and try again.");
-  console.error("X-DROP startup:",e);
- }
+ }catch(e){showAuth();note("authNotice",e?.message||"Could not connect to secure sign-in. Refresh and try again.");console.error("X-DROP startup:",e)}
 })();
 
 /* 3D ambient animation temporarily disabled for a clean, lightweight interface. */
