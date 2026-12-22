@@ -1301,13 +1301,8 @@ button,.tool-link,.chatitem,.bottom-item,input,textarea{transition:background-co
    <div class="group-hero-icon">✦</div>
    <div><strong>Better conversations, together.</strong><small>Create spaces for friends, teams and communities.</small></div>
   </div>
-  <div class="social-section-title"><span>YOUR GROUPS</span><span class="section-dot"></span></div>
-  <div class="social-empty">
-   <div class="social-empty-icon">◎</div>
-   <h3>No groups yet</h3>
-   <p>Groups you create or join will appear here, with their members and latest messages.</p>
-   <span class="feature-note">Group creation, member invitations and group messaging require the group database tables and access policies.</span>
-  </div>
+  <div class="social-section-title"><span>YOUR GROUPS</span><button id="createGroupBtn" class="primary" type="button">＋ New group</button></div>
+  <div id="groupsList" class="groups-list"><div class="social-empty"><div class="social-empty-icon">◎</div><h3>Loading your groups…</h3></div></div>
  </div>
 </section>
 </main>
@@ -1457,7 +1452,7 @@ const SUPABASE_ANON_KEY="sb_publishable_KSEsiQDG0XbU4-4xIRjvQw_s6L5bsvY";
 /* Always send auth links to the current public Netlify app, not the Acode localhost preview. */
 const APP_URL="https://x-drop.pages.dev";
 const ready=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_ANON_KEY.includes("YOUR_");
-const $=id=>document.getElementById(id);let db,user,mode="login",chats=[],active=null,channel=null,selfChatMode=false,businessProfile=null,supportBusiness=null,supportConversations=[],activeSupport=null;
+const $=id=>document.getElementById(id);let db,user,mode="login",chats=[],active=null,channel=null,selfChatMode=false,businessProfile=null,supportBusiness=null,supportConversations=[],activeSupport=null;let groupMediaBusy=false;
 const initials=s=>(s||"X").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
 let profileAvatarUrl="";
 function paintAvatar(id,url,fallback){const el=$(id);if(!el)return;el.replaceChildren();if(url){const img=document.createElement("img");img.src=url;img.alt="Profile picture";img.onerror=()=>{el.replaceChildren(document.createTextNode(fallback||"X"))};el.append(img)}else{el.textContent=fallback||"X"}}
@@ -1815,7 +1810,7 @@ async function e2eeDecryptMessage(payload,chatId){
  const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:e2eeUnB64(item.iv)},key,e2eeUnB64(item.ciphertext));
  return new TextDecoder().decode(plain);
 }
-async function loadChats(){const {data,error}=await db.from("chat_members").select("chat_id,chats(id,chat_members(user_id,profiles(display_name,avatar_url,e2ee_public_key)),messages(body,encrypted_payload,created_at))").eq("user_id",user.id);if(error)throw error;chats=(data||[]).map(x=>{const c=x.chats,member=(c.chat_members||[]).find(m=>m.user_id!==user.id),other=member?.profiles,msg=(c.messages||[]).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0];return{id:c.id,peerId:member?.user_id||null,peerPublicKey:other?.e2ee_public_key||null,name:other?.display_name||"X-DROP user",avatar_url:other?.avatar_url||"",last:msg?.encrypted_payload?"🔒 Encrypted message":(msg?.body||"Start chatting"),time:msg?.created_at}}).sort((a,b)=>new Date(b.time||0)-new Date(a.time||0));renderChats()}
+async function loadChats(){const {data,error}=await db.from("chat_members").select("chat_id,chats(id,is_group,name,avatar_url,created_by,chat_members(user_id,profiles(display_name,avatar_url,e2ee_public_key)),messages(body,encrypted_payload,created_at,message_type)").eq("user_id",user.id);if(error)throw error;chats=(data||[]).filter(x=>x.chats).map(x=>{const c=x.chats,member=(c.chat_members||[]).find(m=>m.user_id!==user.id),other=member?.profiles,msg=(c.messages||[]).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0],isGroup=!!c.is_group;return{id:c.id,is_group:isGroup,created_by:c.created_by,peerId:member?.user_id||null,peerPublicKey:other?.e2ee_public_key||null,name:isGroup?(c.name||"Group"): (other?.display_name||"X-DROP user"),avatar_url:isGroup?(c.avatar_url||""):(other?.avatar_url||""),last:msg?.encrypted_payload?"🔒 Encrypted message":(msg?.message_type&&msg.message_type!=="text"?"📎 "+msg.message_type:(msg?.body||"Start chatting")),time:msg?.created_at}}).sort((a,b)=>new Date(b.time||0)-new Date(a.time||0));renderChats();renderGroupsList()}
 function renderChats(){$("chatList").innerHTML="";const q=($("searchEmail").value||"").trim().toLowerCase();const visible=chats.filter(c=>(c.name+" "+c.last).toLowerCase().includes(q));if(!visible.length){$("chatList").innerHTML=q?'<div class="empty">No matching conversations.</div>':'<div class="empty"><div class="empty-icon">✉</div><strong>Your conversations will appear here</strong><span>Start a chat and connect with your people.</span><button class="primary" type="button" onclick="document.getElementById(&quot;newChat&quot;).click()">＋ Start a conversation</button></div>';return}visible.forEach(c=>{const el=document.createElement("div");el.className="chatitem"+(active?.id===c.id?" selected":"");const av=document.createElement("div");av.className="avatar";paintAvatarNode(av,c.avatar_url,initials(c.name));const meta=document.createElement("div");meta.className="chatmeta";const strong=document.createElement("strong");strong.textContent=c.name;const span=document.createElement("span");span.textContent=c.last;meta.append(strong,span);el.append(av,meta);el.onclick=()=>openChat(c.id);$("chatList").append(el)})}
 async function openChat(id){
  $("app").classList.remove("ai-open");$("aiPanel").classList.add("hidden");setMainNav("mobileChatsNav");selfChatMode=false;
@@ -1852,9 +1847,11 @@ async function openSelfChat(){
 }
 $("selfChatBtn").onclick=openSelfChat;
 $("emojiButton").onclick=()=>{const input=$("messageInput");const start=input.selectionStart??input.value.length;const end=input.selectionEnd??input.value.length;input.value=input.value.slice(0,start)+"🙂"+input.value.slice(end);input.focus();input.setSelectionRange(start+2,start+2)};
-$("attachButton").onclick=()=>alert("Photo and file sharing are coming in a future X-DROP update.");
-$("cameraButton").onclick=()=>alert("Camera sharing is coming in a future X-DROP update.");
-async function addMessage(m){if(document.querySelector('[data-mid="'+m.id+'"]'))return;const el=document.createElement("div");el.className="message"+(m.sender_id===user.id?" mine":"");el.dataset.mid=m.id;const body=document.createElement("span");if(m.encrypted_payload){try{body.textContent=await e2eeDecryptMessage(m.encrypted_payload,m.chat_id)}catch(err){body.textContent="🔒 Unable to decrypt this message on this device.";el.classList.add("undecryptable")}}else{body.textContent=m.body||"";el.classList.add("legacy-plaintext")}const time=document.createElement("span");time.className="time";time.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});el.append(body,time);$("messages").append(el);$("messages").scrollTop=$("messages").scrollHeight}
+const chatMediaInput=document.createElement("input");chatMediaInput.type="file";chatMediaInput.accept="image/*,video/mp4,video/webm,audio/webm,audio/ogg,audio/mpeg,application/pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt";chatMediaInput.hidden=true;document.body.append(chatMediaInput);
+$("attachButton").onclick=()=>chatMediaInput.click();
+chatMediaInput.onchange=async()=>{const file=chatMediaInput.files?.[0];chatMediaInput.value="";if(!file||!active||selfChatMode||active.id==="self"||!user)return;if(file.size>50*1024*1024){chatStatus("Files must be 50 MB or smaller.","error");return}const type=file.type.startsWith("image/")?"image":file.type.startsWith("video/")?"video":file.type.startsWith("audio/")?"audio":"document";const ext=(file.name.split(".").pop()||"file").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,10);const path=active.id+"/"+user.id+"/"+crypto.randomUUID()+"."+ext;chatStatus("Uploading "+type+"…");$("attachButton").disabled=true;try{const up=await db.storage.from("xdrop-chat-media").upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});if(up.error)throw up.error;const ins=await db.from("messages").insert({chat_id:active.id,sender_id:user.id,body:"["+type+"]",message_type:type,media_url:path,media_name:file.name.slice(0,180),media_size:file.size}).select().single();if(ins.error)throw ins.error;await addMessage(ins.data);chatStatus(type+" shared. Media is stored privately; this upload is not end-to-end encrypted.","good");}catch(e){chatStatus("Upload failed: "+e.message,"error")}finally{$("attachButton").disabled=false}};
+$("cameraButton").onclick=()=>{chatMediaInput.accept="image/*";chatMediaInput.click()};
+async function addMessage(m){if(document.querySelector('[data-mid="'+m.id+'"]'))return;const el=document.createElement("div");el.className="message"+(m.sender_id===user.id?" mine":"");el.dataset.mid=m.id;const body=document.createElement("div");if(m.encrypted_payload){try{body.textContent=await e2eeDecryptMessage(m.encrypted_payload,m.chat_id)}catch(err){body.textContent="🔒 Unable to decrypt this message on this device.";el.classList.add("undecryptable")}}else if(m.media_url&&m.message_type&&m.message_type!=="text"){try{const signed=await db.storage.from("xdrop-chat-media").createSignedUrl(m.media_url,3600);if(signed.error)throw signed.error;const url=signed.data.signedUrl;if(m.message_type==="image"){const img=document.createElement("img");img.src=url;img.alt=m.media_name||"Shared image";img.loading="lazy";img.style.cssText="max-width:min(100%,320px);max-height:320px;border-radius:12px;display:block";body.append(img)}else if(m.message_type==="video"||m.message_type==="audio"){const media=document.createElement(m.message_type);media.src=url;media.controls=true;media.playsInline=true;media.style.cssText="max-width:100%;width:280px";body.append(media)}else{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="📄 "+(m.media_name||"Download file");a.style.color="white";body.append(a)}}catch(err){body.textContent="Attachment unavailable: "+err.message}}else{body.textContent=m.body||"";el.classList.add("legacy-plaintext")}const time=document.createElement("span");time.className="time";time.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});el.append(body,time);$("messages").append(el);$("messages").scrollTop=$("messages").scrollHeight}
 $("composer").onsubmit=async e=>{
  e.preventDefault();
  const input=$("messageInput"),send=$("composer").querySelector(".send"),body=input.value.trim();
@@ -1866,13 +1863,13 @@ $("composer").onsubmit=async e=>{
   if(isSelf){query=db.from("self_messages").insert({user_id:user.id,body}).select().single()}
   else{
    const chat=chats.find(c=>c.id===chatAtSend)||active;
-   const encrypted_payload=await e2eeEncryptMessage(body,chat);
-   query=db.from("messages").insert({chat_id:chatAtSend,sender_id:user.id,body:"[Encrypted message]",encrypted_payload}).select().single();
+   if(chat.is_group){query=db.from("messages").insert({chat_id:chatAtSend,sender_id:user.id,body,message_type:"text"}).select().single()}
+   else{const encrypted_payload=await e2eeEncryptMessage(body,chat);query=db.from("messages").insert({chat_id:chatAtSend,sender_id:user.id,body:"[Encrypted message]",encrypted_payload}).select().single()}
   }
   const {data,error}=await query;
   if(error)throw error;
   await addMessage(isSelf?{...data,sender_id:user.id}:data);
-  chatStatus(isSelf?"Private note saved":"🔒 End-to-end encrypted message sent","good");
+  chatStatus(isSelf?"Private note saved":((chats.find(c=>c.id===chatAtSend)||active)?.is_group?"Group message sent. Group encryption is not enabled.":"🔒 End-to-end encrypted message sent"),"good");
   if(!isSelf){const item=chats.find(c=>c.id===chatAtSend);if(item){item.last="🔒 Encrypted message";item.time=data.created_at;renderChats()}}
  }catch(err){input.value=body;chatStatus("Message not sent: "+err.message,"error")}
  finally{send.disabled=false;input.focus()}
@@ -1896,6 +1893,29 @@ function openSocialPanel(which){
 $("mobileUpdatesNav").onclick=()=>{openSocialPanel("updates");loadStatuses()};
 $("mobileGroupsNav").onclick=()=>openSocialPanel("groups");
 
+// X-DROP groups: database-backed group list and creation.
+function renderGroupsList(){
+ const host=$("groupsList");if(!host)return;
+ const groups=chats.filter(c=>c.is_group);
+ if(!groups.length){host.innerHTML='<div class="social-empty"><div class="social-empty-icon">◎</div><h3>No groups yet</h3><p>Create a group and invite people by their registered email.</p></div>';return}
+ host.innerHTML="";
+ groups.forEach(g=>{const row=document.createElement("button");row.type="button";row.className="tool-link";row.style.cssText="width:100%;margin:7px 0;padding:13px;text-align:left";const icon=document.createElement("span");icon.className="tool-icon auto-icon";icon.textContent="◎";const label=document.createElement("span");const strong=document.createElement("strong");strong.textContent=g.name;const small=document.createElement("small");small.textContent=g.last||"Group conversation";label.append(strong,small);row.append(icon,label);row.onclick=()=>openChat(g.id);host.append(row)});
+}
+async function createXdropGroup(){
+ const name=prompt("Choose a name for the group (2–80 characters):");if(name===null)return;
+ const clean=name.trim();if(clean.length<2||clean.length>80){alert("Group name must be between 2 and 80 characters.");return}
+ const raw=prompt("Enter the email addresses of people to invite, separated by commas. They must already have X-DROP accounts. You can leave this blank and invite later.");if(raw===null)return;
+ const emails=[...new Set(raw.split(",").map(x=>x.trim().toLowerCase()).filter(Boolean))];
+ if(emails.length>99){alert("A group can have up to 100 members including you.");return}
+ const ids=[];
+ for(const email of emails){try{const found=await db.rpc("find_user_by_email",{lookup_email:email});if(found.error)throw found.error;if(found.data?.id)ids.push(found.data.id);else alert("No X-DROP account found for "+email)}catch(e){alert("Could not find "+email+": "+e.message);return}}
+ const result=await db.rpc("xdrop_create_group",{_name:clean,_member_ids:ids});
+ if(result.error){alert("Group creation failed: "+result.error.message);return}
+ await loadChats();openSocialPanel("groups");renderGroupsList();await openChat(result.data);
+}
+$("createGroupBtn")?.addEventListener("click",createXdropGroup);
+
+
 
 // X-DROP status publishing. Requires the SQL setup file and public xdrop-status bucket.
 function statusNote(message,good=false){const el=$("statusNotice");if(el){el.textContent=message;el.style.color=good?"#75dfbd":"#ffbd83"}}
@@ -1904,13 +1924,17 @@ async function loadStatuses(){
  const feed=$("statusFeed");if(!feed||!db||!user)return;
  feed.innerHTML='<div class="social-empty"><h3>Loading updates…</h3></div>';
  try{
-  const {data,error}=await db.from("xdrop_statuses").select("id,user_id,body,media_url,media_type,created_at,expires_at,profiles(display_name,avatar_url)").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(50);
+  const {data,error}=await db.from("xdrop_statuses").select("id,user_id,body,media_url,media_type,created_at,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(50);
   if(error)throw error;
   if(!data?.length){feed.innerHTML='<div class="social-empty"><div class="social-empty-icon">◌</div><h3>No recent updates</h3><p>Post the first update in your circle.</p></div>';return}
+  const profileResult=await db.rpc("xdrop_status_profiles",{_user_ids:[...new Set(data.map(s=>s.user_id))]});
+  if(profileResult.error)throw profileResult.error;
+  const statusProfiles=new Map((profileResult.data||[]).map(p=>[p.user_id,p]));
   feed.innerHTML=data.map(s=>{
-   const name=s.profiles?.display_name||"X-DROP user";
+   const profile=statusProfiles.get(s.user_id);
+   const name=profile?.display_name||"X-DROP user";
    const media=s.media_url?(s.media_type==="video"?`<video controls playsinline preload="metadata" src="${safeStatusText(s.media_url)}"></video>`:`<img loading="lazy" src="${safeStatusText(s.media_url)}" alt="Status media">`):"";
-   return `<article class="status-card"><div class="status-card-head"><strong>${safeStatusText(name)}</strong><small>${new Date(s.created_at).toLocaleString()}</small></div>${s.body?`<p>${safeStatusText(s.body)}</p>`:""}${media}<div class="status-expiry">Expires ${new Date(s.expires_at).toLocaleString()}</div></article>`;
+   return `<article class="status-card"><div class="status-card-head"><div class="status-avatar" style="width:34px;height:34px;overflow:hidden;border-radius:50%;display:grid;place-items:center;background:#243748">${profile?.avatar_url?`<img src="${safeStatusText(profile.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`:safeStatusText(initials(name))}</div><strong>${safeStatusText(name)}</strong><small>${new Date(s.created_at).toLocaleString()}</small></div>${s.body?`<p>${safeStatusText(s.body)}</p>`:""}${media}<div class="status-expiry">Expires ${new Date(s.expires_at).toLocaleString()}</div></article>`;
   }).join("");
  }catch(e){feed.innerHTML=`<div class="social-empty"><h3>Updates could not load</h3><p>${safeStatusText(e.message)}</p><span class="feature-note">Apply X-DROP-Status-Setup.sql in Supabase, then refresh.</span></div>`}
 }
