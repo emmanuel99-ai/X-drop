@@ -2214,6 +2214,7 @@ async function openChat(id){
  renderChats();$("messages").innerHTML="";chatStatus("Loading conversation…");
  try{
   if(channel){await db.removeChannel(channel);channel=null}
+  const cleanup=await db.rpc("xdrop_cleanup_expired_messages",{p_chat_id:id});if(cleanup.error)console.warn("Expired-message cleanup:",cleanup.error.message);
   const {data,error}=await db.from("messages").select("*").eq("chat_id",id).order("created_at",{ascending:false}).limit(200);
   if(error)throw error;
   for(const message of (data||[]).reverse())await addMessage(message);
@@ -2351,12 +2352,12 @@ async function xdropLeaveGroup(){
   if(channel){await db.removeChannel(channel);channel=null}active=null;await loadChats();$("chatPanel").classList.add("hidden");$("app").classList.remove("chat-open");$("welcome").classList.remove("hidden");chatStatus("You left the group.","good");
  }catch(e){chatStatus("Could not leave group: "+e.message,"error")}
 }
-$("chatMoreOptions").onclick=()=>{const group=!!(active&&active.is_group);document.querySelectorAll("#chatOptionRows [data-chat-option]").forEach(btn=>{btn.hidden=!group&&["add","info","media"].includes(btn.dataset.chatOption);if(btn.dataset.chat-option==="more")btn.textContent=group?"↪　Leave group":"⋯　More"});chatOptionDialog.showModal()};
+$("chatMoreOptions").onclick=()=>{const group=!!(active&&active.is_group);document.querySelectorAll("#chatOptionRows [data-chat-option]").forEach(btn=>{btn.hidden=!group&&["add","info","media"].includes(btn.dataset.chatOption);if(btn.dataset.chat-option==="more")btn.textContent=group?"↪　Leave group":"⋯　More";if(btn.dataset.chat-option==="mute")btn.textContent=prefs.mutedChats?.[active?.id]?"◉　Unmute notifications":"◉　Mute notifications"});chatOptionDialog.showModal()};
 $("closeChatOptions").onclick=()=>chatOptionDialog.close();
 document.querySelectorAll("#chatOptionRows [data-chat-option]").forEach(btn=>btn.addEventListener("click",async()=>{
  const action=btn.dataset.chatOption;chatOptionDialog.close();if(!active)return;
  if(action==="search"){await xdropSearchMessages();return}
- if(action==="mute"){prefs.mutedChats=prefs.mutedChats||{};prefs.mutedChats[active.id]=!prefs.mutedChats[active.id];savePrefs();chatStatus(prefs.mutedChats[active.id]?"This chat is marked muted on this device.":"This chat is unmuted.","good");return}
+ if(action==="mute"){prefs.mutedChats=prefs.mutedChats||{};prefs.mutedChats[active.id]=!prefs.mutedChats[active.id];savePrefs();const muted=!!prefs.mutedChats[active.id];const muteBtn=document.querySelector('#chatOptionRows [data-chat-option="mute"]');if(muteBtn)muteBtn.textContent=muted?"◉　Unmute notifications":"◉　Mute notifications";chatStatus(muted?"This chat is muted on this device.":"This chat is unmuted.","good");return}
  if(action==="disappear"){
   const current=await db.from("chats").select("disappearing_seconds").eq("id",active.id).single();if(current.error){chatStatus("Could not read timer setting: "+current.error.message,"error");return}
   const map={0:"off",86400:"24h",604800:"7d",7776000:"90d"};
