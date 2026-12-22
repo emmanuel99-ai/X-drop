@@ -2224,11 +2224,11 @@ document.querySelectorAll(".cycle-btn").forEach(btn=>btn.onclick=()=>{document.q
 document.querySelectorAll(".subscribe-plan").forEach(btn=>btn.onclick=()=>alert("Subscription checkout is not connected yet. No payment has been taken. We will activate this after secure payment setup."));
 
 window.__xdropSupabaseCreateClient=window.supabase?.createClient||null;
-let supabaseInitPromise=null;
+let window.__xdropSupabaseInitPromise=null;
 async function loadSupabaseLibrary(){
  if(window.__xdropSupabaseCreateClient)return window.__xdropSupabaseCreateClient;
- if(supabaseInitPromise)return supabaseInitPromise;
- supabaseInitPromise=(async()=>{
+ if(window.__xdropSupabaseInitPromise)return window.__xdropSupabaseInitPromise;
+ window.__xdropSupabaseInitPromise=(async()=>{
   const sources=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2","https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"];
   let lastError=null;
   for(const src of sources){
@@ -2247,7 +2247,7 @@ async function loadSupabaseLibrary(){
   catch(err){lastError=err}
   throw new Error("Secure sign-in could not load. Check your connection or disable content blocking, then refresh. "+(lastError?.message||""));
  })();
- try{return await supabaseInitPromise}catch(err){supabaseInitPromise=null;throw err}
+ try{return await window.__xdropSupabaseInitPromise}catch(err){window.__xdropSupabaseInitPromise=null;throw err}
 }
 async function ensureSupabaseClient(){
  if(!ready)throw new Error("Supabase setup is incomplete. Check the project URL and public key.");
