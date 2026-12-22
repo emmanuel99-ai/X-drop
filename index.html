@@ -2363,11 +2363,12 @@ async function xdropGroupInfo(){
    '<form id="xdropGroupEditForm" class="profile-info-card"><div class="profile-section-title">EDIT GROUP DETAILS</div><label>Group name<input id="xdropGroupName" maxlength="80" minlength="2" required value="'+xdropSafeText(chat.name||active.name||"")+'"></label><label>Description<textarea id="xdropGroupDescription" maxlength="500" rows="3">'+xdropSafeText(chat.description||"")+'</textarea></label><button class="profile-action" type="submit">Save changes</button><p id="xdropGroupNotice" class="notice" role="status"></p></form>':
    '<section class="profile-info-card"><div class="profile-section-title">GROUP DESCRIPTION</div><p>'+xdropSafeText(chat.description||"No description added.")+'</p></section>';
   settingSection("Group information",
-   '<section class="profile-info-card"><div class="profile-section-title">GROUP DETAILS</div><strong>'+xdropSafeText(chat.name||active.name||"Group")+'</strong><p class="muted tiny">'+members.length+' members</p></section>'+
+   '<section class="profile-info-card"><div class="profile-section-title">GROUP DETAILS</div><strong>'+xdropSafeText(chat.name||active.name||"Group")+'</strong><p class="muted tiny">'+members.length+' members</p><p class="muted tiny">Admin: '+xdropSafeText(members.filter(m=>["owner","admin"].includes(m.role)).map(m=>m.profiles?.display_name||m.profiles?.email||"Group admin").join(", ")||"Not assigned") +'</p>'+(admin?'<button type="button" id="xdropInfoAddMember" class="profile-action">＋ Add members</button>':"")+'</section>'+
    editForm+
    '<section class="profile-info-card"><div class="profile-section-title">MEMBERS ('+members.length+')</div>'+memberRows+'</section>'+
    '<p id="xdropGroupNoticeRead" class="notice" role="status"></p>'
   );
+  const addFromInfo=$("xdropInfoAddMember");if(addFromInfo)addFromInfo.onclick=xdropAddGroupMember;
   const form=$("xdropGroupEditForm");
   if(form)form.onsubmit=async e=>{
    e.preventDefault();
@@ -2477,7 +2478,7 @@ async function xdropLeaveGroup(){
   if(channel){await db.removeChannel(channel);channel=null}active=null;await loadChats();$("chatPanel").classList.add("hidden");$("app").classList.remove("chat-open");$("welcome").classList.remove("hidden");chatStatus("You left the group.","good");
  }catch(e){chatStatus("Could not leave group: "+e.message,"error")}
 }
-$("chatMoreOptions").onclick=()=>{const group=!!(active&&active.is_group);document.querySelectorAll("#chatOptionRows [data-chat-option]").forEach(btn=>{btn.hidden=!group&&["add","info","media"].includes(btn.dataset.chatOption);if(btn.dataset.chat-option==="more")btn.textContent=group?"↪　Leave group":"⋯　More";if(btn.dataset.chat-option==="mute")btn.textContent=prefs.mutedChats?.[active?.id]?"◉　Unmute notifications":"◉　Mute notifications"});chatOptionDialog.showModal()};
+$("chatAvatar").onclick=()=>{if(active?.is_group)xdropGroupInfo()};$("chatAvatar").style.cursor="pointer";$("chatTitle").onclick=()=>{if(active?.is_group)xdropGroupInfo()};$("chatTitle").style.cursor="pointer";$("chatMoreOptions").onclick=()=>{const group=!!(active&&active.is_group);document.querySelectorAll("#chatOptionRows [data-chat-option]").forEach(btn=>{btn.hidden=!group&&["add","info","media"].includes(btn.dataset.chatOption);if(btn.dataset.chat-option==="more")btn.textContent=group?"↪　Leave group":"⋯　More";if(btn.dataset.chat-option==="mute")btn.textContent=prefs.mutedChats?.[active?.id]?"◉　Unmute notifications":"◉　Mute notifications"});chatOptionDialog.showModal()};
 $("closeChatOptions").onclick=()=>chatOptionDialog.close();
 document.querySelectorAll("#chatOptionRows [data-chat-option]").forEach(btn=>btn.addEventListener("click",async()=>{
  const action=btn.dataset.chatOption;chatOptionDialog.close();if(!active)return;
