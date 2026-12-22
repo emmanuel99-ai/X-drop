@@ -734,6 +734,24 @@ html[data-xdrop-theme="light"] .admin-sidebar,html[data-xdrop-theme="light"] .ad
 
 .x-line-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:22px;height:22px;color:currentColor;line-height:1}.x-line-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon .x-line-icon{width:19px;height:19px}.new-chat-btn .x-line-icon{width:21px;height:21px}.chat-action .x-line-icon{width:18px;height:18px}.search-mark .x-line-icon{width:19px;height:19px}button .x-line-icon{transition:transform .18s ease}button:hover .x-line-icon{transform:scale(1.07)}button:active .x-line-icon{transform:scale(.94)}@media(prefers-reduced-motion:reduce){button .x-line-icon{transition:none}}
 /* Consistent X-DROP messaging icon language */
+
+/* Mobile navigation: floating bottom-right dock */
+@media(max-width:700px){
+ .sidebar{padding-bottom:88px}
+ .bottom-nav{
+  left:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+  width:min(350px,calc(100vw - 24px));height:66px;
+  padding:6px 9px;background:rgba(13,10,21,.94);
+  border:1px solid #49335f;border-radius:22px;
+  box-shadow:0 12px 34px #0009,0 0 22px #8b35f622;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  justify-content:space-around;gap:2px;
+ }
+ .bottom-item{flex:1;min-width:0;border-radius:15px;gap:2px}
+ .bottom-item.active{background:#28183a;color:#c69aff}
+ .bottom-item small{font-size:9px}
+}
+
 </style>
 <style>
 
