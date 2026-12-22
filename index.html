@@ -1232,120 +1232,12 @@ html{scroll-behavior:smooth}body{background:#070b12!important;color:var(--xd-ink
 @media(max-width:520px){#auth.auth-shell{padding:16px}#auth .auth-card{border-radius:19px;padding:24px 21px}#auth.auth-shell:before,#auth.auth-shell:after{inset:-20% -65%;}}
 @media(prefers-reduced-motion:reduce){#auth.auth-shell:before,#auth.auth-shell:after{animation:none}#auth .xdrop-auth-switch{animation:none!important}}
 
-/* Motion baseline: preserve cinematic auth animation and keep UI transitions responsive. */
-html{scroll-behavior:smooth}
-button,.tool-link,.chatitem,.bottom-item,input,textarea,dialog,.admin-stat,.admin-card{
- transition:background-color .24s ease,border-color .24s ease,color .24s ease,box-shadow .28s ease,transform .32s cubic-bezier(.2,.8,.2,1),opacity .28s ease!important
-}
+/* Temporary calm interface mode: keep the design, remove elaborate motion. */
+*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
+.auth-card,.auth-card *{transform:none!important;filter:none!important}
+.auth-card{transition:box-shadow .18s ease,border-color .18s ease!important}
+button,.tool-link,.chatitem,.bottom-item,input,textarea{transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease!important}
 #xdrop3d-bg{display:none!important}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
-}
-</style>
-<style id="xdrop-glass-gold-motion">
-/* X-DROP Glass & Champagne system — visual layer only; no data or auth rules changed. */
-:root{
- --bg:#070707;--panel:rgba(19,17,15,.64);--panel2:rgba(30,26,21,.58);
- --line:rgba(218,183,125,.22);--text:#f7f0e4;--muted:#b5a894;
- --blue:#d9b574;--green:#c9a66a;--xgold:#d8b477;--xgold-bright:#f5dba7;
- --xglass:rgba(20,18,16,.48);--xglass-soft:rgba(255,255,255,.045);
-}
-body{background:#070707!important;color:#f7f0e4!important}
-#auth.auth-shell{
- background:radial-gradient(ellipse at 50% 12%,rgba(105,76,39,.24),transparent 43%),radial-gradient(ellipse at 50% 100%,rgba(67,48,27,.18),transparent 48%),#070707!important;
-}
-#auth .auth-card{
- background:linear-gradient(145deg,rgba(35,31,27,.52),rgba(9,9,9,.48) 58%,rgba(38,29,18,.42))!important;
- border:1px solid rgba(226,194,139,.38)!important;
- box-shadow:0 32px 100px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.17),0 0 38px rgba(205,158,88,.13)!important;
- backdrop-filter:blur(28px) saturate(145%)!important;-webkit-backdrop-filter:blur(28px) saturate(145%)!important;
-}
-.app,.sidebar,.main{background:#080807!important;color:#f5eee2!important}
-.sidebar{background:rgba(13,12,10,.82)!important;border-right:1px solid rgba(218,183,125,.18)!important;backdrop-filter:blur(24px) saturate(135%)!important;-webkit-backdrop-filter:blur(24px) saturate(135%)!important}
-.sidehead,.profile,.chathead,.ai-topbar,.social-header,.page-topbar,.admin-topbar{
- background:rgba(20,18,15,.62)!important;color:#f5eee2!important;
- border-color:rgba(218,183,125,.19)!important;
- backdrop-filter:blur(22px) saturate(140%)!important;-webkit-backdrop-filter:blur(22px) saturate(140%)!important;
-}
-.brandname,.sidehead strong,.chatmeta strong,.self-chat-entry strong,.tool-link strong,.heading strong,
-.welcome h2,.social-header h2,.admin-topbar h2{color:#f7f0e4!important}
-.tag,.conversation-heading,.quick-tools-label,.muted,.chatmeta span,.self-chat-entry small,.tool-link small{color:#b5a894!important}
-.logo,.welcomelogo,.admin-brand-mark{
- background:linear-gradient(145deg,#f7dfad,#c59a57 54%,#70502a)!important;color:#17110a!important;
- border:1px solid rgba(255,231,187,.46)!important;box-shadow:0 8px 28px rgba(204,158,86,.24)!important
-}
-.search{background:rgba(255,255,255,.055)!important;border:1px solid rgba(218,183,125,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important}
-.search input{color:#f7f0e4!important}
-.chatlist{background:transparent!important}
-.chatitem,.self-chat-entry{background:rgba(255,255,255,.018)!important;border-bottom:1px solid rgba(218,183,125,.10)!important;color:#f7f0e4!important}
-.chatitem:hover,.chatitem.selected,.self-chat-entry:hover{background:rgba(218,183,125,.085)!important}
-.chatitem.selected{box-shadow:inset 3px 0 #dfbd80!important}
-.chatitem .avatar,.self-chat-entry .self-icon{border-color:rgba(222,187,128,.42)!important;background:linear-gradient(145deg,rgba(191,147,79,.28),rgba(45,34,21,.65))!important;color:#f5dba7!important}
-.tool-link,.profile-info-card,.status-create-card,.status-card,.group-hero,.social-empty,.ai-feature-card,
-.xdrop-page-dialog,.subscription-dialog,.xdrop-admin-dialog,.admin-stat,.admin-card,.admin-welcome{
- background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;
- color:#f5eee2!important;border:1px solid rgba(218,183,125,.2)!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 14px 36px rgba(0,0,0,.22)!important;
- backdrop-filter:blur(20px) saturate(135%)!important;-webkit-backdrop-filter:blur(20px) saturate(135%)!important;
-}
-.tool-link:hover,.profile-action:hover,.admin-nav:hover{border-color:rgba(245,219,167,.48)!important;background:rgba(218,183,125,.11)!important}
-.primary,.status-publish-btn,.send,.new-chat-btn,.admin-action,.admin-nav.active{
- background:linear-gradient(110deg,#f2d69e,#d2a45f 58%,#a8793d)!important;color:#1a1309!important;
- border:1px solid rgba(255,232,190,.5)!important;box-shadow:0 8px 24px rgba(190,143,73,.2),inset 0 1px 0 rgba(255,255,255,.4)!important
-}
-.secondary,.icon,.profile-action,.admin-close{
- background:rgba(255,255,255,.07)!important;color:#f0d6a6!important;border:1px solid rgba(218,183,125,.22)!important
-}
-input,textarea,select{background:rgba(0,0,0,.38)!important;color:#f7f0e4!important;border-color:rgba(218,183,125,.22)!important}
-input:focus,textarea:focus,select:focus{border-color:#dfbd80!important;box-shadow:0 0 0 3px rgba(218,183,125,.13)!important}
-.main{background:radial-gradient(ellipse at 50% 0%,rgba(111,78,39,.17),transparent 54%),#080807!important}
-.welcome,.ai-panel,.social-panel{color:#f5eee2!important}
-.chathead{background:rgba(18,16,13,.78)!important}
-.messages{background:radial-gradient(ellipse at 50% 0%,rgba(113,80,42,.09),transparent 55%),transparent!important}
-.message{border:1px solid rgba(218,183,125,.14)!important;box-shadow:0 8px 22px rgba(0,0,0,.14)!important}
-.message:not(.mine){background:rgba(255,255,255,.075)!important;color:#f4ecdf!important}
-.message.mine{background:linear-gradient(130deg,rgba(179,132,66,.72),rgba(113,78,39,.82))!important;color:#fff7e9!important}
-.bottom-nav{
- background:rgba(17,15,12,.72)!important;border:1px solid rgba(224,190,132,.32)!important;
- box-shadow:0 16px 44px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.12)!important;
- backdrop-filter:blur(28px) saturate(150%)!important;-webkit-backdrop-filter:blur(28px) saturate(150%)!important;
-}
-.bottom-item{position:relative!important;color:#a99b85!important;overflow:visible!important}
-.bottom-item span{display:grid;place-items:center;min-width:34px;min-height:28px;border-radius:14px;transition:transform .38s cubic-bezier(.2,.9,.2,1),background .3s ease,box-shadow .3s ease!important}
-.bottom-item.active{background:transparent!important;color:#f4d69b!important;box-shadow:none!important;transform:translateY(-7px)!important}
-.bottom-item.active span{transform:translateY(-3px) scale(1.13)!important;background:linear-gradient(145deg,#f3d9a5,#b98b4d)!important;color:#1b130b!important;box-shadow:0 7px 22px rgba(208,164,96,.32),inset 0 1px 0 rgba(255,255,255,.6)!important}
-.bottom-item small{color:inherit!important}
-.bottom-item:disabled{opacity:.42!important}
-dialog,.xdrop-page-dialog,.subscription-dialog,.xdrop-admin-dialog{
- background:rgba(17,15,12,.88)!important;color:#f5eee2!important;border:1px solid rgba(218,183,125,.3)!important;
- box-shadow:0 30px 90px rgba(0,0,0,.62)!important;backdrop-filter:blur(28px)!important;-webkit-backdrop-filter:blur(28px)!important
-}
-dialog::backdrop{background:rgba(0,0,0,.72)!important;backdrop-filter:blur(9px)!important}
-.admin-shell,.admin-main,.admin-sidebar{background:transparent!important;color:#f5eee2!important}
-.admin-sidebar{border-right:1px solid rgba(218,183,125,.17)!important}
-.admin-nav{color:#c5b79f!important;border-color:transparent!important}
-.admin-stat strong,.admin-welcome h3,.admin-card h3{color:#f7e6c7!important}
-.admin-stat span,.admin-stat small,.admin-welcome p,.admin-eyebrow{color:#b5a58d!important}
-.status-card,.status-create-card,.group-hero,.social-empty{border-radius:20px!important}
-button,.tool-link,.chatitem,.bottom-item,.admin-nav{will-change:transform}
-button:not(:disabled):active,.tool-link:active,.chatitem:active{transform:scale(.975)!important}
-.tool-link,.chatitem,.admin-stat,.admin-card,.status-card,.group-hero{
- transition:transform .36s cubic-bezier(.2,.8,.2,1),border-color .3s ease,box-shadow .3s ease,background .3s ease!important
-}
-@media(hover:hover){
- .tool-link:hover,.admin-stat:hover,.admin-card:hover,.status-card:hover,.group-hero:hover{transform:translateY(-3px)!important;box-shadow:0 18px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.12)!important}
-}
-@media(max-width:700px){
- .bottom-nav{background:rgba(17,15,12,.78)!important}
- .main{background:#080807!important}
-}
-@media(prefers-reduced-transparency:reduce){
- .sidebar,.sidehead,.profile,.chathead,.bottom-nav,dialog,.xdrop-admin-dialog,.admin-stat,.admin-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-}
-@media(prefers-reduced-motion:reduce){
- .bottom-item.active,.bottom-item.active span{transform:none!important}
- button,.tool-link,.chatitem,.bottom-item,.admin-nav{will-change:auto}
-}
 </style>
 </head>
 <body>
@@ -1570,7 +1462,9 @@ function paintAllMyAvatars(url){const name=$("myName")?.textContent||user?.email
 function note(id,msg,ok=false){const el=$(id);if(!el)return;el.textContent=msg;el.style.color=ok?"#65dcae":"#ffbf75"}
 function showAuth(){const auth=$("auth"),app=$("app");auth.classList.remove("hidden","x3d-exit");if(!app.classList.contains("hidden")){app.classList.add("x3d-exit");setTimeout(()=>{app.classList.add("hidden");app.classList.remove("x3d-exit");auth.classList.remove("x3d-enter");requestAnimationFrame(()=>auth.classList.add("x3d-enter"))},340)}else{auth.classList.remove("x3d-enter");requestAnimationFrame(()=>auth.classList.add("x3d-enter"))}}
 function showApp(){const auth=$("auth"),app=$("app");app.classList.remove("hidden","x3d-exit");auth.classList.add("x3d-exit");setTimeout(()=>{auth.classList.add("hidden");auth.classList.remove("x3d-exit")},280);app.classList.remove("x3d-enter");requestAnimationFrame(()=>app.classList.add("x3d-enter"))}
-function applyAuthMode(m){
+function setMode(m){
+ const authCard=$("auth")?.querySelector(".auth-card");
+ if(authCard)authCard.classList.remove("xdrop-auth-closing","xdrop-auth-switch","xdrop-sensor-active");
  mode=m;
  const normal=m==="login"||m==="signup";
  const verify=m==="verify";
@@ -1594,23 +1488,8 @@ function applyAuthMode(m){
  else{$("authTitle").textContent="Your people. One place.";$("authSubtitle").textContent="A more thoughtful space for conversations."}
  note("authNotice","");
 }
-function setMode(m){
- const card=$("auth")?.querySelector(".auth-card");
- if(!card||m===mode){applyAuthMode(m);return}
- let emblem=card.querySelector(".xdrop-center-emblem");
- if(!emblem){emblem=document.createElement("span");emblem.className="xdrop-center-emblem";emblem.setAttribute("aria-hidden","true");emblem.textContent="X";card.appendChild(emblem)}
- card.classList.remove("xdrop-auth-switch","xdrop-auth-closing","xdrop-sensor-active");
- card.classList.add("xdrop-auth-closing");
- window.setTimeout(()=>{
-  applyAuthMode(m);
-  card.classList.remove("xdrop-auth-closing");
-  void card.offsetWidth;
-  card.classList.add("xdrop-auth-switch");
-  window.setTimeout(()=>card.classList.remove("xdrop-auth-switch"),950);
- },640);
-}
 
-// Login and signup transitions use the single folding glass panel from the supplied reference.
+// Login and signup switch instantly; no card folding, tilt, or device-motion effects.
 
 
 $("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
