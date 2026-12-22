@@ -73,7 +73,7 @@ export async function onRequestPost({ request, env }) {
     });
 
     const result = await env.Ai.run(
-      "@cf/meta/llama-3.1-8b-instruct",
+      "@cf/zai-org/glm-4.7-flash",
       {
         messages: [
           {
@@ -91,21 +91,26 @@ export async function onRequestPost({ request, env }) {
           },
           ...messages
         ],
-        max_tokens: 1100
+        max_completion_tokens: 1100
       }
     );
 
+    const reply =
+      (typeof result?.response === "string" && result.response) ||
+      (typeof result?.choices?.[0]?.message?.content === "string" && result.choices[0].message.content) ||
+      (typeof result?.result?.response === "string" && result.result.response);
+
+    if (!reply || !reply.trim()) {
+      console.error("X-DROP AI returned an empty or unrecognized response shape.");
+      return Response.json(
+        { error: "X-DROP AI returned an empty response. Please try again." },
+        { status: 502, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
     return Response.json(
-      {
-        reply:
-          result.response ||
-          "I couldn't generate a response. Please try again."
-      },
-      {
-        headers: {
-          "Cache-Control": "no-store"
-        }
-      }
+      { reply: reply.trim() },
+      { headers: { "Cache-Control": "no-store" } }
     );
 
   } catch (error) {
