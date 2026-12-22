@@ -1338,6 +1338,18 @@ body.xdrop-reduce-motion *,body.xdrop-reduce-motion *::before,body.xdrop-reduce-
 :root[data-theme="light"] #app .bottom-item.active small{color:#745523}
 @media(prefers-reduced-motion:reduce){#app .bottom-item,#app .bottom-item .nav-glyph,#app .icon,#app .new-chat-btn,#app .chat-action,#app .compose-tool{transition:none!important}}
 </style>
+
+<style id="xdrop-whatsapp-inspired-signin">
+#auth.auth-shell{min-height:100svh;padding:28px 18px;background:radial-gradient(ellipse at 50% 0%,rgba(35,92,75,.28),transparent 43%),radial-gradient(ellipse at 50% 100%,rgba(200,169,107,.10),transparent 48%),#080b0a}
+#auth .auth-card{width:min(100%,440px);padding:clamp(24px,5vw,36px);border:1px solid rgba(200,169,107,.20);border-radius:28px;background:rgba(13,17,15,.84);box-shadow:0 28px 100px rgba(0,0,0,.52),inset 0 1px rgba(255,255,255,.075);backdrop-filter:blur(28px) saturate(135%);-webkit-backdrop-filter:blur(28px) saturate(135%)}
+#auth .brand{gap:13px;margin-bottom:34px}#auth .brand .logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#d7bd86,#94713d);color:#17130b;box-shadow:0 8px 25px rgba(200,169,107,.18)}#auth .brandname{color:#f5f1e8;letter-spacing:2px}#auth .tag{color:#bda779;letter-spacing:1.7px}
+#auth h1{font-size:clamp(27px,7vw,33px);letter-spacing:-.8px;color:#f7f6f1;margin-bottom:8px}#auth #authSubtitle{font-size:14px;line-height:1.6;color:#a8b1aa;margin:0}
+#auth .tabs{margin:27px 0 22px;padding:5px;border:1px solid rgba(255,255,255,.07);border-radius:15px;background:rgba(255,255,255,.045)}#auth .tab{padding:12px;border-radius:11px;color:#aab3ac;font-weight:650}#auth .tab.active{background:rgba(200,169,107,.17);color:#f0d9a9;box-shadow:inset 0 0 0 1px rgba(200,169,107,.22)}
+#auth #authForm label{margin:17px 0;color:#d8ded8;font-size:12px;font-weight:650;letter-spacing:.2px}#auth #authForm input{height:52px;margin-top:8px;padding:0 15px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.055);color:#f7f7f2;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}#auth #authForm input:focus{border-color:rgba(200,169,107,.72);background:rgba(255,255,255,.075);box-shadow:0 0 0 4px rgba(200,169,107,.10)}#auth #authForm input::placeholder{color:#7e8981}
+#auth #authSubmit{min-height:52px;margin-top:16px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:linear-gradient(110deg,#d2b77f,#a98950);color:#17130b;font-size:14px;font-weight:800;letter-spacing:.25px;box-shadow:0 10px 28px rgba(170,137,80,.18);transition:transform .2s,filter .2s,box-shadow .2s}#auth #authSubmit:active{transform:scale(.985)}#auth #authSubmit:disabled{opacity:.65;cursor:wait}
+#auth .auth-links{display:flex;justify-content:center;gap:20px;margin-top:17px}#auth .auth-link{color:#c7b184;font-size:12px}#auth #authNotice{margin:13px 0 0;line-height:1.5}#auth .verify-panel{margin-top:20px;padding:17px;border:1px solid rgba(200,169,107,.18);border-radius:16px;background:rgba(255,255,255,.045)}#auth .verify-panel p{color:#aeb8b0;line-height:1.55}
+@media(max-width:480px){#auth.auth-shell{padding:18px 14px}#auth .auth-card{border-radius:24px;padding:25px 21px}#auth .brand{margin-bottom:29px}}@media(prefers-reduced-motion:reduce){#auth #authForm input,#auth #authSubmit{transition:none}}
+</style>
 </head>
 <body>
 <div id="auth" class="auth-shell"><iframe id="xdrop3d-bg" src="https://my.spline.design/xdropcinematic3dexperience-938mdkg7lxj5jqX169WoTnEN/" title="X-DROP animated 3D scene" loading="eager" allow="autoplay; fullscreen" aria-hidden="true" tabindex="-1"></iframe><div class="auth-card">
@@ -1591,6 +1603,7 @@ $("forgotPassword").onclick=()=>setMode("forgot");
 $("backToLogin").onclick=()=>setMode("login");
 $("editEmail").onclick=()=>{const currentEmail=$("email").value.trim();setMode("signup");$("email").value=currentEmail;$("email").readOnly=false;note("authNotice","Edit the address, then create the account again.",true)};
 $("resendConfirmation").onclick=async()=>{
+ if(!authReady())return;
  const email=$("email").value.trim();
  if(!email){note("authNotice","Enter your email address first.");return}
  const btn=$("resendConfirmation");btn.disabled=true;btn.textContent="Sending…";
@@ -1599,6 +1612,7 @@ $("resendConfirmation").onclick=async()=>{
  finally{btn.disabled=false;btn.textContent="↻ Resend confirmation email"}
 };
 $("authForm").onsubmit=async e=>{
+ if(!authReady())return;
  e.preventDefault();
  if(!ready){note("authNotice","First add your Supabase URL and public anon key in this file.");return}
  const email=$("email").value.trim(),password=$("password").value;
@@ -2207,7 +2221,41 @@ $("closeSubscriptions").onclick=()=>$ ("subscriptionDialog").close();
 document.querySelectorAll(".cycle-btn").forEach(btn=>btn.onclick=()=>{document.querySelectorAll(".cycle-btn").forEach(b=>b.classList.toggle("active",b===btn));const yearly=btn.dataset.cycle==="yearly";document.querySelectorAll(".plan-price").forEach(el=>el.textContent=yearly?el.dataset.yearly:el.dataset.monthly);document.querySelectorAll(".plan-period").forEach(el=>{if(el.dataset.periodMonthly)el.textContent=yearly?el.dataset.periodYearly:el.dataset.periodMonthly})});
 document.querySelectorAll(".subscribe-plan").forEach(btn=>btn.onclick=()=>alert("Subscription checkout is not connected yet. No payment has been taken. We will activate this after secure payment setup."));
 
-(async()=>{if(!ready){showAuth();note("authNotice","Backend setup required: follow README.md.");return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);db.auth.onAuthStateChange((event,s)=>{if(event==="PASSWORD_RECOVERY"){showAuth();setMode("recovery");note("authNotice","Enter your new password below.",true)}else if(!s){user=null;$("mobileAdminNav")?.classList.add("hidden");showAuth()}});try{await boot()}catch(e){showAuth();note("authNotice",e.message)}})();
+async function ensureSupabaseClient(){
+ if(!ready)throw new Error("Supabase setup is incomplete. Check the project URL and public key.");
+ if(!window.supabase?.createClient){
+  await new Promise((resolve,reject)=>{
+   const script=document.createElement("script");
+   script.src="https://unpkg.com/@supabase/supabase-js@2";
+   script.onload=()=>window.supabase?.createClient?resolve():reject(new Error("Supabase sign-in library did not initialize."));
+   script.onerror=()=>reject(new Error("Could not load the secure sign-in service. Check your internet connection and refresh."));
+   document.head.appendChild(script);
+  });
+ }
+ if(!window.supabase?.createClient)throw new Error("Secure sign-in service is unavailable. Refresh the page and try again.");
+ if(!db)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ if(!db?.auth)throw new Error("Secure sign-in could not start. Refresh the page and try again.");
+ return db;
+}
+function authReady(){
+ if(db?.auth)return true;
+ note("authNotice","Secure sign-in is still connecting. Wait a moment, then try again.");
+ return false;
+}
+(async()=>{
+ try{
+  await ensureSupabaseClient();
+  db.auth.onAuthStateChange((event,s)=>{
+   if(event==="PASSWORD_RECOVERY"){showAuth();setMode("recovery");note("authNotice","Enter your new password below.",true)}
+   else if(!s){user=null;$("mobileAdminNav")?.classList.add("hidden");showAuth()}
+  });
+  await boot();
+ }catch(e){
+  showAuth();
+  note("authNotice",e?.message||"Could not connect to secure sign-in. Refresh and try again.");
+  console.error("X-DROP startup:",e);
+ }
+})();
 
 /* 3D ambient animation temporarily disabled for a clean, lightweight interface. */
 
