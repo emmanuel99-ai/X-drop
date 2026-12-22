@@ -91,7 +91,7 @@ export async function onRequestPost({ request, env }) {
           },
           ...messages
         ],
-        max_completion_tokens: 1100
+        max_tokens: 1100
       }
     );
 
@@ -119,13 +119,10 @@ export async function onRequestPost({ request, env }) {
       error?.message || error
     );
 
+    const detail = String(error?.message || "Unknown AI service error").replace(/[\\r\\n]+/g, " ").slice(0, 240);
     return Response.json(
-      {
-        error: "X-DROP AI couldn't process that request."
-      },
-      {
-        status: 500
-      }
+      { error: "X-DROP AI service error: " + detail },
+      { status: 502, headers: { "Cache-Control": "no-store" } }
     );
   }
 }
