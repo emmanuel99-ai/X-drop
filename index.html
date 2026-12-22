@@ -2401,47 +2401,115 @@ function statusNote(message,good=false){const el=$("statusNotice");if(el){el.tex
 function safeStatusText(value){return String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadStatuses(){
  const feed=$("statusFeed");if(!feed||!db||!user)return;
- feed.innerHTML='<div class="social-empty"><h3>Loading updates…</h3></div>';
+ feed.textContent="Loading updates…";
  try{
-  const {data,error}=await db.from("xdrop_statuses").select("id,user_id,body,media_url,media_type,created_at,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(50);
-  if(error)throw error;
-  if(!data?.length){feed.innerHTML='<div class="social-empty"><div class="social-empty-icon">'+xdropIcon("appearance")+'</div><h3>No recent updates</h3><p>Post the first update in your circle.</p></div>';return}
-  const profileResult=await db.rpc("xdrop_status_profiles",{_user_ids:[...new Set(data.map(s=>s.user_id))]});
-  if(profileResult.error)throw profileResult.error;
-  const statusProfiles=new Map((profileResult.data||[]).map(p=>[p.user_id,p]));
-  feed.innerHTML=data.map(s=>{
-   const profile=statusProfiles.get(s.user_id);
-   const name=profile?.display_name||"X-DROP user";
-   const media=s.media_url?(s.media_type==="video"?`<video controls playsinline preload="metadata" src="${safeStatusText(s.media_url)}"></video>`:`<img loading="lazy" src="${safeStatusText(s.media_url)}" alt="Status media">`):"";
-   return `<article class="status-card"><div class="status-card-head"><div class="status-avatar" style="width:34px;height:34px;overflow:hidden;border-radius:50%;display:grid;place-items:center;background:#243748">${profile?.avatar_url?`<img src="${safeStatusText(profile.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`:safeStatusText(initials(name))}</div><strong>${safeStatusText(name)}</strong><small>${new Date(s.created_at).toLocaleString()}</small></div>${s.body?`<p>${safeStatusText(s.body)}</p>`:""}${media}<div class="status-expiry">Expires ${new Date(s.expires_at).toLocaleString()}</div></article>`;
-  }).join("");
- }catch(e){feed.innerHTML=`<div class="social-empty"><h3>Updates could not load</h3><p>${safeStatusText(e.message)}</p><span class="feature-note">Apply X-DROP-Status-Setup.sql in Supabase, then refresh.</span></div>`}
+  const result=await db.from("xdrop_statuses")
+   .select("id,user_id,body,media_url,media_type,created_at,expires_at")
+   .gt("expires_at",new Date().toISOString())
+   .order("created_at",{ascending:false}).limit(100);
+  if(result.error)throw result.error;
+  const statuses=result.data||[];
+  if(!statuses.length){
+   feed.innerHTML='<div class="social-empty"><div class="social-empty-icon">'+xdropIcon("appearance")+'</div><h3>No recent updates</h3><p>Post the first update in your circle.</p></div>';
+   return;
+  }
+  const ids=[...new Set(statuses.map(x=>x.user_id))];
+  let profileRows=[];
+  const profiles=await db.from("profiles").select("id,display_name,avatar_url").in("id",ids);
+  if(!profiles.error)profileRows=profiles.data||[];
+  else{
+   const fallback=await db.rpc("xdrop_status_profiles",{_user_ids:ids});
+   if(!fallback.error)profileRows=fallback.data||[];
+  }
+  const profileMap=new Map(profileRows.map(p=>[p.id||p.user_id,p]));
+  const grouped=new Map();
+  statuses.forEach(st=>{if(!grouped.has(st.user_id))grouped.set(st.user_id,[]);grouped.get(st.user_id).push(st)});
+  const userIds=[...grouped.keys()].sort((a,b)=>{
+   if(a===user.id)return -1;if(b===user.id)return 1;
+   return new Date(grouped.get(b)[0].created_at)-new Date(grouped.get(a)[0].created_at);
+  });
+  feed.replaceChildren();
+  userIds.forEach(uid=>{
+   const profile=profileMap.get(uid)||{};
+   const name=profile.display_name||"X-DROP user";
+   const section=document.createElement("section");section.className="status-user-group";
+   const heading=document.createElement("div");heading.className="status-card-head";
+   const avatar=document.createElement("div");avatar.className="status-avatar";
+   avatar.style.cssText="width:38px;height:38px;overflow:hidden;border-radius:50%;display:grid;place-items:center;background:#243748;flex:none";
+   if(profile.avatar_url){
+    const photo=document.createElement("img");photo.src=profile.avatar_url;photo.alt="";photo.style.cssText="width:100%;height:100%;object-fit:cover";avatar.append(photo);
+   }else avatar.textContent=initials(name);
+   const label=document.createElement("strong");label.textContent=uid===user.id?"Your updates":name;
+   heading.append(avatar,label);section.append(heading);
+   grouped.get(uid).forEach(st=>{
+    const card=document.createElement("article");card.className="status-card";
+    if(st.body){const body=document.createElement("p");body.textContent=st.body;card.append(body)}
+    if(st.media_url){
+     let mediaUrl=null;
+     try{const parsed=new URL(st.media_url);if(parsed.protocol==="https:")mediaUrl=parsed.href}catch(_){}
+     if(mediaUrl){
+      const media=st.media_type==="video"?document.createElement("video"):document.createElement("img");
+      media.src=mediaUrl;
+      if(st.media_type==="video"){media.controls=true;media.playsInline=true;media.preload="metadata"}
+      else{media.alt="Status media";media.loading="lazy"}
+      card.append(media);
+     }
+    }
+    const meta=document.createElement("div");meta.className="status-expiry";
+    meta.textContent=new Date(st.created_at).toLocaleString()+" · Expires "+new Date(st.expires_at).toLocaleString();
+    card.append(meta);
+    if(uid===user.id){
+     const remove=document.createElement("button");remove.type="button";remove.className="profile-action";remove.textContent="Delete update";
+     remove.onclick=async()=>{
+      if(!confirm("Delete this update?"))return;
+      remove.disabled=true;
+      const deleted=await db.from("xdrop_statuses").delete().eq("id",st.id).eq("user_id",user.id);
+      if(deleted.error){statusNote("Could not delete update: "+deleted.error.message);remove.disabled=false;return}
+      await loadStatuses();
+     };
+     card.append(remove);
+    }
+    section.append(card);
+   });
+   feed.append(section);
+  });
+ }catch(e){
+  feed.innerHTML='<div class="social-empty"><h3>Updates could not load</h3><p>'+safeStatusText(e.message)+'</p><span class="feature-note">Check the X-DROP status table, access policies and storage bucket.</span></div>';
+ }
 }
 $("statusForm").addEventListener("submit",async e=>{
  e.preventDefault();
  if(!user||!db){statusNote("Sign in before posting a status.");return}
  const body=$("statusText").value.trim(),file=$("statusMedia").files?.[0];
  if(!body&&!file){statusNote("Write something or choose a photo/video.");return}
+ if(body.length>500){statusNote("Status text must be 500 characters or fewer.");return}
  if(file&&file.size>30*1024*1024){statusNote("Media must be 30 MB or smaller.");return}
+ if(file&&!(/^image\/(jpeg|png|webp|gif)$/.test(file.type)||/^video\/(mp4|webm|quicktime)$/.test(file.type))){
+  statusNote("Choose a JPG, PNG, WEBP, GIF, MP4, WEBM or MOV file.");return;
+ }
  const btn=$("statusPublish");btn.disabled=true;btn.textContent="Posting…";
+ let uploadedPath=null;
  try{
   let media_url=null,media_type=null;
   if(file){
-   if(!/^image\/(jpeg|png|webp|gif)|^video\/(mp4|webm|quicktime)$/.test(file.type))throw new Error("Choose a supported image or video file.");
    const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");
-   const path=`${user.id}/${crypto.randomUUID()}.${ext}`;
-   const {error:upErr}=await db.storage.from("xdrop-status").upload(path,file,{upsert:false,contentType:file.type});
-   if(upErr)throw upErr;
-   const {data:urlData}=db.storage.from("xdrop-status").getPublicUrl(path);
-   media_url=urlData.publicUrl;media_type=file.type.startsWith("video/")?"video":"image";
+   uploadedPath=user.id+"/"+crypto.randomUUID()+"."+ext;
+   const uploaded=await db.storage.from("xdrop-status").upload(uploadedPath,file,{upsert:false,contentType:file.type});
+   if(uploaded.error)throw uploaded.error;
+   const publicUrl=db.storage.from("xdrop-status").getPublicUrl(uploadedPath);
+   media_url=publicUrl.data?.publicUrl||null;
+   if(!media_url)throw new Error("Could not create the media URL.");
+   media_type=file.type.startsWith("video/")?"video":"image";
   }
-  const {error}=await db.from("xdrop_statuses").insert({user_id:user.id,body:body||null,media_url,media_type});
-  if(error)throw error;
+  const inserted=await db.from("xdrop_statuses").insert({user_id:user.id,body:body||null,media_url,media_type});
+  if(inserted.error)throw inserted.error;
   $("statusText").value="";$("statusMedia").value="";
-  statusNote("Your status has been published. It expires after 24 hours.",true);
+  statusNote("Your update is live for 24 hours.",true);
   await loadStatuses();
- }catch(err){statusNote("Could not publish: "+err.message)}
- finally{btn.disabled=false;btn.textContent="Post"}
+ }catch(err){
+  if(uploadedPath)await db.storage.from("xdrop-status").remove([uploadedPath]);
+  statusNote("Could not publish: "+err.message);
+ }finally{btn.disabled=false;btn.textContent="Post"}
 });
 
 // X-DROP AI frontend connection. The server validates the Supabase session.
