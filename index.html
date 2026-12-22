@@ -1034,7 +1034,11 @@ input,textarea,select{background:#0b1520!important;color:#edf4fb!important;borde
 @keyframes xdropPanelRight{from{opacity:0;transform:translateX(26px) rotateY(-5deg)}to{opacity:1;transform:translateX(0) rotateY(0)}}
 @keyframes xdropMessageIn{from{opacity:0;transform:translateY(10px) rotateX(8deg) scale(.985)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
 @media(max-width:700px){#xdrop3d-bg{opacity:.62}#app.x3d-enter .sidebar,#app.x3d-enter .main{animation-duration:.58s}}
-@media(prefers-reduced-motion:reduce){#xdrop3d-bg{display:none!important}#auth.x3d-enter .auth-card,#auth.x3d-exit .auth-card,#app.x3d-enter,#app.x3d-exit,#app.x3d-enter .sidebar,#app.x3d-enter .main,#app .message{animation:none!important;transition:none!important}#app .chatitem,#app .self-chat-entry,#app .tool-link,#app .settings-row{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#xdrop3d-bg{display:block!important;position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.62;mix-blend-mode:screen;border:0}
+#auth.auth-shell{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(18,61,91,.5) 0%,rgba(7,21,34,.78) 58%)}
+#auth .auth-card{position:relative;z-index:2;background:rgba(8,22,35,.78);border-color:rgba(191,157,88,.34);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 90px #0009,0 0 38px rgba(194,157,81,.08)}
+@media(max-width:700px){#xdrop3d-bg{opacity:.42}}
+@media(prefers-reduced-motion:reduce){#xdrop3d-bg{display:none!important}}#auth.x3d-enter .auth-card,#auth.x3d-exit .auth-card,#app.x3d-enter,#app.x3d-exit,#app.x3d-enter .sidebar,#app.x3d-enter .main,#app .message{animation:none!important;transition:none!important}#app .chatitem,#app .self-chat-entry,#app .tool-link,#app .settings-row{transition:none!important}}
 </style>
 
 
@@ -1241,7 +1245,7 @@ button,.tool-link,.chatitem,.bottom-item,input,textarea{transition:background-co
 </style>
 </head>
 <body>
-<div id="auth" class="auth-shell"><div class="auth-card">
+<div id="auth" class="auth-shell"><iframe id="xdrop3d-bg" src="https://my.spline.design/xdropcinematic3dexperience-938mdkg7lxj5jqX169WoTnEN/" title="X-DROP animated 3D scene" loading="eager" allow="autoplay; fullscreen" aria-hidden="true" tabindex="-1"></iframe><div class="auth-card">
  <div class="brand"><div class="logo">X</div><div><div class="brandname">X-DROP</div><div class="tag">CONNECT WITHOUT LIMITS</div></div></div>
  <h1 id="authTitle">Your people. One place.</h1><p id="authSubtitle" class="muted">A fresh space for conversations.</p>
  <div id="tabs" class="tabs"><button id="loginTab" class="tab active">Log in</button><button id="signupTab" class="tab">Create account</button></div>
