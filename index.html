@@ -2500,7 +2500,7 @@ document.querySelectorAll("#chatOptionRows [data-chat-option]").forEach(btn=>btn
 }));
 // X-DROP navigation: AI tab is an honest setup screen until its secure backend is connected.
 function setMainNav(activeId){const items=[...document.querySelectorAll(".bottom-item")];items.forEach((b,i)=>{b.classList.toggle("active",b.id===activeId);if(b.id===activeId){b.setAttribute("aria-current","page");document.querySelector(".bottom-nav")?.style.setProperty("--nav-index",String(i))}else b.removeAttribute("aria-current")})}
-function openAiPanel(){if(channel){db.removeChannel(channel);channel=null}selfChatMode=false;active=null;$ ("chatPanel").classList.add("hidden");$("welcome").classList.add("hidden");$("aiPanel").classList.remove("hidden");$("app").classList.remove("chat-open");$("app").classList.add("ai-open");setMainNav("mobileAiNav")}
+function openAiPanel(){if(channel){db.removeChannel(channel);channel=null}selfChatMode=false;active=null;$("chatPanel").classList.add("hidden");$("updatesPanel").classList.add("hidden");$("groupsPanel").classList.add("hidden");$("welcome").classList.add("hidden");$("aiPanel").classList.remove("hidden");$("app").classList.remove("chat-open","updates-open","groups-open");$("app").classList.add("ai-open");setMainNav("mobileAiNav")}
 function openChatsHome(){$("app").classList.remove("ai-open","chat-open","updates-open","groups-open");$("aiPanel").classList.add("hidden");$("chatPanel").classList.add("hidden");$("updatesPanel").classList.add("hidden");$("groupsPanel").classList.add("hidden");$("welcome").classList.remove("hidden");setMainNav("mobileChatsNav")}
 $("xdropAiBtn").onclick=openAiPanel;$("mobileAiNav").onclick=openAiPanel;$("aiBack").onclick=openChatsHome;$("mobileChatsNav").onclick=openChatsHome;
 function openSocialPanel(which){
@@ -2844,4 +2844,21 @@ async function authReady(){
 
 
 </script>
+
+<style id="xdrop-groups-clay-glass">
+/* Group workspace: soft clay-glass surfaces with depth and tactile highlights */
+#app #groupsPanel{background:radial-gradient(ellipse at 12% 0%,rgba(198,169,115,.16),transparent 42%),radial-gradient(ellipse at 90% 18%,rgba(113,91,143,.13),transparent 38%),linear-gradient(145deg,#17191c 0%,#0c0e11 58%,#171512 100%)!important;color:#f1eee8!important}
+#app #groupsPanel .social-header{background:linear-gradient(145deg,rgba(58,58,56,.76),rgba(25,27,29,.78))!important;border-bottom:1px solid rgba(225,211,183,.16)!important;box-shadow:0 12px 32px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#app #groupsPanel .social-header .eyebrow{color:#d7bd8d!important}
+#app #groupsPanel .social-header p{color:#c1b9aa!important}
+#app #groupsPanel .social-header-mark,#app #groupsPanel .group-hero-icon{background:linear-gradient(145deg,rgba(211,190,153,.28),rgba(74,68,60,.38))!important;color:#ead8b5!important;border:1px solid rgba(231,214,181,.25)!important;box-shadow:inset 2px 2px 5px rgba(255,255,255,.12),inset -3px -3px 8px rgba(0,0,0,.28),0 8px 22px rgba(0,0,0,.22)}
+#app #groupsPanel .group-hero,#app #groupsPanel .group-card,#app #groupsPanel .social-empty{background:linear-gradient(145deg,rgba(67,68,67,.72),rgba(27,29,31,.82))!important;border:1px solid rgba(222,211,190,.17)!important;border-radius:22px!important;box-shadow:8px 10px 24px rgba(0,0,0,.26),inset 1px 1px 2px rgba(255,255,255,.12),inset -2px -2px 5px rgba(0,0,0,.24)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#app #groupsPanel .group-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+#app #groupsPanel .group-card:active{transform:scale(.985)}
+#app #groupsPanel .social-section-title{color:#dfd4c1!important}
+#app #groupsPanel .primary,#app .profile-info-card .profile-action{background:linear-gradient(145deg,#d9c39a,#9e8050)!important;color:#211b12!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:14px!important;box-shadow:inset 1px 1px 2px rgba(255,255,255,.55),0 7px 18px rgba(0,0,0,.22)!important}
+#app .profile-info-card{background:linear-gradient(145deg,rgba(67,68,67,.82),rgba(27,29,31,.9))!important;border:1px solid rgba(222,211,190,.18)!important;border-radius:20px!important;color:#f0ece4!important;box-shadow:7px 9px 22px rgba(0,0,0,.25),inset 1px 1px 2px rgba(255,255,255,.11)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#app .profile-info-card .profile-section-title{color:#d8bd8c!important}
+@media(prefers-reduced-motion:reduce){#app #groupsPanel .group-card{transition:none}}
+</style>
 </body></html>
