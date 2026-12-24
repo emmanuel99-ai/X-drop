@@ -1,0 +1,15 @@
+{
+  "appId": "com.nexora.xdrop",
+  "appName": "X-DROP",
+  "webDir": "www",
+  "server": {
+    "url": "https://x-drop.pages.dev",
+    "cleartext": false,
+    "allowNavigation": [
+      "x-drop.pages.dev"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
