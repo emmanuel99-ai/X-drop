@@ -3594,4 +3594,43 @@ html,body{background:#1c1d1f!important;color:#f1f0ec!important}body{background:r
 #adminPageUsers .admin-toolbar{display:grid;grid-template-columns:1fr auto;gap:8px}
 #adminPageUsers .admin-toolbar input{grid-column:1/-1;width:100%;min-width:0}
 }
-</style></body></html>
+</style><script id="xdrop-settings-feature-upgrade">
+(()=>{
+ const baseOpenSetting=openSetting;
+ openSetting=async function(item){
+  if(["Linked devices","Lists","Connected accounts"].includes(item)){
+   let html="";
+   if(item==="Linked devices"){
+    const ua=navigator.userAgent||"Browser";
+    const device=/Android/i.test(ua)?"Android device":/iPhone|iPad/i.test(ua)?"Apple mobile device":/Windows/i.test(ua)?"Windows device":/Mac/i.test(ua)?"Mac device":/Linux/i.test(ua)?"Linux device":"Current browser";
+    html='<section class="profile-info-card"><div class="profile-section-title">THIS DEVICE</div><strong>'+escapeAdmin(device)+'</strong><p class="muted tiny">'+escapeAdmin(ua.slice(0,180))+'</p><p class="muted tiny">Signed in as '+escapeAdmin(user?.email||"")+'</p><p class="muted tiny">Last sign-in: '+(user?.last_sign_in_at?new Date(user.last_sign_in_at).toLocaleString():"Not provided by the session")+'</p><span class="admin-status verified">● Current active session</span></section><section class="profile-info-card"><div class="profile-section-title">OTHER DEVICES</div><p>Remote device listing and per-device sign-out need a secure session registry. X-DROP does not yet store that registry, so this page shows only the current session.</p><button class="profile-action" id="linkedDeviceSignOut" type="button">Sign out of this device</button></section>';
+   }else if(item==="Lists"){
+    const people=(chats||[]).filter(c=>!c.is_group&&!c.is_self),groups=(chats||[]).filter(c=>c.is_group);
+    const renderRows=arr=>arr.length?arr.map(c=>'<article class="admin-request"><div><strong>'+escapeAdmin(c.name||"X-DROP conversation")+'</strong><small>'+(c.is_group?"Group":"Conversation")+' · '+escapeAdmin(c.last||"No recent message")+'</small></div><button class="admin-outline-btn" type="button" data-open-list-chat="'+escapeAdmin(c.id)+'">Open</button></article>').join(""):'<p class="muted tiny">Nothing here yet.</p>';
+    html='<section class="profile-info-card"><div class="profile-section-title">PEOPLE & CONVERSATIONS · '+people.length+'</div><div class="admin-request-list">'+renderRows(people)+'</div></section><section class="profile-info-card"><div class="profile-section-title">GROUPS · '+groups.length+'</div><div class="admin-request-list">'+renderRows(groups)+'</div></section><button class="profile-action" id="refreshSettingsLists" type="button">Refresh conversations</button><p class="muted tiny">Only conversations already available to your signed-in account are shown here.</p>';
+   }else{
+    html='<section class="profile-info-card"><div class="profile-section-title">X-DROP BUSINESS PROFILE</div><p>Manage your business identity and customer tools inside X-DROP.</p><button class="profile-action" id="openBusinessFromSettings" type="button">Open business profile</button></section><section class="profile-info-card"><div class="profile-section-title">EXTERNAL ACCOUNTS</div><p>No third-party OAuth providers are connected yet. Google, Meta and other external accounts will appear here only after secure provider integrations are configured.</p></section>';
+   }
+   settingSection(item,html);
+   document.querySelectorAll("#settingsDetailBody [data-open-list-chat]").forEach(btn=>btn.onclick=()=>{$("settingsDetailDialog").close();$("settingsDialog").close();openChat(btn.dataset.openListChat)});
+   const out=$("linkedDeviceSignOut");if(out)out.onclick=async()=>{if(confirm("Sign out of this device now?")){const {error}=await db.auth.signOut();if(error)alert(error.message);else location.reload()}};
+   const biz=$("openBusinessFromSettings");if(biz)biz.onclick=()=>{$("settingsDetailDialog").close();$("settingsDialog").close();openBusinessProfile()};
+   const refresh=$("refreshSettingsLists");if(refresh)refresh.onclick=async()=>{refresh.disabled=true;try{await loadChats();await openSetting("Lists")}catch(e){alert("Could not refresh conversations: "+e.message)}finally{refresh.disabled=false}};
+   return;
+  }
+  await baseOpenSetting(item);
+  if(item==="Account"){
+   const host=$("settingsDetailBody");
+   if(host&&!$("settingsChangePassword")){
+    const card=document.createElement("section");card.className="profile-info-card";
+    card.innerHTML='<div class="profile-section-title">CHANGE PASSWORD</div><p class="muted tiny">Choose a new password for this account. Use a unique password and never share it.</p><label>New password<input id="settingsPasswordNew" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label><label>Confirm new password<input id="settingsPasswordConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Enter it again"></label><button class="profile-action" id="settingsChangePassword" type="button">Update password</button><p class="notice" id="settingsPasswordNotice" role="status"></p>';
+    host.append(card);
+    $("settingsChangePassword").onclick=async()=>{const a=$("settingsPasswordNew").value,b=$("settingsPasswordConfirm").value,n=$("settingsPasswordNotice");if(a.length<8){n.textContent="Use at least 8 characters.";return}if(a!==b){n.textContent="The passwords do not match.";return}const btn=$("settingsChangePassword");btn.disabled=true;n.textContent="Updating password…";try{const {error}=await db.auth.updateUser({password:a});if(error)throw error;n.textContent="Password updated successfully."; $("settingsPasswordNew").value="";$("settingsPasswordConfirm").value=""}catch(e){n.textContent="Could not update password: "+e.message}finally{btn.disabled=false}};
+   }
+  }
+  if(item==="Privacy"){
+   const host=$("settingsDetailBody");if(host&&!$("privacyEnforcementNote")){const p=document.createElement("p");p.id="privacyEnforcementNote";p.className="muted tiny";p.textContent="Online-status and read-receipt switches currently save preferences on this device. Server-side enforcement is not enabled yet. Blocking controls show your saved block list; message-level blocking enforcement still requires a backend update.";host.append(p)}
+  }
+ };
+})();
+</script></body></html>
