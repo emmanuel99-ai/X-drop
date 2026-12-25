@@ -3104,4 +3104,87 @@ body,#app{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro 
 }
 </style>
 
+
+<style id="xdrop-nav-dock-fix">
+/* Final mobile navigation layout: centered floating iOS dock. */
+@media(max-width:700px){
+ .app > .bottom-nav{
+  position:fixed!important;
+  left:50%!important;right:auto!important;
+  bottom:calc(12px + env(safe-area-inset-bottom))!important;
+  transform:translateX(-50%)!important;
+  width:min( calc(100vw - 28px), 520px )!important;
+  max-width:520px!important;
+  height:72px!important;min-height:72px!important;
+  box-sizing:border-box!important;
+  display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:space-evenly!important;
+  gap:4px!important;
+  padding:7px 8px!important;
+  border:1px solid rgba(174,205,244,.2)!important;
+  border-radius:24px!important;
+  border-bottom:1px solid rgba(174,205,244,.2)!important;
+  background:rgba(16,27,45,.9)!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.1)!important;
+  backdrop-filter:blur(28px) saturate(175%)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(175%)!important;
+  z-index:1200!important;
+  overflow:visible!important;
+ }
+ .app > .bottom-nav::before{
+  content:none!important;animation:none!important;
+ }
+ .app > .bottom-nav::after{
+  content:none!important;
+ }
+ .app > .bottom-nav > .bottom-item{
+  flex:1 1 0!important;width:auto!important;min-width:0!important;
+  height:56px!important;min-height:56px!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:3px!important;padding:4px 1px!important;margin:0!important;
+  border:0!important;border-radius:17px!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#9eacc1!important;transform:none!important;
+ }
+ .app > .bottom-nav > .bottom-item .nav-glyph{
+  display:grid!important;place-items:center!important;
+  width:29px!important;height:27px!important;min-height:27px!important;
+  color:inherit!important;background:transparent!important;
+ }
+ .app > .bottom-nav > .bottom-item .nav-glyph svg{
+  display:block!important;width:23px!important;height:23px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+ }
+ .app > .bottom-nav > .bottom-item small{
+  display:block!important;font-size:10px!important;line-height:13px!important;
+  font-weight:600!important;white-space:nowrap!important;color:inherit!important;
+ }
+ .app > .bottom-nav > .bottom-item.active{
+  color:#72c5ff!important;background:rgba(22,140,255,.16)!important;
+  box-shadow:inset 0 0 0 1px rgba(87,177,255,.18)!important;
+ }
+ .app > .bottom-nav > .bottom-item.active .nav-glyph{
+  transform:translateY(-1px)!important;filter:drop-shadow(0 0 7px rgba(22,140,255,.38));
+ }
+ .app > .bottom-nav > .bottom-item:focus-visible{
+  outline:2px solid #72c5ff!important;outline-offset:2px!important;
+ }
+ .app:not(.chat-open):not(.ai-open):not(.updates-open):not(.groups-open) .sidebar{
+  padding-bottom:104px!important;
+ }
+ .app.updates-open .main,.app.groups-open .main{
+  padding-bottom:100px!important;
+ }
+ .app.chat-open .bottom-nav,.app.ai-open .bottom-nav{display:none!important}
+}
+@media(min-width:701px){
+ .app > .bottom-nav{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .app > .bottom-nav,.app > .bottom-nav *{animation:none!important;transition:none!important}
+}
+</style>
+
 </body></html>
