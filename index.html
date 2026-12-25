@@ -1862,8 +1862,8 @@ body{padding:0!important}
    </section>
    <section id="adminPageUsers" class="admin-page hidden">
     <div class="admin-section-intro"><div><span class="admin-eyebrow">COMMUNITY</span><h3>Account management</h3><p>Find an account and manage its verified status.</p></div><button id="adminRefreshUsers" class="admin-outline-btn" type="button">↻ Refresh</button></div>
-    <div class="admin-toolbar"><input id="adminUserSearch" type="search" placeholder="Search by name or email…" aria-label="Search users"><span id="adminUserCount" class="admin-muted">Loading accounts…</span></div>
-    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ACCOUNT</th><th>JOINED</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="adminUsersBody"><tr><td colspan="4" class="admin-empty">Loading accounts…</td></tr></tbody></table></div>
+    <div class="admin-toolbar"><input id="adminUserSearch" type="search" placeholder="Search all accounts by name or email…" aria-label="Search users"><select id="adminUserFilter" aria-label="Filter accounts"><option value="all">All accounts</option><option value="verified">Verified</option><option value="unverified">Not verified</option></select><span id="adminUserCount" class="admin-muted">Loading accounts…</span></div>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ACCOUNT</th><th>JOINED</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="adminUsersBody"><tr><td colspan="4" class="admin-empty">Loading accounts…</td></tr></tbody></table></div><div id="adminUsersPagination" class="admin-pagination" aria-live="polite"></div>
    </section>
    <section id="adminPageVerification" class="admin-page hidden">
     <div class="admin-section-intro"><div><span class="admin-eyebrow">TRUST & SAFETY</span><h3>Verification queue</h3><p>Review requests and approve accounts that meet your requirements.</p></div><button id="adminRefreshRequests" class="admin-outline-btn" type="button">↻ Refresh</button></div>
@@ -1993,7 +1993,7 @@ $("authForm").onsubmit=async e=>{
  }catch(e){note("authNotice",e.message)}
 };
 
-let xdropIsAdmin=false,adminUsersCache=[],adminRequestsCache=[];
+let xdropIsAdmin=false,adminUsersCache=[],adminRequestsCache=[],adminUsersPage=0;
 function adminNotice(message,good=false){const el=$("adminNotice");if(!el)return;el.textContent=message;el.classList.add("show");el.style.background=good?"#12372f":"#3a2c1a";el.style.color=good?"#83e2c1":"#f2cb88"}
 function adminSetPage(page){
  ["overview","users","verification","announcements","system"].forEach(p=>{$("adminPage"+p[0].toUpperCase()+p.slice(1))?.classList.toggle("hidden",p!==page)});document.querySelectorAll(".admin-nav").forEach(b=>b.classList.toggle("active",b.dataset.adminPage===page));
@@ -2040,9 +2040,13 @@ async function loadAdminUsers(){
  catch(e){body.innerHTML=`<tr><td colspan="4" class="admin-empty">${escapeAdmin(e.message)} · Apply the included SQL setup.</td></tr>`}
 }
 function renderAdminUsers(){
- const q=$("adminUserSearch").value.trim().toLowerCase(),items=adminUsersCache.filter(x=>(x.email||"").toLowerCase().includes(q)||(x.display_name||"").toLowerCase().includes(q));
- $("adminUserCount").textContent=`${items.length} account${items.length===1?"":"s"}`;
- $("adminUsersBody").innerHTML=items.length?items.map(x=>`<tr><td><div class="admin-user-name">${escapeAdmin(x.display_name||"X-DROP user")}</div><div class="admin-user-email">${escapeAdmin(x.email||"")}</div></td><td>${x.created_at?new Date(x.created_at).toLocaleDateString():"—"}</td><td><span class="admin-status ${x.is_verified?"verified":""}">${x.is_verified?"✓ Verified":"Not verified"}</span></td><td><button class="admin-row-action ${x.is_verified?"revoke":""}" data-admin-verify="${x.user_id}" data-next="${x.is_verified?"false":"true"}">${x.is_verified?"Revoke":"Verify account"}</button></td></tr>`).join(""):'<tr><td colspan="4" class="admin-empty">No matching accounts found.</td></tr>';
+ const q=$("adminUserSearch").value.trim().toLowerCase(),filter=$("adminUserFilter")?.value||"all";
+ const items=adminUsersCache.filter(x=>(x.email||"").toLowerCase().includes(q)||(x.display_name||"").toLowerCase().includes(q)).filter(x=>filter==="all"||(filter==="verified"?!!x.is_verified:!x.is_verified));
+ const pageSize=25,pages=Math.max(1,Math.ceil(items.length/pageSize));adminUsersPage=Math.min(adminUsersPage,pages-1);
+ const visible=items.slice(adminUsersPage*pageSize,(adminUsersPage+1)*pageSize);
+ $("adminUserCount").textContent=`${items.length} of ${adminUsersCache.length} accounts`;
+ $("adminUsersBody").innerHTML=visible.length?visible.map(x=>`<tr><td><div class="admin-user-name">${escapeAdmin(x.display_name||"X-DROP user")}</div><div class="admin-user-email">${escapeAdmin(x.email||"")}</div><div class="admin-user-id">ID · ${escapeAdmin(x.user_id)}</div></td><td>${x.created_at?new Date(x.created_at).toLocaleDateString():"—"}</td><td><span class="admin-status ${x.is_verified?"verified":""}">${x.is_verified?"✓ Verified":"Not verified"}</span></td><td><button class="admin-row-action ${x.is_verified?"revoke":""}" data-admin-verify="${x.user_id}" data-next="${x.is_verified?"false":"true"}">${x.is_verified?"Remove badge":"Give verification"}</button></td></tr>`).join(""):'<tr><td colspan="4" class="admin-empty">No matching accounts found.</td></tr>';
+ const pager=$("adminUsersPagination");if(pager)pager.innerHTML=`<button type="button" class="admin-outline-btn" data-users-page="-1" ${adminUsersPage===0?"disabled":""}>Previous</button><span>Page ${adminUsersPage+1} of ${pages}</span><button type="button" class="admin-outline-btn" data-users-page="1" ${adminUsersPage>=pages-1?"disabled":""}>Next</button>`;
 }
 async function setAdminVerified(id,value){
  if(!confirm(value?"Approve verification for this account?":"Remove this account’s verified status?"))return;
@@ -2070,7 +2074,7 @@ $("closeXdropAdmin").addEventListener("click",()=>$("xdropAdminDialog").close())
 document.querySelectorAll(".admin-nav").forEach(b=>b.addEventListener("click",()=>adminSetPage(b.dataset.adminPage)));
 document.querySelectorAll("[data-admin-jump]").forEach(b=>b.addEventListener("click",()=>adminSetPage(b.dataset.adminJump)));
 $("adminRunHealth").addEventListener("click",runAdminHealthChecks);$("adminRefreshUsers").addEventListener("click",loadAdminUsers);$("adminRefreshRequests").addEventListener("click",loadAdminRequests);
-$("adminUserSearch").addEventListener("input",renderAdminUsers);
+$("adminUserSearch").addEventListener("input",()=>{adminUsersPage=0;renderAdminUsers()});$("adminUserFilter")?.addEventListener("change",()=>{adminUsersPage=0;renderAdminUsers()});$("adminUsersPagination")?.addEventListener("click",e=>{const b=e.target.closest("[data-users-page]");if(!b||b.disabled)return;adminUsersPage=Math.max(0,adminUsersPage+Number(b.dataset.usersPage));renderAdminUsers()});
 $("adminUsersBody").addEventListener("click",e=>{const b=e.target.closest("[data-admin-verify]");if(b)setAdminVerified(b.dataset.adminVerify,b.dataset.next==="true")});
 $("adminVerificationList").addEventListener("click",e=>{const b=e.target.closest("[data-review-id]");if(b)reviewAdminRequest(b.dataset.reviewId,b.dataset.review)});
 $("adminAnnouncementForm").addEventListener("submit",async e=>{e.preventDefault();const title=$("adminAnnouncementTitle").value.trim(),body=$("adminAnnouncementBody").value.trim();if(!title||!body)return;
@@ -3572,4 +3576,22 @@ html,body{background:#1c1d1f!important;color:#f1f0ec!important}body{background:r
 }
 @media(prefers-reduced-motion:reduce){#xdropAdminDialog .admin-page,#xdropAdminDialog .admin-orb{animation:none!important}}
 </style>
-</body></html>
+<style id="xdrop-admin-accounts-responsive">
+.admin-pagination{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px;color:#aaa;font-size:12px}
+.admin-pagination button:disabled{opacity:.4;pointer-events:none}
+.admin-user-id{font-size:10px;color:#aaa;margin-top:4px;overflow-wrap:anywhere}
+#adminUserFilter{min-height:42px;border-radius:12px;padding:8px 12px;background:#242629;color:#eee;border:1px solid rgba(230,228,220,.18)}
+@media(max-width:680px){
+#adminPageUsers .admin-table-wrap{overflow:visible;border:0;background:transparent}
+#adminPageUsers .admin-table,#adminPageUsers .admin-table tbody{display:block;width:100%}
+#adminPageUsers .admin-table thead{display:none}
+#adminPageUsers .admin-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin:0 0 12px;padding:14px;border-radius:16px;background:linear-gradient(145deg,rgba(70,71,72,.78),rgba(39,40,42,.94));border:1px solid rgba(230,228,220,.17)}
+#adminPageUsers .admin-table tbody td{display:block;padding:0;border:0;min-width:0}
+#adminPageUsers .admin-table tbody td:first-child{grid-column:1/-1}
+#adminPageUsers .admin-table tbody td:nth-child(2),#adminPageUsers .admin-table tbody td:nth-child(3){font-size:11px;color:#aaa;align-self:center}
+#adminPageUsers .admin-table tbody td:last-child{grid-column:1/-1}
+#adminPageUsers .admin-table tbody td:last-child button{width:100%;min-height:42px}
+#adminPageUsers .admin-toolbar{display:grid;grid-template-columns:1fr auto;gap:8px}
+#adminPageUsers .admin-toolbar input{grid-column:1/-1;width:100%;min-width:0}
+}
+</style></body></html>
