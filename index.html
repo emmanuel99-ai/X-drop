@@ -2321,7 +2321,7 @@ async function openChat(id){
    .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"chat_id=eq."+id},p=>{addMessage(p.new)})
    .on("postgres_changes",{event:"UPDATE",schema:"public",table:"messages",filter:"chat_id=eq."+id},async p=>{const old=document.querySelector('[data-mid="'+p.new.id+'"]');if(old)old.remove();await addMessage(p.new)})
    .on("postgres_changes",{event:"DELETE",schema:"public",table:"messages",filter:"chat_id=eq."+id},p=>{const old=document.querySelector('[data-mid="'+p.old.id+'"]');if(old)old.remove()})
-   .subscribe(status=>{if(status==="SUBSCRIBED")chatStatus("Connected","good");else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")chatStatus("Live updates unavailable. Check Supabase Realtime settings.","error")});
+   .on("postgres_changes",{event:"*",schema:"public",table:"message_receipts"},p=>{const mid=p.new?.message_id||p.old?.message_id,el=mid?Array.from(document.querySelectorAll("[data-mid]")).find(n=>n.dataset.mid===mid):null;if(el&&el.__xdropMessage?.sender_id===user.id)xdropRefreshMessageReceipt(mid,el)}).subscribe(status=>{if(status==="SUBSCRIBED")chatStatus("Connected","good");else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")chatStatus("Live updates unavailable. Check Supabase Realtime settings.","error")});
  }catch(err){chatStatus("Could not load messages: "+err.message,"error")}
 }
 function updateSelfChatLabel(){
@@ -2478,6 +2478,18 @@ async function xdropSelectedAction(action){
 $("xdropMessageToolbar")?.addEventListener("click",e=>{
  const button=e.target.closest("[data-xdrop-action]");if(button)xdropSelectedAction(button.dataset.xdropAction);
 });
+async function xdropRefreshMessageReceipt(messageId,element){
+ if(!db||!user||!element)return;
+ try{
+  const result=await db.from("message_receipts").select("user_id,delivered_at,read_at").eq("message_id",messageId);
+  if(result.error)throw result.error;
+  let badge=element.querySelector(".xdrop-receipt");
+  if(!badge){badge=document.createElement("small");badge.className="xdrop-receipt";badge.style.cssText="display:block;text-align:right;font-size:10px;color:#9da9b5;margin-top:3px";element.append(badge)}
+  const rows=result.data||[],read=rows.filter(x=>x.read_at).length,delivered=rows.filter(x=>x.delivered_at).length;
+  badge.textContent=read?"✓✓ Seen"+(read>1?" by "+read:""):delivered?"✓✓ Delivered":"✓ Sent";
+  badge.style.color=read?"#63c8c2":"#9da9b5";
+ }catch(e){console.warn("Message receipt unavailable:",e.message)}
+}
 async function addMessage(m){if(m.expires_at&&new Date(m.expires_at).getTime()<=Date.now())return;if(document.querySelector('[data-mid="'+m.id+'"]'))return;const el=document.createElement("div");el.className="message"+(m.sender_id===user.id?" mine":"");el.dataset.mid=m.id;const body=document.createElement("div");if(m.encrypted_payload){try{body.textContent=await e2eeDecryptMessage(m.encrypted_payload,m.chat_id)}catch(err){body.textContent="🔒 Unable to decrypt this message on this device.";el.classList.add("undecryptable")}}else if(m.media_url&&m.message_type&&m.message_type!=="text"){try{const signed=await db.storage.from("xdrop-chat-media").createSignedUrl(m.media_url,3600);if(signed.error)throw signed.error;const url=signed.data.signedUrl;if(m.message_type==="image"){const img=document.createElement("img");img.src=url;img.alt=m.media_name||"Shared image";img.loading="lazy";img.style.cssText="max-width:min(100%,320px);max-height:320px;border-radius:12px;display:block";body.append(img)}else if(m.message_type==="video"||m.message_type==="audio"){const media=document.createElement(m.message_type);media.src=url;media.controls=true;media.playsInline=true;media.style.cssText="max-width:100%;width:280px";body.append(media)}else{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="📄 "+(m.media_name||"Download file");a.style.color="white";body.append(a)}}catch(err){body.textContent="Attachment unavailable: "+err.message}}else{body.textContent=m.body||"";el.classList.add("legacy-plaintext")}if(m.reply_to){const replyTag=document.createElement("small");replyTag.textContent="↪ Reply";replyTag.style.cssText="display:block;color:#d5b9ff;font-size:10px;margin-bottom:4px";el.append(replyTag)}const actions=document.createElement("div");actions.style.cssText="display:flex;justify-content:flex-end;gap:8px;margin-top:6px";el.__xdropMessage=m;const select=document.createElement("button");select.type="button";select.className="xdrop-message-select";select.textContent="Select";select.title="Select message";select.onclick=()=>xdropToggleMessageSelection(m,el);actions.append(select);const react=document.createElement("button");react.type="button";react.textContent="☺";react.title="React to message";react.setAttribute("aria-label","Choose a message reaction");react.style.cssText="border:0;background:transparent;color:#d8c5ef;padding:2px 6px;font-size:18px";const reactionPicker=document.createElement("div");reactionPicker.className="xdrop-reaction-picker";reactionPicker.hidden=true;["👍","❤️","😂","😮","😢","🙏"].forEach(emoji=>{const option=document.createElement("button");option.type="button";option.textContent=emoji;option.setAttribute("aria-label","React "+emoji);option.onclick=async()=>{try{const found=await db.from("message_reactions").select("id").eq("message_id",m.id).eq("user_id",user.id).eq("emoji",emoji).maybeSingle();if(found.error)throw found.error;if(found.data){const del=await db.from("message_reactions").delete().eq("id",found.data.id);if(del.error)throw del.error}else{const ins=await db.from("message_reactions").insert({message_id:m.id,user_id:user.id,emoji});if(ins.error)throw ins.error}reactionPicker.hidden=true;react.textContent=found.data?"☺":emoji;chatStatus(found.data?"Reaction removed.":"Reaction added.","good")}catch(e){chatStatus("Reaction unavailable: "+e.message,"error")}};reactionPicker.append(option)});react.onclick=()=>{reactionPicker.hidden=!reactionPicker.hidden};actions.append(reactionPicker);const reply=document.createElement("button");reply.type="button";reply.textContent="↩";reply.title="Reply to this message";reply.style.cssText="border:0;background:transparent;color:#d7c7ef;padding:2px 6px";reply.onclick=()=>{replyingTo=m.id;$("messageInput").placeholder="Replying to message…";$("messageInput").focus();chatStatus("Replying to a message. Clear the text to cancel.")};actions.append(react,reply);
 if(m.sender_id===user.id&&!selfChatMode&&!active?.is_group){
  const edit=document.createElement("button");edit.type="button";edit.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg>';edit.title="Edit message";edit.style.cssText="border:0;background:transparent;color:#d7c7ef;padding:2px 6px";
@@ -2486,7 +2498,11 @@ if(m.sender_id===user.id&&!selfChatMode&&!active?.is_group){
  del.onclick=()=>xdropDeleteOwnMessage(m,el);
  actions.append(edit,del);
 }
-const time=document.createElement("span");time.className="time";time.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});el.append(body,actions,time);$("messages").append(el);$("messages").scrollTop=$("messages").scrollHeight}
+const time=document.createElement("span");time.className="time";time.textContent=new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});el.append(body,actions,time);$("messages").append(el);
+if(!selfChatMode&&m.sender_id!==user.id){
+ db.from("message_receipts").upsert({message_id:m.id,user_id:user.id,delivered_at:new Date().toISOString(),read_at:new Date().toISOString()},{onConflict:"message_id,user_id"}).then(r=>{if(r.error)console.warn("Could not mark message read:",r.error.message)});
+}else if(!selfChatMode&&m.sender_id===user.id){xdropRefreshMessageReceipt(m.id,el)}
+$("messages").scrollTop=$("messages").scrollHeight}
 $("composer").onsubmit=async e=>{
  e.preventDefault();
  const input=$("messageInput"),send=$("composer").querySelector(".send"),body=input.value.trim();
