@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071522">
+<meta name="theme-color" content="#171613">
 <meta name="description" content="X-DROP — private, smart and connected messaging with personal and business tools."><title>X-DROP — Private. Smart. Connected.</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
@@ -3333,4 +3333,62 @@ body,#app,.app{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Se
 #app :is(.active,.selected,[aria-current="page"]):not(.bottom-item){border-color:rgba(220,197,159,.3)!important}
 @media(prefers-reduced-motion:reduce){#app *{transition:none!important;animation:none!important}}
 </style>
-</body></html>
+
+<style id="xdrop-clay-glass-dialog-fix">
+/* Fix: settings and page dialogs are mounted outside #app, so scope their Clay Glass skin globally. */
+:root{color-scheme:dark}
+body:has(#settingsDialog),body:has(#settingsDetailDialog){background:#171613!important;color:#eee9df!important}
+#settingsDialog.xdrop-page-dialog,#settingsDetailDialog.xdrop-page-dialog,
+#settingsDialog,#settingsDetailDialog,.xdrop-page-dialog,.xdrop-admin-dialog{
+ background:linear-gradient(145deg,rgba(53,49,42,.97),rgba(29,28,25,.98))!important;
+ color:#eee9df!important;border:1px solid rgba(224,211,188,.2)!important;
+ border-radius:25px!important;box-shadow:0 24px 70px rgba(0,0,0,.56),inset 0 1px rgba(255,248,230,.1)!important;
+ backdrop-filter:blur(28px) saturate(130%)!important;-webkit-backdrop-filter:blur(28px) saturate(130%)!important;
+}
+#settingsDialog .page-topbar,#settingsDetailDialog .page-topbar,
+#settingsDialog .settings-list,#settingsDetailDialog .settings-list{
+ background:rgba(43,40,35,.84)!important;color:#eee9df!important;
+ border-color:rgba(224,211,188,.17)!important;
+}
+#settingsDialog #settingsAccountCard,#settingsDetailDialog #settingsAccountCard,
+#settingsDialog .settings-row,#settingsDetailDialog .settings-row{
+ background:linear-gradient(145deg,rgba(75,68,57,.74),rgba(39,37,32,.92))!important;
+ color:#eee9df!important;border:1px solid rgba(224,211,188,.15)!important;
+ border-radius:16px!important;box-shadow:inset 1px 1px 2px rgba(255,248,230,.08)!important;
+}
+#settingsDialog .settings-row strong,#settingsDetailDialog .settings-row strong,
+#settingsDialog .page-topbar span,#settingsDetailDialog .page-topbar span,
+#settingsDialog #settingsAccountCard strong,#settingsDetailDialog #settingsAccountCard strong{
+ color:#f1eadc!important;
+}
+#settingsDialog .settings-row small,#settingsDetailDialog .settings-row small,
+#settingsDialog #settingsAccountCard small,#settingsDetailDialog #settingsAccountCard small{
+ color:#b9b0a2!important;
+}
+#settingsDialog .settings-row>span,#settingsDetailDialog .settings-row>span{
+ background:rgba(196,169,127,.2)!important;color:#e4cfaa!important;border:1px solid rgba(224,211,188,.15)!important;
+}
+#settingsDialog .page-topbar .icon,#settingsDetailDialog .page-topbar .icon{
+ background:rgba(78,70,58,.72)!important;color:#eee4d2!important;border-color:rgba(224,211,188,.2)!important;
+}
+#settingsDialog .settings-row:active,#settingsDetailDialog .settings-row:active{
+ background:rgba(112,96,72,.48)!important;
+}
+.xdrop-page-dialog :is(h1,h2,h3,strong,label){color:#f1eadc!important}
+.xdrop-page-dialog :is(p,small,.muted,.tiny){color:#b9b0a2!important}
+.xdrop-page-dialog :is(input,textarea,select){
+ background:rgba(25,24,21,.82)!important;color:#f1eadc!important;
+ border:1px solid rgba(224,211,188,.22)!important;
+}
+.xdrop-page-dialog :is(.primary,.profile-action,.admin-publish-btn,.status-publish-btn){
+ background:linear-gradient(145deg,#b8a17c,#78664d)!important;color:#171512!important;
+ border:1px solid rgba(232,218,192,.24)!important;
+}
+@media(max-width:700px){
+ #settingsDialog.xdrop-page-dialog,#settingsDetailDialog.xdrop-page-dialog{
+  background:linear-gradient(145deg,#353129,#1d1c19)!important;
+  border-radius:0!important;border:0!important;
+ }
+}
+</style>
+\n</body></html>
