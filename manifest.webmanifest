@@ -1,0 +1,16 @@
+{
+  "name": "X-DROP",
+  "short_name": "X-DROP",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07132d",
+  "theme_color": "#07132d",
+  "icons": [
+    {
+      "src": "/assets/xdrop-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
