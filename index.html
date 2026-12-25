@@ -3666,4 +3666,30 @@ html,body{min-height:100%;width:100%;overflow-x:hidden}
  #auth.auth-shell{place-items:start center;align-content:start;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(42px,calc(env(safe-area-inset-bottom) + 24px))}
  #auth .auth-card{margin:0 auto}
 }
-</style></body></html>
+</style>
+<style id="xdrop-viewport-layout-final">
+/* One consistent viewport model for normal Android portrait, mobile browsers,
+   tablets and desktop. The app fills the WebView's usable area without hiding
+   Android's system status/navigation bars. */
+:root{height:100%;min-height:100%;width:100%;--xd-safe-top:env(safe-area-inset-top,0px);--xd-safe-bottom:env(safe-area-inset-bottom,0px)}
+html{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden!important}
+body{position:relative;width:100%;height:100%;min-height:100%;margin:0;padding:0!important;overflow:hidden!important;overscroll-behavior:none}
+#auth.auth-shell{box-sizing:border-box;width:100%;height:100%;min-height:100%;max-height:none;margin:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;padding:calc(18px + var(--xd-safe-top)) max(16px,env(safe-area-inset-right,0px)) calc(22px + var(--xd-safe-bottom)) max(16px,env(safe-area-inset-left,0px));display:grid;place-items:center;align-content:center}
+#auth .auth-card{box-sizing:border-box;width:min(100%,420px);max-width:420px;margin:auto}
+#app,.app{box-sizing:border-box;position:relative;width:100%!important;height:100%!important;min-height:100%!important;max-height:100%!important;margin:0!important;border-radius:0!important;overflow:hidden!important}
+#app .main,#app .sidebar,#app .ai-panel,#app .updates-panel,#app .groups-panel{min-height:0;min-width:0}
+#app .bottom-nav{bottom:0!important;padding-bottom:calc(8px + var(--xd-safe-bottom))!important}
+@media(max-width:700px){
+ #app,.app{height:100%!important;min-height:100%!important;max-height:100%!important}
+ #auth.auth-shell{padding-top:calc(14px + var(--xd-safe-top));padding-bottom:calc(24px + var(--xd-safe-bottom));place-items:center}
+ #auth .auth-card{width:100%;max-width:420px}
+ #app .sidebar{height:100%!important;min-height:0;padding-bottom:calc(82px + var(--xd-safe-bottom))}
+ #app .main{height:100%!important;min-height:0;max-height:100%;overflow:hidden}
+ #app .bottom-nav{position:absolute!important;left:10px!important;right:10px!important;bottom:calc(8px + var(--xd-safe-bottom))!important;width:auto!important}
+}
+@media(max-height:620px){
+ #auth.auth-shell{place-items:start center;align-content:start;overflow-y:auto}
+ #auth .auth-card{margin:0 auto}
+}
+</style>
+</body></html>
