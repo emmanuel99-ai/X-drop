@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#071522">
 <meta name="description" content="X-DROP — private, smart and connected messaging with personal and business tools."><title>X-DROP — Private. Smart. Connected.</title>
 <style>
@@ -1639,6 +1639,16 @@ body{
 .welcomelogo{border-radius:25px!important}
 .ai-mark{background-image:url('/assets/xdrop-icon.svg')!important;background-size:cover!important;background-position:center!important;color:transparent!important;overflow:hidden;border:1px solid #168cff88;box-shadow:0 0 20px #006cff55!important}
 .ai-mark>*{opacity:0}
+</style><style id="xdrop-fullscreen-layout">
+html,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden!important;overscroll-behavior:none}
+body{padding:0!important}
+#app,.app{width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;margin:0!important;border-radius:0!important;overflow:hidden!important}
+#app .main,#app .sidebar,#app .ai-panel,#app .updates-panel,#app .groups-panel{min-height:0}
+#app .bottom-nav{bottom:calc(8px + env(safe-area-inset-bottom))!important}
+#xdropAdminDialog{width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important}
+#xdropAdminDialog .admin-shell{height:100%;min-height:0}
+#settingsDialog,#settingsDetailDialog{max-width:none!important;max-height:100dvh!important}
+@media(max-width:700px){#app .main{height:100%;min-height:0}#app .chatview{min-height:0}}
 </style></head>
 <body>
 <div id="auth" class="auth-shell"><iframe id="xdrop3d-bg" src="https://my.spline.design/xdropcinematic3dexperience-938mdkg7lxj5jqX169WoTnEN/" title="X-DROP animated 3D scene" loading="eager" allow="autoplay; fullscreen" aria-hidden="true" tabindex="-1"></iframe><div class="auth-card">
@@ -1830,6 +1840,7 @@ body{
    <button class="admin-nav active" data-admin-page="overview"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span> Overview</button>
    <button class="admin-nav" data-admin-page="users"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21c.8-4.3 3.4-6.5 8-6.5s7.2 2.2 8 6.5"/></svg></span> Users</button>
    <button class="admin-nav" data-admin-page="verification"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6z"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/></svg></span> Verification</button>
+   <button class="admin-nav" data-admin-page="system"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg></span> System health</button>
    <button class="admin-nav" data-admin-page="announcements"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V7l16-4v18L4 17v-4M4 11h6v6H4z"/></svg></span> Announcements</button>
    <div class="admin-sidebar-foot"><span class="admin-live-dot"></span> Secure admin session</div>
   </aside>
@@ -1862,6 +1873,17 @@ body{
     <div class="admin-section-intro"><div><span class="admin-eyebrow">COMMUNICATIONS</span><h3>Announcements</h3><p>Publish a platform update for signed-in X-DROP users.</p></div></div>
     <form id="adminAnnouncementForm" class="admin-card admin-announcement-form"><label>Announcement title<input id="adminAnnouncementTitle" maxlength="100" required placeholder="e.g. X-DROP update"></label><label>Message<textarea id="adminAnnouncementBody" maxlength="1200" rows="4" required placeholder="Write a clear update for your community…"></textarea></label><button class="admin-publish-btn" type="submit">Publish announcement ↗</button><p id="adminAnnouncementNotice" class="admin-muted"></p></form>
     <div class="admin-card"><div class="admin-card-head"><div><span class="admin-eyebrow">PUBLISHED</span><h3>Recent announcements</h3></div></div><div id="adminAnnouncementList" class="admin-announcement-list"><div class="admin-empty">Loading announcements…</div></div></div>
+   </section>
+   <section id="adminPageSystem" class="admin-page hidden">
+    <div class="admin-section-intro"><div><span class="admin-eyebrow">OPERATIONS</span><h3>System health</h3><p>Check the signed-in session and the platform administration services.</p></div><button id="adminRunHealth" class="admin-outline-btn" type="button">Run checks ↻</button></div>
+    <div class="admin-stat-grid">
+     <article class="admin-stat"><span>Admin authorisation</span><strong id="healthAdmin">Checking…</strong><small>Owner-only dashboard access</small></article>
+     <article class="admin-stat"><span>Account session</span><strong id="healthSession">Checking…</strong><small>Current signed-in session</small></article>
+     <article class="admin-stat"><span>Platform statistics</span><strong id="healthStats">Checking…</strong><small>Admin statistics service</small></article>
+     <article class="admin-stat"><span>Verification queue</span><strong id="healthQueue">Checking…</strong><small>Verification management service</small></article>
+    </div>
+    <article class="admin-card"><div class="admin-card-head"><div><span class="admin-eyebrow">DIAGNOSTICS</span><h3>Latest check results</h3></div></div><div id="adminHealthDetails" class="admin-announcement-list"><div class="admin-empty">Run checks to inspect platform services.</div></div></article>
+    <p class="admin-muted">These checks verify service availability only. They do not scan infrastructure, inspect private user content or change account data.</p>
    </section>
    <footer class="admin-footer">NEXORA · Innovation. Connection. Possibilities. <span>Admin actions are recorded by Supabase policies.</span></footer>
   </main>
@@ -1975,8 +1997,8 @@ let xdropIsAdmin=false,adminUsersCache=[],adminRequestsCache=[];
 function adminNotice(message,good=false){const el=$("adminNotice");if(!el)return;el.textContent=message;el.classList.add("show");el.style.background=good?"#12372f":"#3a2c1a";el.style.color=good?"#83e2c1":"#f2cb88"}
 function adminSetPage(page){
  ["overview","users","verification","announcements"].forEach(p=>{$("adminPage"+p[0].toUpperCase()+p.slice(1)).classList.toggle("hidden",p!==page);document.querySelectorAll(".admin-nav").forEach(b=>b.classList.toggle("active",b.dataset.adminPage===page))});
- const titles={overview:"Overview",users:"Users",verification:"Verification",announcements:"Announcements"};$("adminPageTitle").textContent=titles[page]||"Overview";
- if(page==="users")loadAdminUsers();if(page==="verification")loadAdminRequests();if(page==="announcements")loadAdminAnnouncements();
+ const titles={overview:"Overview",users:"Users",verification:"Verification",announcements:"Announcements",system:"System health"};$("adminPageTitle").textContent=titles[page]||"Overview";
+ if(page==="users")loadAdminUsers();if(page==="verification")loadAdminRequests();if(page==="announcements")loadAdminAnnouncements();if(page==="system")runAdminHealthChecks();
 }
 async function checkXdropAdmin(){
  xdropIsAdmin=false;$("adminConsoleBtn")?.classList.add("hidden");$("mobileAdminNav")?.classList.add("hidden");
@@ -1986,6 +2008,21 @@ async function checkXdropAdmin(){
 async function openXdropAdmin(){
  if(!xdropIsAdmin){adminNotice("This account is not authorised for the admin console.");return}
  $("xdropAdminDialog").showModal();adminSetPage("overview");await loadAdminOverview();
+}
+async function runAdminHealthChecks(){
+ const rows=[];
+ const show=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+ const record=(label,ok,detail)=>rows.push({label,ok,detail});
+ show("healthAdmin","Checking…");show("healthSession","Checking…");show("healthStats","Checking…");show("healthQueue","Checking…");
+ try{const {data,error}=await db.rpc("xdrop_is_admin");if(error)throw error;const ok=data===true;show("healthAdmin",ok?"OK":"DENIED");record("Admin authorisation",ok,ok?"Owner role confirmed":"The admin role check returned false.");}
+ catch(e){show("healthAdmin","ERROR");record("Admin authorisation",false,e.message)}
+ try{const {data:{session},error}=await db.auth.getSession();if(error)throw error;const ok=!!session?.user?.id;show("healthSession",ok?"ACTIVE":"MISSING");record("Account session",ok,ok?"A valid signed-in session is available.":"No active user session was found.");}
+ catch(e){show("healthSession","ERROR");record("Account session",false,e.message)}
+ try{const {data,error}=await db.rpc("xdrop_admin_stats");if(error)throw error;show("healthStats","ONLINE");record("Platform statistics",true,"Stats service responded. Registered accounts: "+(data?.total_users??"not returned")+".");}
+ catch(e){show("healthStats","ERROR");record("Platform statistics",false,e.message)}
+ try{const {data,error}=await db.rpc("xdrop_admin_list_requests");if(error)throw error;show("healthQueue","ONLINE");record("Verification queue",true,"Verification service responded with "+((data||[]).length)+" record(s).");}
+ catch(e){show("healthQueue","ERROR");record("Verification queue",false,e.message)}
+ $("adminHealthDetails").innerHTML=rows.map(r=>'<div class="admin-request"><div><strong>'+escapeAdmin(r.label)+'</strong><small>'+escapeAdmin(r.detail)+'</small></div><span class="admin-status '+(r.ok?"approved":"pending")+'">'+(r.ok?"PASS":"CHECK")+'</span></div>').join("");
 }
 async function loadAdminOverview(){
  try{
@@ -2032,7 +2069,7 @@ $("adminConsoleBtn").addEventListener("click",openXdropAdmin);$("mobileAdminNav"
 $("closeXdropAdmin").addEventListener("click",()=>$("xdropAdminDialog").close());
 document.querySelectorAll(".admin-nav").forEach(b=>b.addEventListener("click",()=>adminSetPage(b.dataset.adminPage)));
 document.querySelectorAll("[data-admin-jump]").forEach(b=>b.addEventListener("click",()=>adminSetPage(b.dataset.adminJump)));
-$("adminRefreshUsers").addEventListener("click",loadAdminUsers);$("adminRefreshRequests").addEventListener("click",loadAdminRequests);
+$("adminRunHealth").addEventListener("click",runAdminHealthChecks);$("adminRefreshUsers").addEventListener("click",loadAdminUsers);$("adminRefreshRequests").addEventListener("click",loadAdminRequests);
 $("adminUserSearch").addEventListener("input",renderAdminUsers);
 $("adminUsersBody").addEventListener("click",e=>{const b=e.target.closest("[data-admin-verify]");if(b)setAdminVerified(b.dataset.adminVerify,b.dataset.next==="true")});
 $("adminVerificationList").addEventListener("click",e=>{const b=e.target.closest("[data-review-id]");if(b)reviewAdminRequest(b.dataset.reviewId,b.dataset.review)});
