@@ -1996,7 +1996,7 @@ $("authForm").onsubmit=async e=>{
 let xdropIsAdmin=false,adminUsersCache=[],adminRequestsCache=[];
 function adminNotice(message,good=false){const el=$("adminNotice");if(!el)return;el.textContent=message;el.classList.add("show");el.style.background=good?"#12372f":"#3a2c1a";el.style.color=good?"#83e2c1":"#f2cb88"}
 function adminSetPage(page){
- ["overview","users","verification","announcements"].forEach(p=>{$("adminPage"+p[0].toUpperCase()+p.slice(1)).classList.toggle("hidden",p!==page);document.querySelectorAll(".admin-nav").forEach(b=>b.classList.toggle("active",b.dataset.adminPage===page))});
+ ["overview","users","verification","announcements","system"].forEach(p=>{$("adminPage"+p[0].toUpperCase()+p.slice(1))?.classList.toggle("hidden",p!==page)});document.querySelectorAll(".admin-nav").forEach(b=>b.classList.toggle("active",b.dataset.adminPage===page));
  const titles={overview:"Overview",users:"Users",verification:"Verification",announcements:"Announcements",system:"System health"};$("adminPageTitle").textContent=titles[page]||"Overview";
  if(page==="users")loadAdminUsers();if(page==="verification")loadAdminRequests();if(page==="announcements")loadAdminAnnouncements();if(page==="system")runAdminHealthChecks();
 }
@@ -3472,5 +3472,104 @@ html,body{background:#1c1d1f!important;color:#f1f0ec!important}body{background:r
  #app.chat-open #chatPanel{padding-bottom:0!important;min-height:0!important}#app.chat-open #chatPanel .messages{min-height:0!important}#app.chat-open #chatPanel .composer{flex:none!important;margin-bottom:5px!important}#app.chat-open #chatPanel .footnote{display:none!important}
 }
 @media(min-width:701px){#app>nav.bottom-nav{display:none!important}}
+</style>
+
+<style id="xdrop-admin-responsive-v2">
+/* Responsive full-screen owner console: desktop sidebar, tablet compact rail, mobile scrollable nav. */
+#xdropAdminDialog.xdrop-admin-dialog{position:fixed!important;inset:0!important;margin:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#202123!important;color:#f1f0ec!important}
+#xdropAdminDialog .admin-shell{width:100%;height:100%;min-height:0;min-width:0;display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:minmax(0,1fr);background:radial-gradient(ellipse at 85% 0%,#55504a55,transparent 38%),linear-gradient(145deg,#292a2c,#1c1d1f)!important;overflow:hidden}
+#xdropAdminDialog .admin-sidebar{min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:24px 16px;background:linear-gradient(180deg,#303133,#202123)!important;border-right:1px solid rgba(231,229,220,.16)!important;overflow-y:auto;overflow-x:hidden}
+#xdropAdminDialog .admin-brand-mark{background:linear-gradient(145deg,#f0dfb7,#aa8c59)!important;color:#211e18!important;box-shadow:0 8px 22px #0004!important}
+#xdropAdminDialog .admin-brand strong{color:#f1f0ec!important}
+#xdropAdminDialog .admin-brand small,#xdropAdminDialog .admin-side-label,#xdropAdminDialog .admin-eyebrow{color:#c2ad87!important}
+#xdropAdminDialog .admin-nav{min-height:44px;display:flex;align-items:center;gap:12px;width:100%;border:1px solid transparent!important;background:transparent!important;color:#c4c1ba!important;padding:11px 12px;border-radius:12px;text-align:left;font-size:12px;cursor:pointer;white-space:nowrap}
+#xdropAdminDialog .admin-nav span{display:grid;place-items:center;width:21px;height:21px;flex:0 0 21px}
+#xdropAdminDialog .admin-nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#xdropAdminDialog .admin-nav.active{background:linear-gradient(100deg,#d2bc91 0%,#a78c60 100%)!important;border-color:#ead9b7!important;color:#211e18!important;box-shadow:0 7px 18px #0003!important}
+#xdropAdminDialog .admin-sidebar-foot{margin-top:auto;padding:14px 8px 4px;border-top:1px solid rgba(231,229,220,.14);color:#b5b1a8!important;font-size:10px}
+#xdropAdminDialog .admin-main{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:24px clamp(16px,3vw,42px) 18px;background:transparent!important;color:#f1f0ec!important}
+#xdropAdminDialog .admin-topbar{position:sticky;top:-24px;z-index:5;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 18px;border-bottom:1px solid rgba(231,229,220,.15)!important;background:rgba(38,39,41,.92)!important;backdrop-filter:blur(18px);margin: -24px 0 0}
+#xdropAdminDialog .admin-topbar h2{color:#f1f0ec!important;font-size:clamp(20px,2vw,27px)}
+#xdropAdminDialog .admin-session-pill{color:#e5d1a7!important;background:rgba(193,164,111,.14)!important;border:1px solid rgba(219,193,148,.3)!important}
+#xdropAdminDialog .admin-close{background:#414244!important;border:1px solid rgba(231,229,220,.2)!important;color:#f1f0ec!important;flex:0 0 38px}
+#xdropAdminDialog .admin-notice{flex:0 0 auto}
+#xdropAdminDialog .admin-page{flex:1 0 auto;min-width:0;padding-top:22px}
+#xdropAdminDialog .admin-welcome{background:radial-gradient(ellipse at 82% 12%,#d3bd8b33,transparent 42%),linear-gradient(110deg,#3c3d3e,#292a2c 65%,#33302a)!important;border:1px solid rgba(230,218,190,.23)!important}
+#xdropAdminDialog .admin-welcome h3,#xdropAdminDialog .admin-card h3,#xdropAdminDialog .admin-section-intro h3{color:#f1f0ec!important}
+#xdropAdminDialog .admin-welcome p,#xdropAdminDialog .admin-section-intro p{color:#c0bdb5!important}
+#xdropAdminDialog .admin-orb{background:rgba(203,177,129,.15)!important;border-color:#d2bc91!important;color:#e9d5ae!important;box-shadow:0 0 48px #c4a87533!important}
+#xdropAdminDialog .admin-stat,#xdropAdminDialog .admin-card,#xdropAdminDialog .admin-table-wrap,#xdropAdminDialog .admin-request,#xdropAdminDialog .admin-announcement{background:linear-gradient(145deg,rgba(68,69,70,.88),rgba(39,40,42,.96))!important;border:1px solid rgba(230,228,220,.17)!important;box-shadow:0 10px 28px #0003,inset 0 1px #ffffff0c!important;color:#f1f0ec!important}
+#xdropAdminDialog .admin-stat span,#xdropAdminDialog .admin-request small,#xdropAdminDialog .admin-announcement p,#xdropAdminDialog .admin-muted{color:#c0bdb5!important}
+#xdropAdminDialog .admin-stat strong,#xdropAdminDialog .admin-request strong,#xdropAdminDialog .admin-announcement strong{color:#f4f1e9!important}
+#xdropAdminDialog .admin-quick-link{border-top-color:rgba(231,229,220,.13)!important;color:#f1f0ec!important}
+#xdropAdminDialog .admin-quick-link>span{background:rgba(202,178,135,.17)!important;color:#e7d3ad!important}
+#xdropAdminDialog .admin-quick-link small{color:#b8b5ad!important}
+#xdropAdminDialog .admin-text-btn{color:#e0c99a!important}
+#xdropAdminDialog .admin-outline-btn{background:#414244!important;border:1px solid rgba(231,229,220,.2)!important;color:#eee8db!important}
+#xdropAdminDialog .admin-toolbar input,#xdropAdminDialog .admin-announcement-form input,#xdropAdminDialog .admin-announcement-form textarea{background:#202123!important;border:1px solid rgba(231,229,220,.2)!important;color:#f1f0ec!important}
+#xdropAdminDialog .admin-table th{color:#d0bd99!important;border-bottom-color:rgba(231,229,220,.17)!important}
+#xdropAdminDialog .admin-table td{color:#e2dfd7!important;border-bottom-color:rgba(231,229,220,.12)!important}
+#xdropAdminDialog .admin-user-name{color:#f1f0ec!important}#xdropAdminDialog .admin-user-email{color:#b8b5ad!important}
+#xdropAdminDialog .admin-row-action,#xdropAdminDialog .admin-request-actions button{background:rgba(195,171,130,.16)!important;border:1px solid rgba(220,196,153,.28)!important;color:#f0dfbb!important}
+#xdropAdminDialog .admin-row-action.revoke,#xdropAdminDialog .admin-request-actions .reject{background:#492f32!important;border-color:#81575c!important;color:#f0c1c4!important}
+#xdropAdminDialog .admin-publish-btn{background:linear-gradient(145deg,#e0c99a,#a88a58)!important;color:#211e18!important}
+#xdropAdminDialog .admin-footer{border-top-color:rgba(231,229,220,.14)!important;color:#b5b1a8!important}
+#xdropAdminDialog .admin-empty{color:#c0bdb5!important}
+@media(max-width:900px){
+ #xdropAdminDialog .admin-shell{grid-template-columns:205px minmax(0,1fr)}
+ #xdropAdminDialog .admin-sidebar{padding:18px 12px}
+ #xdropAdminDialog .admin-main{padding-left:18px;padding-right:18px}
+ #xdropAdminDialog .admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #xdropAdminDialog .admin-lower-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ #xdropAdminDialog .admin-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #xdropAdminDialog .admin-sidebar{display:flex;flex-direction:row;align-items:center;gap:5px;padding:8px 10px;min-height:60px;max-height:70px;border-right:0;border-bottom:1px solid rgba(231,229,220,.17);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+ #xdropAdminDialog .admin-sidebar::-webkit-scrollbar{display:none}
+ #xdropAdminDialog .admin-brand{padding:0 8px 0 0;flex:0 0 auto}
+ #xdropAdminDialog .admin-brand-mark{width:34px;height:34px;border-radius:11px}
+ #xdropAdminDialog .admin-brand strong{font-size:10px;letter-spacing:1px}
+ #xdropAdminDialog .admin-brand small,#xdropAdminDialog .admin-side-label,#xdropAdminDialog .admin-sidebar-foot{display:none}
+ #xdropAdminDialog .admin-nav{width:auto;min-width:max-content;min-height:42px;flex:0 0 auto;padding:8px 10px;font-size:10px;gap:6px}
+ #xdropAdminDialog .admin-nav span{width:17px;height:17px;flex-basis:17px}
+ #xdropAdminDialog .admin-nav svg{width:17px;height:17px}
+ #xdropAdminDialog .admin-main{padding:0 13px 16px}
+ #xdropAdminDialog .admin-topbar{top:0;margin:0 -13px;padding:12px 13px;background:rgba(38,39,41,.96)!important}
+ #xdropAdminDialog .admin-topbar h2{font-size:19px;margin-top:4px}
+ #xdropAdminDialog .admin-eyebrow{font-size:8px}
+ #xdropAdminDialog .admin-session-pill{font-size:7px;padding:7px 8px;letter-spacing:.5px}
+ #xdropAdminDialog .admin-close{width:32px;height:32px;flex-basis:32px}
+ #xdropAdminDialog .admin-page{padding-top:14px}
+ #xdropAdminDialog .admin-welcome{min-height:112px;padding:15px 14px;border-radius:14px}
+ #xdropAdminDialog .admin-welcome h3{font-size:19px;margin:7px 0 4px}
+ #xdropAdminDialog .admin-welcome p{font-size:10px;max-width:250px}
+ #xdropAdminDialog .admin-orb{width:43px;height:43px;border-radius:14px;font-size:22px;flex:0 0 43px}
+ #xdropAdminDialog .admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:11px 0}
+ #xdropAdminDialog .admin-stat{padding:11px 10px;border-radius:12px}
+ #xdropAdminDialog .admin-stat span{font-size:10px}
+ #xdropAdminDialog .admin-stat strong{font-size:22px;margin:8px 0 3px;overflow-wrap:anywhere}
+ #xdropAdminDialog .admin-stat small{font-size:8px}
+ #xdropAdminDialog .admin-lower-grid{grid-template-columns:1fr;gap:9px}
+ #xdropAdminDialog .admin-card{padding:13px;border-radius:12px}
+ #xdropAdminDialog .admin-section-intro{align-items:flex-start;flex-wrap:wrap;gap:9px;margin-bottom:13px}
+ #xdropAdminDialog .admin-section-intro h3{font-size:18px;margin:5px 0}
+ #xdropAdminDialog .admin-section-intro p{font-size:10px}
+ #xdropAdminDialog .admin-toolbar{align-items:stretch;flex-direction:column}
+ #xdropAdminDialog .admin-toolbar input{max-width:none;width:100%;min-width:0}
+ #xdropAdminDialog .admin-table-wrap{max-width:100%;overflow-x:auto}
+ #xdropAdminDialog .admin-table{min-width:590px}
+ #xdropAdminDialog .admin-request{align-items:flex-start;flex-direction:column;gap:10px}
+ #xdropAdminDialog .admin-request-actions{width:100%}
+ #xdropAdminDialog .admin-request-actions button{flex:1}
+ #xdropAdminDialog .admin-footer{font-size:8px;flex-direction:column;gap:5px}
+}
+@media(max-width:360px){
+ #xdropAdminDialog .admin-brand{padding-right:3px}
+ #xdropAdminDialog .admin-brand-mark{width:30px;height:30px}
+ #xdropAdminDialog .admin-nav{padding:7px 8px;font-size:9px}
+ #xdropAdminDialog .admin-stat{padding:9px 8px}
+ #xdropAdminDialog .admin-stat strong{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){#xdropAdminDialog .admin-page,#xdropAdminDialog .admin-orb{animation:none!important}}
 </style>
 </body></html>
