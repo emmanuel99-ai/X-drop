@@ -3391,4 +3391,54 @@ body:has(#settingsDialog),body:has(#settingsDetailDialog){background:#171613!imp
  }
 }
 </style>
+\n
+<style id="xdrop-navigation-and-admin-tap-fix">
+/* Stable mobile dock: keep it visible on every app screen and size all six tabs evenly. */
+@media(max-width:700px){
+ #app > .bottom-nav{
+  position:fixed!important;left:50%!important;right:auto!important;
+  bottom:calc(9px + env(safe-area-inset-bottom))!important;
+  transform:translateX(-50%)!important;
+  width:min(520px,calc(100vw - 20px))!important;max-width:520px!important;
+  height:72px!important;min-height:72px!important;
+  display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:space-between!important;
+  gap:1px!important;padding:6px 5px!important;
+  pointer-events:auto!important;touch-action:manipulation!important;
+  z-index:1500!important;overflow:visible!important;
+ }
+ #app > .bottom-nav > .bottom-item{
+  display:flex!important;position:relative!important;
+  flex:1 1 0!important;width:0!important;min-width:0!important;max-width:none!important;
+  height:58px!important;min-height:58px!important;margin:0!important;
+  padding:3px 0!important;gap:2px!important;
+  align-items:center!important;justify-content:center!important;
+  flex-direction:column!important;pointer-events:auto!important;
+  touch-action:manipulation!important;
+ }
+ #app > .bottom-nav > .bottom-item .nav-glyph{width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important}
+ #app > .bottom-nav > .bottom-item .nav-glyph svg{width:21px!important;height:21px!important}
+ #app > .bottom-nav > .bottom-item small{font-size:9px!important;line-height:12px!important}
+ #app > .bottom-nav > .bottom-item.admin-tab:not(.hidden){display:flex!important}
+ #app.chat-open .main,#app.ai-open .main,#app.updates-open .main,#app.groups-open .main{
+  padding-bottom:92px!important;box-sizing:border-box!important;
+ }
+ #app.chat-open .messages{padding-bottom:22px!important}
+ #app.chat-open .composer{margin-bottom:4px!important}
+ #app:not(.chat-open):not(.ai-open):not(.updates-open):not(.groups-open) .sidebar{padding-bottom:104px!important}
+}
+#app > .bottom-nav{pointer-events:auto!important}
+#app > .bottom-nav > .bottom-item{cursor:pointer!important;-webkit-tap-highlight-color:transparent}
+#adminConsoleBtn,.admin-tab{touch-action:manipulation!important;pointer-events:auto!important}
+</style>
+<script id="xdrop-admin-tap-delegation">
+/* Capture admin entry taps centrally so nested icon/text elements cannot swallow them. */
+document.addEventListener("click",function(e){
+ const entry=e.target&&e.target.closest?e.target.closest("#adminConsoleBtn,#mobileAdminNav"):null;
+ if(!entry)return;
+ e.preventDefault();
+ e.stopImmediatePropagation();
+ if(typeof openXdropAdmin==="function")openXdropAdmin();
+},true);
+</script>
 \n</body></html>
