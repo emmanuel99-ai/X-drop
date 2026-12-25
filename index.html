@@ -3245,4 +3245,92 @@ body,#app{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro 
 }
 </style>
 
+
+<style id="xdrop-universal-clay-glass">
+:root{
+ --clay-ink:#171614;--clay-text:#eee9df;--clay-muted:#b9b0a2;
+ --clay-glass:rgba(49,45,39,.76);--clay-glass-deep:rgba(31,29,26,.9);
+ --clay-edge:rgba(224,211,188,.18);--clay-highlight:rgba(255,247,229,.12);
+ --clay-shadow:0 14px 36px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,248,230,.12);
+ --clay-radius:22px;
+}
+html,body,#app,.app{background:#171613!important;color:var(--clay-text)!important}
+body,#app,.app,#app *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline){
+ color:inherit;
+}
+body,#app,.app{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif!important}
+#app :is(h1,h2,h3,h4,strong,b,label,.title,.name,.chat-title,.profile-name,.settings-title,.admin-brand strong){color:#f1eadc!important}
+#app :is(p,small,.muted,.tiny,.hint,.subtitle,.description,.footnote,.admin-muted,.settings-description){color:var(--clay-muted)!important}
+#app :is(.sidebar,.main,.chatview,.social-panel,.ai-panel,.profile-page-content,.settings-list,.social-content,.groups-list,.admin-shell,.admin-sidebar,.admin-content,.admin-page,.modal-content){
+ background:linear-gradient(145deg,rgba(53,49,42,.76),rgba(29,28,25,.9))!important;
+ color:var(--clay-text)!important;
+}
+#app :is(header,.sidehead,.chathead,.social-header,.settings-header,.modalhead,.admin-header,.admin-topbar,.admin-sidebar,.admin-footer,.composer,.chat-composer,.profile,.bottom-nav,.admin-shell){
+ background:rgba(44,41,36,.84)!important;
+ border-color:var(--clay-edge)!important;
+ backdrop-filter:blur(26px) saturate(125%)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(125%)!important;
+}
+#app :is(.profile-info-card,.profile,.settings-row,.settings-account,.group-card,.group-hero,.tool-link,.status-create-card,.status-card,.plan-card,.admin-card,.admin-stat,.admin-request,.chat-option-row,.support-list,.business-card,.message-tools,.xdrop-message-toolbar,.chatlist .conversation,.conversation,.contact-card,.list-card,.empty-state,.social-empty,.auth-card,.auth-panel,.profile-section,.settings-section,.admin-table-wrap,.admin-announcement-list){
+ background:linear-gradient(145deg,rgba(75,68,57,.72),rgba(39,37,32,.9))!important;
+ border:1px solid var(--clay-edge)!important;border-radius:var(--clay-radius)!important;
+ box-shadow:var(--clay-shadow)!important;color:var(--clay-text)!important;
+ backdrop-filter:blur(22px) saturate(125%)!important;-webkit-backdrop-filter:blur(22px) saturate(125%)!important;
+}
+#app :is(input,textarea,select,.search,.message-input){
+ background:rgba(25,24,21,.78)!important;color:#f1eadc!important;
+ border:1px solid rgba(224,211,188,.22)!important;border-radius:15px!important;
+}
+#app :is(input,textarea,select)::placeholder{color:#a99f90!important}
+#app :is(input,textarea,select):focus{border-color:#c6ad83!important;box-shadow:0 0 0 3px rgba(198,173,131,.15)!important}
+#app :is(button,.primary,.admin-publish-btn,.status-publish-btn,.profile-action,.admin-outline-btn,.admin-text-btn,.admin-row-action,.admin-request-actions button){
+ border-radius:15px!important;border:1px solid rgba(232,218,192,.2)!important;
+ transition:transform .16s ease,background .2s ease,box-shadow .2s ease!important;
+}
+#app :is(.primary,.admin-publish-btn,.status-publish-btn,.profile-action,.admin-row-action){
+ background:linear-gradient(145deg,#b8a17c,#78664d)!important;color:#171512!important;
+ box-shadow:0 8px 20px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.24)!important;
+}
+#app :is(.admin-outline-btn,.admin-text-btn,.secondary,.icon){background:rgba(78,70,58,.72)!important;color:#eee4d2!important}
+#app :is(.bottom-nav,.bottom-nav *){box-sizing:border-box!important}
+@media(max-width:700px){
+ #app .bottom-nav{
+  position:fixed!important;left:50%!important;right:auto!important;
+  bottom:calc(9px + env(safe-area-inset-bottom))!important;
+  transform:translateX(-50%)!important;width:min(520px,calc(100vw - 24px))!important;
+  height:72px!important;min-height:72px!important;padding:7px 8px!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:space-evenly!important;gap:3px!important;
+  border:1px solid rgba(229,214,190,.23)!important;border-radius:25px!important;
+  background:rgba(48,44,38,.88)!important;box-shadow:0 16px 38px rgba(0,0,0,.46),inset 0 1px rgba(255,248,230,.17)!important;
+  backdrop-filter:blur(30px) saturate(135%)!important;-webkit-backdrop-filter:blur(30px) saturate(135%)!important;
+  z-index:1400!important;
+ }
+ #app .bottom-nav .bottom-item{
+  display:flex!important;flex:1 1 0!important;min-width:0!important;height:56px!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:3px!important;padding:3px 0!important;margin:0!important;border:0!important;
+  border-radius:17px!important;background:transparent!important;box-shadow:none!important;
+  color:#c0b6a5!important;transform:none!important;
+ }
+ #app .bottom-nav .bottom-item .nav-glyph{width:27px!important;height:27px!important;display:grid!important;place-items:center!important;color:inherit!important}
+ #app .bottom-nav .bottom-item .nav-glyph svg{width:22px!important;height:22px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.8!important}
+ #app .bottom-nav .bottom-item small{display:block!important;color:inherit!important;font-size:10px!important;line-height:13px!important;font-weight:600!important}
+ #app .bottom-nav .bottom-item.active{color:#f0d8ad!important;background:rgba(196,169,127,.2)!important;box-shadow:inset 0 0 0 1px rgba(226,202,163,.2)!important}
+ #app .bottom-nav .bottom-item.active .nav-glyph{filter:drop-shadow(0 0 6px rgba(225,196,148,.4))}
+ #app:not(.chat-open):not(.ai-open):not(.updates-open):not(.groups-open) .sidebar{padding-bottom:110px!important}
+}
+#app :is(.admin-status,.badge,.verified-badge,.verification-badge){border-radius:999px!important}
+#app :is(.admin-status.verified,.verified-badge,.verification-badge){background:rgba(170,145,103,.25)!important;color:#f1d9ae!important;border:1px solid rgba(226,199,153,.35)!important}
+#app dialog,#app .xdrop-page-dialog,#app .xdrop-admin-dialog{
+ background:rgba(39,36,31,.97)!important;color:var(--clay-text)!important;
+ border:1px solid var(--clay-edge)!important;border-radius:26px!important;
+ box-shadow:0 24px 70px rgba(0,0,0,.56)!important;
+}
+#app dialog::backdrop{background:rgba(8,7,6,.68)!important;backdrop-filter:blur(7px)}
+#app .admin-table th,#app .admin-table td{border-color:var(--clay-edge)!important;color:var(--clay-text)!important}
+#app .admin-user-email,#app .admin-request small{color:var(--clay-muted)!important}
+#app :is(.active,.selected,[aria-current="page"]):not(.bottom-item){border-color:rgba(220,197,159,.3)!important}
+@media(prefers-reduced-motion:reduce){#app *{transition:none!important;animation:none!important}}
+</style>
 </body></html>
