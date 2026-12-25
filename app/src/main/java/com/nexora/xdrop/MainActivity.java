@@ -19,12 +19,15 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCallback;
 
     private void applyClayGlassTypography(WebView view) {
-        String css = "(()=>{const id='xdrop-clay-glass-type';let s=document.getElementById(id);if(!s){s=document.createElement('style');s.id=id;(document.head||document.documentElement).appendChild(s)}s.textContent="
-            + JSON.stringify(":root{--xd-clay-text:rgba(232,229,222,.94);--xd-clay-muted:rgba(196,194,188,.76);--xd-clay-soft:rgba(218,215,208,.86);--xd-clay-placeholder:rgba(183,182,178,.58)}body{color:var(--xd-clay-text)!important}h1,h2,h3,h4,h5,h6,p,span,label,small,strong,b,em,i,li,a,button,input,textarea,select,option,legend,summary,[role=button],[role=tab],[role=menuitem],.muted,.tiny,.subtitle,.description,.hint,.secondary,.settings-item,.nav-label{color:var(--xd-clay-text)!important}small,.muted,.tiny,.subtitle,.description,.hint,.secondary,.placeholder{color:var(--xd-clay-muted)!important}input::placeholder,textarea::placeholder{color:var(--xd-clay-placeholder)!important;opacity:1}input,textarea,select{caret-color:#d8c6a1}button:disabled{color:rgba(196,194,188,.48)!important}"),
-            ";if(!window.__xdClayGlassObserver){window.__xdClayGlassObserver=new MutationObserver(()=>{if(!document.getElementById(id)){const n=document.createElement('style');n.id=id;n.textContent="
-            + JSON.stringify(":root{--xd-clay-text:rgba(232,229,222,.94);--xd-clay-muted:rgba(196,194,188,.76);--xd-clay-soft:rgba(218,215,208,.86);--xd-clay-placeholder:rgba(183,182,178,.58)}body{color:var(--xd-clay-text)!important}h1,h2,h3,h4,h5,h6,p,span,label,small,strong,b,em,i,li,a,button,input,textarea,select,option,legend,summary,[role=button],[role=tab],[role=menuitem],.muted,.tiny,.subtitle,.description,.hint,.secondary,.settings-item,.nav-label{color:var(--xd-clay-text)!important}small,.muted,.tiny,.subtitle,.description,.hint,.secondary,.placeholder{color:var(--xd-clay-muted)!important}input::placeholder,textarea::placeholder{color:var(--xd-clay-placeholder)!important;opacity:1}input,textarea,select{caret-color:#d8c6a1}button:disabled{color:rgba(196,194,188,.48)!important}"),
-            ";(document.head||document.documentElement).appendChild(n)}});window.__xdClayGlassObserver.observe(document.documentElement,{childList:true,subtree:true})}})()";
-        view.evaluateJavascript(css, null);
+        String css = ":root{--xd-clay-text:rgba(232,229,222,.94);--xd-clay-muted:rgba(196,194,188,.76);--xd-clay-placeholder:rgba(183,182,178,.58)}"
+            + "body{color:var(--xd-clay-text)!important}"
+            + "h1,h2,h3,h4,h5,h6,p,span,label,strong,b,em,i,li,a,button,input,textarea,select,option,legend,summary,[role=button],[role=tab],[role=menuitem]{color:var(--xd-clay-text)!important}"
+            + "small,.muted,.tiny,.subtitle,.description,.hint,.secondary,.placeholder{color:var(--xd-clay-muted)!important}"
+            + "input::placeholder,textarea::placeholder{color:var(--xd-clay-placeholder)!important;opacity:1}"
+            + "input,textarea,select{caret-color:#d8c6a1}"
+            + "button:disabled{color:rgba(196,194,188,.48)!important}";
+        String script = "(function(){var id='xdrop-clay-glass-type';var s=document.getElementById(id);if(!s){s=document.createElement('style');s.id=id;(document.head||document.documentElement).appendChild(s);}s.textContent=\"" + css + "\";})();";
+        view.evaluateJavascript(script, null);
     }
 
     @Override
