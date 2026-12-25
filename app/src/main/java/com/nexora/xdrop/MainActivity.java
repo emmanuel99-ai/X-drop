@@ -25,7 +25,10 @@ public class MainActivity extends Activity {
             + "small,.muted,.tiny,.subtitle,.description,.hint,.secondary,.placeholder{color:var(--xd-clay-muted)!important}"
             + "input::placeholder,textarea::placeholder{color:var(--xd-clay-placeholder)!important;opacity:1}"
             + "input,textarea,select{caret-color:#d8c6a1}"
-            + "button:disabled{color:rgba(196,194,188,.48)!important}";
+            + "button:disabled{color:rgba(196,194,188,.48)!important}"
+            + ".settings-row,.settings-account,.profile-info-row,.profile-action,.settings-notice{color:var(--xd-clay-text)!important}"
+            + ".settings-row small,.settings-account small,.profile-info-row small,.settings-notice{color:var(--xd-clay-muted)!important}"
+            + ".settings-row:focus-visible,.profile-action:focus-visible{outline:2px solid #d8c6a1!important;outline-offset:3px}";
         String script = "(function(){var id='xdrop-clay-glass-type';var s=document.getElementById(id);if(!s){s=document.createElement('style');s.id=id;(document.head||document.documentElement).appendChild(s);}s.textContent=\"" + css + "\";})();";
         view.evaluateJavascript(script, null);
     }
