@@ -3017,4 +3017,91 @@ async function authReady(){
 #app .profile-info-card .profile-section-title{color:#d8bd8c!important}
 @media(prefers-reduced-motion:reduce){#app #groupsPanel .group-card{transition:none}}
 </style>
+
+<style id="xdrop-ios-design-system">
+/* X-DROP iOS-inspired design system — visual layer only; existing app logic is unchanged. */
+:root{
+ --ios-bg:#080d18;--ios-surface:rgba(25,34,51,.82);--ios-surface-2:rgba(36,48,68,.76);
+ --ios-line:rgba(190,211,245,.13);--ios-text:#f5f7fc;--ios-muted:#9ba9bf;
+ --ios-blue:#168cff;--ios-cyan:#48d8ff;--ios-radius:23px;
+ --ios-shadow:0 14px 38px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.055);
+}
+html{color-scheme:dark}
+body,#app{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",sans-serif!important;background:radial-gradient(ellipse at 50% -18%,rgba(20,111,222,.18),transparent 48%),linear-gradient(180deg,#0b1220,#070b13 72%)!important;color:var(--ios-text)}
+#app{letter-spacing:-.012em}
+#app :is(button,.primary,.profile-action,.admin-text-btn,.admin-outline-btn,.admin-publish-btn,.status-publish-btn,.new-chat-btn){
+ font-family:inherit;border-radius:15px;transition:transform .16s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+#app :is(button,.primary,.profile-action,.admin-text-btn,.admin-outline-btn,.admin-publish-btn,.status-publish-btn):active{transform:scale(.97)}
+#app :is(input,textarea,select,.search){font-family:inherit!important;background:rgba(12,20,34,.88)!important;color:var(--ios-text)!important;border:1px solid var(--ios-line)!important;border-radius:14px!important;outline:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+#app :is(input,textarea,select):focus{border-color:rgba(22,140,255,.75)!important;box-shadow:0 0 0 3px rgba(22,140,255,.14)!important}
+#app :is(.chathead,.social-header,.modalhead,.settings-header,.profile-header){
+ background:rgba(17,26,42,.78)!important;border-color:var(--ios-line)!important;
+ backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+}
+#app :is(.panel,.social-panel,.ai-panel,.profile-page-content,.settings-list,.chatlist){
+ color:var(--ios-text);
+}
+#app :is(.profile,.profile-info-card,.settings-account,.settings-row,.group-card,.group-hero,.social-empty,.status-create-card,.plan-card,.admin-card,.chat-option-row,.support-list){
+ background:linear-gradient(145deg,rgba(31,44,65,.88),rgba(17,27,43,.92))!important;
+ border:1px solid var(--ios-line)!important;border-radius:var(--ios-radius)!important;
+ box-shadow:var(--ios-shadow)!important;color:var(--ios-text)!important;
+ backdrop-filter:blur(20px) saturate(145%);-webkit-backdrop-filter:blur(20px) saturate(145%);
+}
+#app :is(.settings-row,.chat-option-row){margin:7px 0;min-height:64px}
+#app :is(.settings-row,.chat-option-row):active{background:rgba(45,69,101,.9)!important}
+#app :is(.settings-row p,.profile-info-card p,.social-header p,.muted,.tiny,.profilemeta){color:var(--ios-muted)}
+#app :is(.social-section-title,.profile-section-title,.eyebrow){color:#8bcaff!important;letter-spacing:.09em}
+#app :is(.primary,.profile-action,.status-publish-btn,.admin-publish-btn,.subscribe-plan){
+ background:linear-gradient(180deg,#299cff,#0875e8)!important;color:#fff!important;
+ border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 7px 18px rgba(0,112,235,.25)!important;
+}
+#app :is(.admin-outline-btn,.admin-text-btn){background:rgba(25,44,70,.7)!important;color:#c8e5ff!important;border:1px solid var(--ios-line)!important}
+#app .bottom-nav{
+ position:fixed!important;left:12px!important;right:12px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;
+ width:auto!important;max-width:620px;margin-inline:auto!important;
+ display:flex;justify-content:space-around;align-items:center;
+ padding:8px 7px calc(8px + env(safe-area-inset-bottom))!important;
+ background:rgba(19,29,46,.88)!important;border:1px solid rgba(180,210,250,.17)!important;
+ border-radius:26px!important;box-shadow:0 12px 36px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.1)!important;
+ backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
+ z-index:1000;
+}
+#app .bottom-nav :is(button,a){border-radius:17px!important;color:#91a5c1!important;min-width:46px}
+#app .bottom-nav :is(.active,[aria-current="page"]){color:#69bdff!important;background:rgba(22,140,255,.15)!important}
+#app .bottom-nav .nav-glyph{filter:drop-shadow(0 1px 4px rgba(22,140,255,.2))}
+#app :is(.chathead,.social-header){border-radius:0 0 22px 22px!important}
+#app .chathead{padding-top:max(10px,env(safe-area-inset-top))}
+#app :is(.message,.msg,.bubble,.message-bubble){border-radius:20px!important}
+#app :is(.message.outgoing,.message.sent,.outgoing .bubble,.msg.out){border-bottom-right-radius:7px!important}
+#app :is(.message.incoming,.message.received,.incoming .bubble,.msg.in){border-bottom-left-radius:7px!important}
+#app .composer{
+ background:rgba(17,27,43,.9)!important;border:1px solid var(--ios-line)!important;border-radius:24px!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.06)!important;
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)
+}
+#app :is(dialog,.xdrop-page-dialog,#settingsDialog,#settingsDetailDialog,#subscriptionDialog){
+ background:rgba(13,21,35,.97)!important;color:var(--ios-text)!important;
+ border:1px solid rgba(181,211,249,.18)!important;border-radius:27px!important;
+ box-shadow:0 24px 80px rgba(0,0,0,.58)!important;backdrop-filter:blur(28px) saturate(160%);
+}
+#app dialog::backdrop{background:rgba(1,5,12,.62);backdrop-filter:blur(5px)}
+#app :is(.auth-card,.profile-hero,.profile-cover){
+ border-radius:28px!important;border:1px solid var(--ios-line)!important;
+ box-shadow:var(--ios-shadow)!important;
+}
+#app :is(.profile-avatar,.profile-big-avatar,.social-header-mark){border:1px solid rgba(118,194,255,.38)!important;box-shadow:0 0 0 4px rgba(22,140,255,.08),0 8px 24px rgba(0,0,0,.24)}
+#app :is(.chat-action,.chat-option-icon,.nav-glyph){color:#80c8ff}
+#app :is(.search,.search input){border-radius:18px!important}
+#app .xdrop-message-toolbar{border-radius:18px!important;background:rgba(20,31,49,.96)!important;border:1px solid var(--ios-line)!important;backdrop-filter:blur(20px)}
+#app :is(.profile-info-row,.admin-table-wrap,.admin-request-list){border-color:var(--ios-line)!important}
+@media(max-width:600px){
+ #app :is(.profile-info-card,.group-card,.group-hero,.settings-row,.status-create-card){border-radius:21px!important}
+ #app .bottom-nav{left:9px!important;right:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #app *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+</style>
+
 </body></html>
