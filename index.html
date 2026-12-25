@@ -3633,4 +3633,37 @@ html,body{background:#1c1d1f!important;color:#f1f0ec!important}body{background:r
   }
  };
 })();
-</script></body></html>
+</script><style id="xdrop-portrait-safe-area-fix">
+/* Keep the authentication page inside the usable portrait viewport.
+   The Android gesture/navigation area must remain outside the page content. */
+html,body{min-height:100%;width:100%;overflow-x:hidden}
+#auth.auth-shell{
+ box-sizing:border-box;
+ width:100%;
+ min-height:100vh;
+ min-height:100svh;
+ min-height:100dvh;
+ height:auto;
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ place-items:center;
+ align-content:center;
+ padding-top:max(16px,env(safe-area-inset-top));
+ padding-right:max(16px,env(safe-area-inset-right));
+ padding-bottom:max(36px,calc(env(safe-area-inset-bottom) + 28px));
+ padding-left:max(16px,env(safe-area-inset-left));
+ overflow-x:hidden;
+ overflow-y:auto;
+ overscroll-behavior-y:contain;
+}
+#auth .auth-card{width:min(100%,420px);margin:auto;max-height:none}
+#xdrop3d-bg{position:fixed;inset:0;width:100%;height:100%;height:100dvh;pointer-events:none}
+@media(max-width:520px){
+ #auth.auth-shell{padding-top:max(14px,env(safe-area-inset-top));padding-right:max(14px,env(safe-area-inset-right));padding-bottom:max(42px,calc(env(safe-area-inset-bottom) + 32px));padding-left:max(14px,env(safe-area-inset-left))}
+ #auth .auth-card{width:100%;padding:22px 20px}
+}
+@media(max-height:720px){
+ #auth.auth-shell{place-items:start center;align-content:start;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(42px,calc(env(safe-area-inset-bottom) + 24px))}
+ #auth .auth-card{margin:0 auto}
+}
+</style></body></html>
